@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "maldives-lagoon",
+    "title": "Maldives lagoon escape",
+    "place": "Maldives",
+    "length": "5 nights",
+    "summary": "An overwater villa and slow days on the reef.",
+    "includes": [
+      "Villa stay",
+      "Transfers",
+      "Sunset cruise"
+    ],
+    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "bali-highlands",
+    "title": "Bali highlands and coast",
+    "place": "Indonesia",
+    "length": "7 nights",
+    "summary": "Ubud mornings, then time by the sea.",
+    "includes": [
+      "Two hotels",
+      "Temple tour",
+      "Private driver"
+    ],
+    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=80"
+  }
+]

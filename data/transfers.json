@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "dubai-airport",
+    "title": "Dubai airport transfer",
+    "place": "Dubai",
+    "length": "One way",
+    "summary": "A driver meets you at arrivals.",
+    "includes": [
+      "Meet and greet",
+      "Luggage help",
+      "Flight tracking"
+    ],
+    "image": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "city-chauffeur",
+    "title": "Chauffeur for the day",
+    "place": "Dubai",
+    "length": "Full day",
+    "summary": "A car and driver at your pace.",
+    "includes": [
+      "Private car",
+      "Driver",
+      "Flexible stops"
+    ],
+    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80"
+  }
+]

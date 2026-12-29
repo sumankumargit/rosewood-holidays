@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "desert-safari",
+    "title": "Evening desert safari",
+    "place": "Dubai",
+    "length": "Half day",
+    "summary": "Dunes, sunset and dinner at camp.",
+    "includes": [
+      "Hotel pickup",
+      "Camp dinner",
+      "Guide"
+    ],
+    "image": "https://images.unsplash.com/photo-1451337516015-6b6e9a44a8a3?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "phang-nga-boat",
+    "title": "Phang Nga Bay boat day",
+    "place": "Thailand",
+    "length": "Full day",
+    "summary": "Limestone islands and quiet coves.",
+    "includes": [
+      "Boat",
+      "Lunch",
+      "Guide"
+    ],
+    "image": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=80"
+  }
+]

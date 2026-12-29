@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "marina-dinner",
+    "title": "Marina dinner cruise",
+    "place": "Dubai",
+    "length": "2 hours",
+    "summary": "Dinner on deck under the marina towers.",
+    "includes": [
+      "Dinner",
+      "Soft drinks",
+      "Pickup on request"
+    ],
+    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "andaman-sail",
+    "title": "Andaman island sail",
+    "place": "Thailand",
+    "length": "Full day",
+    "summary": "Swim stops between green islands.",
+    "includes": [
+      "Boat",
+      "Lunch",
+      "Snorkel gear"
+    ],
+    "image": "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1400&q=80"
+  }
+]
