@@ -1,5 +1,44 @@
 [
   {
+    "slug": "burj-khalifa-sky-view",
+    "title": "Burj Khalifa sky view",
+    "place": "Dubai",
+    "length": "3 hours",
+    "summary": "Skip-the-line access to the 124th & 148th floors at golden hour.",
+    "includes": [
+      "Skip-the-line ticket",
+      "Sky lounge",
+      "Hotel pickup"
+    ],
+    "image": "/images/travel/photo-1512453979798-5ea266f8880c.jpg"
+  },
+  {
+    "slug": "palm-jumeirah-private-island",
+    "title": "Palm Jumeirah private island",
+    "place": "Dubai",
+    "length": "Half day",
+    "summary": "A private boat across the Palm to a quiet beach island with lunch.",
+    "includes": [
+      "Private boat",
+      "Beach lunch",
+      "Snorkeling"
+    ],
+    "image": "/images/travel/photo-1582719508461-905c673771fd.jpg"
+  },
+  {
+    "slug": "maldives-sandbank-day",
+    "title": "Maldives sandbank day",
+    "place": "Maldives",
+    "length": "Full day",
+    "summary": "A private dhoni to a shifting sandbank with snorkeling and a picnic.",
+    "includes": [
+      "Private dhoni",
+      "Picnic lunch",
+      "Snorkel gear"
+    ],
+    "image": "/images/travel/photo-1514282401047-d79a71a590e8.jpg"
+  },
+  {
     "slug": "desert-safari",
     "title": "Evening desert safari",
     "place": "Dubai",
@@ -31,7 +70,11 @@
     "place": "Japan",
     "length": "Half day",
     "summary": "Explore quiet shrines and neighbourhoods with a local guide.",
-    "includes": ["Private guide", "Temple visits", "Hotel pickup"],
+    "includes": [
+      "Private guide",
+      "Temple visits",
+      "Hotel pickup"
+    ],
     "image": "/images/travel/photo-1493976040374-85c8e12f0c0e.jpg"
   },
   {
@@ -40,7 +83,11 @@
     "place": "Jordan",
     "length": "Evening",
     "summary": "Walk the Siq after dusk and find the Treasury softly illuminated.",
-    "includes": ["Round-trip transfer", "Local guide", "Entry assistance"],
+    "includes": [
+      "Round-trip transfer",
+      "Local guide",
+      "Entry assistance"
+    ],
     "image": "/images/travel/photo-1548013146-72479768bada.jpg"
   },
   {
@@ -49,7 +96,11 @@
     "place": "Morocco",
     "length": "3 hours",
     "summary": "Meet makers, taste local favourites and learn the stories behind the souks.",
-    "includes": ["Local guide", "Market tastings", "Small group"],
+    "includes": [
+      "Local guide",
+      "Market tastings",
+      "Small group"
+    ],
     "image": "/images/travel/photo-1539020140153-e479b8c22e70.jpg"
   },
   {
@@ -58,7 +109,11 @@
     "place": "Tanzania",
     "length": "Full day",
     "summary": "Set out with an expert naturalist and follow the day at your pace.",
-    "includes": ["Private 4x4", "Naturalist guide", "Picnic lunch"],
+    "includes": [
+      "Private 4x4",
+      "Naturalist guide",
+      "Picnic lunch"
+    ],
     "image": "/images/travel/photo-1516426122078-c23e76319801.jpg"
   },
   {
@@ -67,7 +122,11 @@
     "place": "Thailand",
     "length": "Full day",
     "summary": "Visit emerald lagoons and quieter coves aboard a private longtail.",
-    "includes": ["Private boat", "Park fees", "Local lunch"],
+    "includes": [
+      "Private boat",
+      "Park fees",
+      "Local lunch"
+    ],
     "image": "/images/travel/photo-1528181304800-259b08848526.jpg"
   }
 ]

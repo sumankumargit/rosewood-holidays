@@ -1,5 +1,18 @@
 [
   {
+    "slug": "marina-sky-suites",
+    "title": "Marina sky suites",
+    "place": "Dubai",
+    "length": "Flexible stay",
+    "summary": "Corner suites above the marina with skyline views and a rooftop pool.",
+    "includes": [
+      "Breakfast",
+      "Rooftop pool",
+      "Late checkout"
+    ],
+    "image": "/images/editorial/hotel-dubai.png"
+  },
+  {
     "slug": "palm-suites-dubai",
     "title": "Palm beachfront suites",
     "place": "Dubai",
@@ -11,6 +24,32 @@
       "Spa"
     ],
     "image": "/images/travel/photo-1582719508461-905c673771fd.jpg"
+  },
+  {
+    "slug": "maldives-overwater-sanctuary",
+    "title": "Overwater lagoon sanctuary",
+    "place": "Maldives",
+    "length": "Flexible stay",
+    "summary": "Private overwater villas with pools opening straight onto the lagoon.",
+    "includes": [
+      "Seaplane transfer",
+      "Half board",
+      "Private pool"
+    ],
+    "image": "/images/editorial/hotel-maldives.png"
+  },
+  {
+    "slug": "phuket-cliff-reserve",
+    "title": "Phuket cliffside reserve",
+    "place": "Phuket",
+    "length": "Flexible stay",
+    "summary": "Cliffside villas above an emerald Andaman bay with butler service.",
+    "includes": [
+      "Airport transfer",
+      "Breakfast",
+      "Spa credit"
+    ],
+    "image": "/images/editorial/hotel-thailand.png"
   },
   {
     "slug": "mauritius-coast",
@@ -26,12 +65,29 @@
     "image": "/images/travel/photo-1566073771259-6a8506099945.jpg"
   },
   {
+    "slug": "ubud-rainforest-retreat",
+    "title": "Ubud rainforest retreat",
+    "place": "Bali",
+    "length": "Flexible stay",
+    "summary": "A secluded villa surrounded by the deep green of the jungle.",
+    "includes": [
+      "Private pool",
+      "Daily breakfast",
+      "Wellness session"
+    ],
+    "image": "/images/travel/photo-1540541338287-41700207dee6.jpg"
+  },
+  {
     "slug": "kyoto-machiya-house",
     "title": "Kyoto machiya house",
     "place": "Kyoto",
     "length": "Flexible stay",
     "summary": "A serene traditional townhouse tucked into a quiet Kyoto lane.",
-    "includes": ["Private garden", "Tea ceremony", "Local host"],
+    "includes": [
+      "Private garden",
+      "Tea ceremony",
+      "Local host"
+    ],
     "image": "/images/travel/photo-1493976040374-85c8e12f0c0e.jpg"
   },
   {
@@ -40,7 +96,11 @@
     "place": "Zanzibar",
     "length": "Flexible stay",
     "summary": "A barefoot beachfront retreat framed by palms and warm ocean.",
-    "includes": ["Ocean-view room", "Breakfast", "Spa"],
+    "includes": [
+      "Ocean-view room",
+      "Breakfast",
+      "Spa"
+    ],
     "image": "/images/travel/photo-1573843981267-be1999ff37cd.jpg"
   },
   {
@@ -49,17 +109,12 @@
     "place": "Santorini",
     "length": "Flexible stay",
     "summary": "A private terrace above the Aegean, made for slow mornings.",
-    "includes": ["Caldera view", "Breakfast", "Private plunge pool"],
+    "includes": [
+      "Caldera view",
+      "Breakfast",
+      "Private plunge pool"
+    ],
     "image": "/images/travel/photo-1533105079780-92b9be482077.jpg"
-  },
-  {
-    "slug": "ubud-rainforest-retreat",
-    "title": "Ubud rainforest retreat",
-    "place": "Bali",
-    "length": "Flexible stay",
-    "summary": "A secluded villa surrounded by the deep green of the jungle.",
-    "includes": ["Private pool", "Daily breakfast", "Wellness session"],
-    "image": "/images/travel/photo-1540541338287-41700207dee6.jpg"
   },
   {
     "slug": "tuscan-vineyard-estate",
@@ -67,7 +122,11 @@
     "place": "Tuscany",
     "length": "Flexible stay",
     "summary": "A restored country house between vineyards and olive groves.",
-    "includes": ["Vineyard tasting", "Country breakfast", "Garden pool"],
+    "includes": [
+      "Vineyard tasting",
+      "Country breakfast",
+      "Garden pool"
+    ],
     "image": "/images/travel/photo-1516483638261-f4dbaf036963.jpg"
   }
 ]

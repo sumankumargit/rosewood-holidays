@@ -1,22 +1,22 @@
-import Cards from "@/components/Cards";
-import Hero from "@/components/Hero";
+import { Suspense } from "react";
+import ExperiencesClient from "@/components/experiences/ExperiencesClient";
 import JsonLd from "@/components/JsonLd";
-import { experiencesCatalog } from "@/lib/catalog";
 import { crumbs, pageMeta } from "@/lib/seo";
 
 const path = "/services/experiences";
-const title = "Experiences & Events";
-const description = "Private dining, celebration evenings, hot-air balloon mornings and curated local moments.";
-const image = "/images/travel/photo-1764397576341-30ccea0109c4.jpg";
+const title = "Experiences & Events — Football Tickets, F1 Grand Prix, Cruise Parties";
+const description =
+  "Football match tickets, Formula 1 Grand Prix weekends, luxury cruise parties and VIP galas — with premium seating, hospitality, transfers and stays confirmed on one reference.";
 
-export const metadata = pageMeta(title, description, path, image);
+export const metadata = pageMeta(title, description, path, "/images/editorial/events-football.png");
 
 export default function ExperiencesPage() {
   return (
-    <div className="bg-canvas pb-20">
-      <JsonLd data={crumbs([["Home", "/"], ["Services", "/services"], [title, path]])} />
-      <Hero overline="Private Access" title={title} text={description} image={image} />
-      <section className="rw-container py-14"><Cards items={experiencesCatalog} base={path} /></section>
-    </div>
+    <>
+      <JsonLd data={crumbs([["Home", "/"], ["Services", "/services"], ["Experiences & Events", path]])} />
+      <Suspense fallback={<div className="min-h-[70svh] bg-primary-dark" />}>
+        <ExperiencesClient />
+      </Suspense>
+    </>
   );
 }
