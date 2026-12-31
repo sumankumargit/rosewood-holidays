@@ -24,5 +24,50 @@
       "Family rooms"
     ],
     "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "kyoto-machiya-house",
+    "title": "Kyoto machiya house",
+    "place": "Kyoto",
+    "length": "Flexible stay",
+    "summary": "A serene traditional townhouse tucked into a quiet Kyoto lane.",
+    "includes": ["Private garden", "Tea ceremony", "Local host"],
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "zanzibar-white-sands",
+    "title": "Zanzibar white sands",
+    "place": "Zanzibar",
+    "length": "Flexible stay",
+    "summary": "A barefoot beachfront retreat framed by palms and warm ocean.",
+    "includes": ["Ocean-view room", "Breakfast", "Spa"],
+    "image": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "santorini-caldera-house",
+    "title": "Santorini caldera house",
+    "place": "Santorini",
+    "length": "Flexible stay",
+    "summary": "A private terrace above the Aegean, made for slow mornings.",
+    "includes": ["Caldera view", "Breakfast", "Private plunge pool"],
+    "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "ubud-rainforest-retreat",
+    "title": "Ubud rainforest retreat",
+    "place": "Bali",
+    "length": "Flexible stay",
+    "summary": "A secluded villa surrounded by the deep green of the jungle.",
+    "includes": ["Private pool", "Daily breakfast", "Wellness session"],
+    "image": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "tuscan-vineyard-estate",
+    "title": "Tuscan vineyard estate",
+    "place": "Tuscany",
+    "length": "Flexible stay",
+    "summary": "A restored country house between vineyards and olive groves.",
+    "includes": ["Vineyard tasting", "Country breakfast", "Garden pool"],
+    "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=85"
   }
 ]

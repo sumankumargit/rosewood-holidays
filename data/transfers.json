@@ -24,5 +24,50 @@
       "Flexible stops"
     ],
     "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "bali-private-arrival",
+    "title": "Bali private arrival",
+    "place": "Bali",
+    "length": "One way",
+    "summary": "A smooth airport welcome and an unhurried drive to your stay.",
+    "includes": ["Meet and greet", "Air-conditioned car", "Flight tracking"],
+    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "amalfi-coast-car-and-driver",
+    "title": "Amalfi coast car and driver",
+    "place": "Italy",
+    "length": "Half day",
+    "summary": "Take the coastal road with a local driver and time for every view.",
+    "includes": ["Private vehicle", "Local driver", "Flexible stops"],
+    "image": "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "maldives-seaplane-connection",
+    "title": "Maldives seaplane connection",
+    "place": "Maldives",
+    "length": "One way",
+    "summary": "Coordinate your onward island transfer with your resort arrival.",
+    "includes": ["Arrival coordination", "Lounge access", "Luggage assistance"],
+    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "florence-to-tuscany",
+    "title": "Florence to the Tuscan hills",
+    "place": "Italy",
+    "length": "One way",
+    "summary": "Travel from the city to your countryside retreat in comfort.",
+    "includes": ["Private transfer", "Door-to-door service", "Child seats on request"],
+    "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "kyoto-private-driver",
+    "title": "Kyoto private driver",
+    "place": "Japan",
+    "length": "Full day",
+    "summary": "Explore further with a dedicated car and a driver who knows the city.",
+    "includes": ["Private vehicle", "English-speaking driver", "Flexible itinerary"],
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
   }
 ]

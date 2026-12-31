@@ -24,5 +24,50 @@
       "Catering"
     ],
     "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "kyoto-tea-and-garden",
+    "title": "Tea and stillness in Kyoto",
+    "place": "Kyoto",
+    "length": "3 hours",
+    "summary": "A private tea gathering in a garden that feels a world away.",
+    "includes": ["Tea host", "Seasonal sweets", "Garden access"],
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "maldives-private-yacht",
+    "title": "Maldives private yacht",
+    "place": "Maldives",
+    "length": "Half day",
+    "summary": "Set out for a private sail, a quiet sandbank and clear-water swims.",
+    "includes": ["Private yacht", "Island picnic", "Snorkel equipment"],
+    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "marrakech-cooking-table",
+    "title": "A Marrakech cooking table",
+    "place": "Morocco",
+    "length": "4 hours",
+    "summary": "Shop the souk, cook with a local family and share the meal.",
+    "includes": ["Market walk", "Private cooking lesson", "Lunch"],
+    "image": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "serengeti-sunrise-flight",
+    "title": "Serengeti at first light",
+    "place": "Tanzania",
+    "length": "Morning",
+    "summary": "See the plains wake from the calm of a hot-air balloon.",
+    "includes": ["Balloon flight", "Bush breakfast", "Transfers"],
+    "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "amalfi-coast-private-cinema",
+    "title": "Cinema beneath the stars",
+    "place": "Amalfi Coast",
+    "length": "Evening",
+    "summary": "A private film night with a coastal view and a table set for two.",
+    "includes": ["Private screening", "Dinner hamper", "Seaside setting"],
+    "image": "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=1400&q=85"
   }
 ]

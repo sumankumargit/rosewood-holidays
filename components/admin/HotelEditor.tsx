@@ -11,7 +11,12 @@ export default function HotelEditor({ id }: { id?: string }) {
   const [data, setData] = useState<Row>({ status: "Draft", rooms: [] });
   const [tab, setTab] = useState(0);
   const [problem, setProblem] = useState("");
-  useEffect(() => { const found = rows?.find((h) => h.id === id); if (found) setData(found); }, [rows, id]);
+  useEffect(() => {
+    const found = rows?.find((h) => h.id === id);
+    if (!found) return;
+    const raf = window.requestAnimationFrame(() => setData(found));
+    return () => window.cancelAnimationFrame(raf);
+  }, [rows, id]);
   if (!rows) return <p>{error || "Loading"}</p>;
   if (id && !rows.some((h) => h.id === id)) return <p>Hotel not found.</p>;
   const set = (k: string, v: unknown) => setData((d) => ({ ...d, [k]: v }));

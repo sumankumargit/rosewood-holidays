@@ -24,5 +24,50 @@
       "Snorkel gear"
     ],
     "image": "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "cyclades-private-sailing",
+    "title": "Cyclades private sailing",
+    "place": "Greece",
+    "length": "Full day",
+    "summary": "Sail between quiet coves and whitewashed island villages.",
+    "includes": ["Private yacht", "Lunch on board", "Swim stops"],
+    "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "nile-sunset-dhow",
+    "title": "Nile sunset dhow",
+    "place": "Egypt",
+    "length": "3 hours",
+    "summary": "A gentle river journey as the city glows in the evening light.",
+    "includes": ["Traditional sailboat", "Refreshments", "Private guide"],
+    "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "halong-bay-heritage-cruise",
+    "title": "Ha Long Bay heritage cruise",
+    "place": "Vietnam",
+    "length": "Overnight",
+    "summary": "Wake among limestone islands on a beautifully restored vessel.",
+    "includes": ["Cabin stay", "Regional dining", "Kayak excursion"],
+    "image": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "caribbean-sailing-day",
+    "title": "Caribbean sailing day",
+    "place": "Caribbean",
+    "length": "Full day",
+    "summary": "A day of open water, secluded beaches and unhurried island time.",
+    "includes": ["Small-group sailing", "Island lunch", "Snorkel kit"],
+    "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "norwegian-fjord-view",
+    "title": "Norwegian fjord view",
+    "place": "Norway",
+    "length": "Half day",
+    "summary": "Glide beneath dramatic cliffs on a small, comfortable vessel.",
+    "includes": ["Fjord cruise", "Local captain", "Hot drinks"],
+    "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85"
   }
 ]

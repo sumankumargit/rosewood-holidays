@@ -21,7 +21,8 @@
     "request": "Quiet room if possible",
     "executive": "",
     "remarks": "",
-    "history": []
+    "history": [],
+    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "RWH-1002",
@@ -45,7 +46,8 @@
     "request": "Quiet room if possible",
     "executive": "",
     "remarks": "",
-    "history": []
+    "history": [],
+    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "RWH-1003",
@@ -69,7 +71,8 @@
     "request": "Quiet room if possible",
     "executive": "",
     "remarks": "",
-    "history": []
+    "history": [],
+    "image": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "RWH-1004",
@@ -93,6 +96,82 @@
     "request": "Quiet room if possible",
     "executive": "",
     "remarks": "",
-    "history": []
+    "history": [],
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85"
+  },
+  {
+    "id": "RWH-1005",
+    "kind": "Booking",
+    "source": "Web",
+    "hotelId": "A-4",
+    "hotel": "Kyoto Lantern House",
+    "name": "Sample Guest Five",
+    "email": "guest5@example.com",
+    "phone": "+91 00000 00000",
+    "nationality": "Indian",
+    "adults": 2,
+    "children": 0,
+    "childAges": "",
+    "checkIn": "2027-04-12",
+    "checkOut": "2027-04-17",
+    "amount": "INR 1,12,000",
+    "payment": "Pending",
+    "status": "New",
+    "lead": "Web",
+    "request": "High floor if available",
+    "executive": "",
+    "remarks": "",
+    "history": [],
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85"
+  },
+  {
+    "id": "RWH-1006",
+    "kind": "Query",
+    "source": "Mobile",
+    "hotelId": "A-5",
+    "hotel": "Zanzibar White Sands",
+    "name": "Sample Guest Six",
+    "email": "guest6@example.com",
+    "phone": "+91 00000 00000",
+    "nationality": "Indian",
+    "adults": 2,
+    "children": 0,
+    "childAges": "",
+    "checkIn": "2027-05-03",
+    "checkOut": "2027-05-09",
+    "amount": "INR 1,48,000",
+    "payment": "Pending",
+    "status": "Quoted",
+    "lead": "Mobile",
+    "request": "Ocean-facing room",
+    "executive": "",
+    "remarks": "",
+    "history": [],
+    "image": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1000&q=85"
+  },
+  {
+    "id": "RWH-1007",
+    "kind": "Booking",
+    "source": "B2B Agent",
+    "hotelId": "A-6",
+    "hotel": "Santorini Caldera House",
+    "name": "Sample Guest Seven",
+    "email": "guest7@example.com",
+    "phone": "+91 00000 00000",
+    "nationality": "Indian",
+    "adults": 2,
+    "children": 1,
+    "childAges": "8",
+    "checkIn": "2027-06-18",
+    "checkOut": "2027-06-23",
+    "amount": "INR 1,76,000",
+    "payment": "Pending",
+    "status": "Confirmed",
+    "lead": "B2B Agent",
+    "request": "Celebration amenities",
+    "executive": "",
+    "remarks": "",
+    "history": [],
+    "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85"
   }
 ]

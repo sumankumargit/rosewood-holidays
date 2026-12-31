@@ -9,7 +9,12 @@ export default function Bookings() {
   const [kind, setKind] = useState("All");
   const [hotel, setHotel] = useState("");
   const [open, setOpen] = useState<Row | null>(null);
-  useEffect(() => setHotel(new URLSearchParams(location.search).get("hotel") || ""), []);
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      setHotel(new URLSearchParams(location.search).get("hotel") || "");
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, []);
   const list = (rows || []).filter((r) => (kind === "All" || r.kind === kind) && (!hotel || r.hotelId === hotel));
   const set = (k: string, v: string) => setOpen((o) => o && { ...o, [k]: v });
 

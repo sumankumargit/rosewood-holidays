@@ -24,5 +24,50 @@
       "Private driver"
     ],
     "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "sri-lanka-coast-and-culture",
+    "title": "Sri Lanka coast and culture",
+    "place": "Sri Lanka",
+    "length": "8 nights",
+    "summary": "Tea country, ancient cities and an easy-going southern shore.",
+    "includes": ["Boutique stays", "Private driver", "Heritage tour"],
+    "image": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "japan-between-seasons",
+    "title": "Japan, between seasons",
+    "place": "Japan",
+    "length": "9 nights",
+    "summary": "A considered journey from Kyoto's quiet lanes to Tokyo's bright energy.",
+    "includes": ["Handpicked hotels", "Rail pass", "Local host"],
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "serengeti-safari-retreat",
+    "title": "Serengeti safari retreat",
+    "place": "Tanzania",
+    "length": "6 nights",
+    "summary": "Days on safari and evenings beneath an unforgettable African sky.",
+    "includes": ["Safari lodge", "Private game drives", "Park fees"],
+    "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "amalfi-coast-slow-escape",
+    "title": "Amalfi coast, at your own pace",
+    "place": "Italy",
+    "length": "6 nights",
+    "summary": "Cliffside views, long lunches and the loveliest coastal villages.",
+    "includes": ["Sea-view stay", "Private transfers", "Boat day"],
+    "image": "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "marrakech-and-atlas",
+    "title": "Marrakech and the Atlas",
+    "place": "Morocco",
+    "length": "5 nights",
+    "summary": "A riad in the medina, followed by stillness in the mountains.",
+    "includes": ["Riad stay", "Local guide", "Atlas day trip"],
+    "image": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1400&q=85"
   }
 ]

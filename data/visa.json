@@ -24,5 +24,50 @@
       "Application help"
     ],
     "image": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "japan-travel-document-check",
+    "title": "Japan travel document check",
+    "place": "Japan",
+    "length": "Timing varies",
+    "summary": "A tailored checklist based on your passport, route and length of stay.",
+    "includes": ["Eligibility guidance", "Document checklist", "Pre-travel review"],
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "schengen-visa-guidance",
+    "title": "Schengen visa guidance",
+    "place": "Europe",
+    "length": "Timing varies",
+    "summary": "Organise your supporting documents for a smoother application process.",
+    "includes": ["Application checklist", "Appointment guidance", "Document review"],
+    "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "indonesia-entry-support",
+    "title": "Indonesia entry support",
+    "place": "Indonesia",
+    "length": "Timing varies",
+    "summary": "Check the latest entry requirements for your journey to Indonesia.",
+    "includes": ["Eligibility check", "Entry guidance", "Document checklist"],
+    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "egypt-visitor-visa",
+    "title": "Egypt visitor visa support",
+    "place": "Egypt",
+    "length": "Timing varies",
+    "summary": "Practical guidance to help prepare your visitor visa application.",
+    "includes": ["Document checklist", "Form review", "Travel date guidance"],
+    "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "india-evisa-guidance",
+    "title": "India e-visa guidance",
+    "place": "India",
+    "length": "Timing varies",
+    "summary": "A clear document checklist and application preparation support.",
+    "includes": ["Eligibility guidance", "Photo requirements", "Application review"],
+    "image": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1400&q=85"
   }
 ]

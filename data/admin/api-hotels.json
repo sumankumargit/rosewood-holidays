@@ -31,5 +31,49 @@
     "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=80",
     "supplier": "Sample supplier",
     "synced": "Not connected yet"
+  },
+  {
+    "id": "A-4",
+    "title": "Kyoto Lantern House",
+    "place": "Kyoto",
+    "stars": "5",
+    "price": "560",
+    "currency": "USD",
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85",
+    "supplier": "Rosewood collection",
+    "synced": "Not connected yet"
+  },
+  {
+    "id": "A-5",
+    "title": "Zanzibar White Sands",
+    "place": "Zanzibar",
+    "stars": "5",
+    "price": "480",
+    "currency": "USD",
+    "image": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1400&q=85",
+    "supplier": "Rosewood collection",
+    "synced": "Not connected yet"
+  },
+  {
+    "id": "A-6",
+    "title": "Santorini Caldera House",
+    "place": "Santorini",
+    "stars": "5",
+    "price": "690",
+    "currency": "EUR",
+    "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85",
+    "supplier": "Rosewood collection",
+    "synced": "Not connected yet"
+  },
+  {
+    "id": "A-7",
+    "title": "Tuscan Vineyard Estate",
+    "place": "Tuscany",
+    "stars": "5",
+    "price": "510",
+    "currency": "EUR",
+    "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=85",
+    "supplier": "Rosewood collection",
+    "synced": "Not connected yet"
   }
 ]

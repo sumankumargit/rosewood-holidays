@@ -1,46 +1,51 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import EnquiryForm from "@/components/EnquiryForm";
-import Hero from "@/components/Hero";
+import HotelDetailClient from "@/components/hotels/HotelDetailClient";
 import JsonLd from "@/components/JsonLd";
-import items from "@/data/hotels.json";
+import { hotelsCatalog } from "@/lib/catalog";
 import { crumbs, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const base = "/hotels";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return items.map((i) => ({ slug: i.slug }));
+  return hotelsCatalog.map((h) => ({ slug: h.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const item = items.find((i) => i.slug === slug);
-  if (!item) return {};
-  return pageMeta(`${item.title}, ${item.place}`, item.summary, `${base}/${slug}`, item.image);
+  const hotel = hotelsCatalog.find((h) => h.slug === slug);
+  if (!hotel) return {};
+  return pageMeta(
+    `${hotel.title}, ${hotel.place}`,
+    `${hotel.summary} View rooms, amenities, policies and sample INR rates.`,
+    `/hotels/${slug}`,
+    hotel.image
+  );
 }
 
-export default async function Page({ params }: Props) {
+export default async function HotelDetailPage({ params }: Props) {
   const { slug } = await params;
-  const item = items.find((i) => i.slug === slug);
-  if (!item) notFound();
-  const url = `${site.url}${base}/${slug}`;
+  const hotel = hotelsCatalog.find((h) => h.slug === slug);
+  if (!hotel) notFound();
+  const similar = hotelsCatalog.filter((h) => h.slug !== hotel.slug);
+
   return (
-    <div className="page-hotels-detail">
-      <JsonLd data={crumbs([["Home", "/"], ["Hotels", base], [item.title, `${base}/${slug}`]])} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Hotel", name: item.title, description: item.summary, image: item.image, url }} />
-      <Hero title={item.title} text={`${item.place}, ${item.length.toLowerCase()}`} image={item.image} />
-      <section className="wrap split">
-        <div>
-          <Link href={base} className="back">Back to {"Hotels"}</Link>
-          <h2>Overview</h2>
-          <p>{item.summary}</p>
-          <ul>{item.includes.map((x) => <li key={x}>{x}</li>)}</ul>
-        </div>
-        <div className="box"><h2>Ask for a quote</h2><EnquiryForm subject={item.title} /></div>
-      </section>
-    </div>
+    <>
+      <JsonLd data={crumbs([["Home", "/"], ["Hotels", "/hotels"], [hotel.title, `/hotels/${slug}`]])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Hotel",
+          name: hotel.title,
+          description: hotel.summary,
+          image: hotel.image,
+          starRating: { "@type": "Rating", ratingValue: hotel.stars },
+          address: { "@type": "PostalAddress", addressLocality: hotel.place },
+          url: `${site.url}/hotels/${slug}`,
+        }}
+      />
+      <HotelDetailClient hotel={hotel} similar={similar} />
+    </>
   );
 }

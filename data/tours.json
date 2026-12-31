@@ -24,5 +24,50 @@
       "Guide"
     ],
     "image": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "kyoto-hidden-lanes",
+    "title": "Kyoto's hidden lanes",
+    "place": "Japan",
+    "length": "Half day",
+    "summary": "Explore quiet shrines and neighbourhoods with a local guide.",
+    "includes": ["Private guide", "Temple visits", "Hotel pickup"],
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "petra-by-candlelight",
+    "title": "Petra by candlelight",
+    "place": "Jordan",
+    "length": "Evening",
+    "summary": "Walk the Siq after dusk and find the Treasury softly illuminated.",
+    "includes": ["Round-trip transfer", "Local guide", "Entry assistance"],
+    "image": "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "marrakech-medina-walk",
+    "title": "Marrakech medina walk",
+    "place": "Morocco",
+    "length": "3 hours",
+    "summary": "Meet makers, taste local favourites and learn the stories behind the souks.",
+    "includes": ["Local guide", "Market tastings", "Small group"],
+    "image": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "serengeti-private-game-drive",
+    "title": "Serengeti private game drive",
+    "place": "Tanzania",
+    "length": "Full day",
+    "summary": "Set out with an expert naturalist and follow the day at your pace.",
+    "includes": ["Private 4x4", "Naturalist guide", "Picnic lunch"],
+    "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85"
+  },
+  {
+    "slug": "phi-phi-island-hopping",
+    "title": "Phi Phi island-hopping",
+    "place": "Thailand",
+    "length": "Full day",
+    "summary": "Visit emerald lagoons and quieter coves aboard a private longtail.",
+    "includes": ["Private boat", "Park fees", "Local lunch"],
+    "image": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=85"
   }
 ]
