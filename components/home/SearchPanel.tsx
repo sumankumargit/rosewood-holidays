@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Building2,
   Calendar,
@@ -34,12 +34,14 @@ const TABS: { key: ServiceKey; label: string; route: string; icon: React.Compone
   { key: "visa", label: "Visa", route: "/services/visa", icon: FileCheck2 },
 ];
 
-export default function SearchPanel() {
+export default function SearchPanel({ embedded = false }: { embedded?: boolean }) {
   const router = useRouter();
   const { recentSearches, addRecentSearch } = usePreferences();
 
   const anchorRef = useRef<HTMLDivElement | null>(null);
+  const tabListRef = useRef<HTMLDivElement | null>(null);
   const [stickyVisible, setStickyVisible] = useState(false);
+  const [tabIndicator, setTabIndicator] = useState({ left: 0, width: 0 });
 
   const [tab, setTab] = useState<ServiceKey>("hotels");
   const [query, setQuery] = useState("");
@@ -67,6 +69,18 @@ export default function SearchPanel() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const selectedTab = tabListRef.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+      if (!selectedTab) return;
+      setTabIndicator({ left: selectedTab.offsetLeft, width: selectedTab.offsetWidth });
+    };
+
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [tab]);
 
   const suggestions = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -107,15 +121,26 @@ export default function SearchPanel() {
 
   return (
     <>
-      <div ref={anchorRef} className="relative z-30 -mt-16 md:-mt-20">
+      <div
+        ref={anchorRef}
+        className={`relative z-30 ${
+          embedded ? "rw-hero-search-enter -translate-y-[69px] md:translate-y-0" : "-mt-16 md:-mt-20"
+        }`}
+      >
         <div className="rw-container">
-          <div className="rounded-[24px] border border-border bg-surface p-4 shadow-[var(--shadow-raised)] md:p-6">
+          <div className="rw-hero-search-card rounded-[24px] border border-border bg-surface/95 p-3 shadow-[var(--shadow-raised)] backdrop-blur-xl sm:p-4 md:p-6">
             {/* Service tabs */}
             <div
+              ref={tabListRef}
               role="tablist"
               aria-label="Choose a travel service"
-              className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-border pb-3.5"
+              className="rw-hero-search-tabs no-scrollbar relative flex gap-1.5 overflow-x-auto border-b border-border pb-3.5"
             >
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-0 h-11 rounded-full bg-primary shadow-sm transition-[transform,width] duration-300 ease-[var(--ease-luxury)]"
+                style={{ width: tabIndicator.width, transform: `translateX(${tabIndicator.left}px)` }}
+              />
               {TABS.map((item) => {
                 const Icon = item.icon;
                 const selected = item.key === tab;
@@ -129,9 +154,9 @@ export default function SearchPanel() {
                       setTab(item.key);
                       setExtraSelect("");
                     }}
-                    className={`relative flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold whitespace-nowrap transition-all duration-200 md:text-[13px] ${
+                    className={`relative z-10 flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold whitespace-nowrap transition-colors duration-200 md:text-[13px] ${
                       selected
-                        ? "bg-primary text-white shadow-sm"
+                        ? "text-white"
                         : "text-text-muted hover:bg-sand hover:text-primary"
                     }`}
                   >
@@ -143,11 +168,11 @@ export default function SearchPanel() {
             </div>
 
             {/* Search fields */}
-            <form onSubmit={handleSearch} className="pt-4">
+            <form onSubmit={handleSearch} className="rw-hero-search-form pt-4">
               {tab === "hotels" ? (
-                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-[1.45fr_1.1fr_0.95fr_0.75fr_auto] lg:items-end">
+                <div className="rw-hero-search-fields grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-2 lg:grid-cols-[1.45fr_1.1fr_0.95fr_0.75fr_auto] lg:items-end">
                   {/* City / Property autocomplete */}
-                  <div className="relative">
+                  <div className="relative col-span-2 lg:col-span-1">
                     <label htmlFor="hotel-dest-input" className="block text-[11px] font-semibold tracking-[0.08em] text-gold-text uppercase mb-1.5">
                       City or property
                     </label>
@@ -221,7 +246,7 @@ export default function SearchPanel() {
                   </div>
 
                   {/* Price range */}
-                  <div>
+                  <div className="col-span-2 hidden sm:block lg:col-span-1">
                     <label htmlFor="hotel-price-range" className="mb-1.5 block text-[11px] font-semibold tracking-[0.08em] text-gold-text uppercase">
                       Budget / night
                     </label>
@@ -240,15 +265,15 @@ export default function SearchPanel() {
 
                   <button
                     type="submit"
-                    className="rw-btn rw-btn-primary rw-btn-lg rw-shine w-full md:col-span-2 lg:col-span-1 lg:w-auto"
+                    className="rw-btn rw-btn-primary rw-btn-lg rw-shine col-span-2 w-full md:col-span-2 lg:col-span-1 lg:w-auto"
                   >
                     <Search className="h-4 w-4" strokeWidth={1.8} />
                     Search
                   </button>
                 </div>
               ) : (
-                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end">
-                  <div>
+                <div className="rw-hero-search-fields grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end">
+                  <div className="col-span-2 lg:col-span-1">
                     <label htmlFor="srv-dest-input" className="mb-1.5 block text-[11px] font-semibold tracking-[0.08em] text-gold-text uppercase">
                       {tab === "visa" ? "Destination country" : tab === "cruises" ? "Region or port" : "Destination or city"}
                     </label>
@@ -333,7 +358,7 @@ export default function SearchPanel() {
                     />
                   </div>
 
-                  <button type="submit" className="rw-btn rw-btn-primary rw-btn-lg rw-shine w-full md:col-span-2 lg:col-span-1 lg:w-auto">
+                  <button type="submit" className="rw-btn rw-btn-primary rw-btn-lg rw-shine col-span-2 w-full md:col-span-2 lg:col-span-1 lg:w-auto">
                     <Search className="h-4 w-4" strokeWidth={1.8} />
                     Search {activeTab.label.toLowerCase()}
                   </button>
@@ -341,7 +366,7 @@ export default function SearchPanel() {
               )}
 
               {/* Subtle secondary row: nationality + recent searches */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3 text-xs text-text-muted">
+              <div className="mt-3.5 hidden flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3 text-xs text-text-muted sm:flex">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold text-primary-dark">Nationality:</span>
                   <select

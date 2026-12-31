@@ -5,7 +5,7 @@ export function pageMeta(
   title: string,
   description: string,
   path: string,
-  image = "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=80"
+  image = "/images/travel/photo-1514282401047-d79a71a590e8.jpg"
 ): Metadata {
   const absoluteTitle = path === "/" ? `${site.name} — ${title}` : `${title} | ${site.name}`;
   return {

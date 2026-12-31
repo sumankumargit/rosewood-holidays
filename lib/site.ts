@@ -25,19 +25,19 @@ export const serviceMenuItems = [
     label: "Tours & Activities",
     href: "/services/tours-activities",
     description: "Guided city walks, island boats and desert evenings.",
-    image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+    image: "/images/travel/photo-1528181304800-259b08848526.jpg",
   },
   {
     label: "Experiences & Events",
     href: "/services/experiences",
     description: "Private beach tables, celebrations and cultural access.",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/travel/photo-1764397576341-30ccea0109c4.jpg",
   },
   {
     label: "Visa Services",
     href: "/services/visa",
     description: "Checklists, document review and appointment guidance.",
-    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80",
+    image: "/images/travel/photo-1516483638261-f4dbaf036963.jpg",
   },
 ] as const;
 

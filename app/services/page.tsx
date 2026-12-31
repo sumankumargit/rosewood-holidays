@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/TravelImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Hero from "@/components/Hero";
@@ -10,43 +10,43 @@ const allServices = [
     title: "Hotels & Resorts",
     href: "/hotels",
     desc: "Handpicked stays with transparent taxes, room comparisons and cancellation terms.",
-    image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/travel/photo-1582719508461-905c673771fd.jpg",
   },
   {
     title: "Holiday Packages",
     href: "/holiday-packages",
     desc: "Private and fixed-departure itineraries paced around honeymoon, family or luxury travel.",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/travel/photo-1514282401047-d79a71a590e8.jpg",
   },
   {
     title: "Private Transfers",
     href: "/transfers",
     desc: "Airport meet-and-greet, flight tracking and dedicated chauffeur hire.",
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/travel/photo-1449965408869-eaa3f722e40d.jpg",
   },
   {
     title: "Tours & Activities",
     href: "/services/tours-activities",
     desc: "Guided heritage walks, desert safaris and private island boat days.",
-    image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/travel/photo-1528181304800-259b08848526.jpg",
   },
   {
     title: "Experiences & Events",
     href: "/services/experiences",
     desc: "Private beach dinners, celebration evenings and rare cultural access.",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/travel/photo-1764397576341-30ccea0109c4.jpg",
   },
   {
     title: "Cruises & Sailings",
     href: "/cruises",
     desc: "Day sails, marina dinner cruises and overnight voyages with port guidance.",
-    image: "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/travel/photo-1548574505-5e239809ee19.jpg",
   },
   {
     title: "Visa Services",
     href: "/services/visa",
     desc: "Country-specific checklists, six-month validity checks and application preparation.",
-    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/travel/photo-1516483638261-f4dbaf036963.jpg",
   },
 ];
 

@@ -6,7 +6,7 @@
     "stars": "4",
     "price": "420",
     "currency": "AED",
-    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80",
+    "image": "/images/travel/photo-1512453979798-5ea266f8880c.jpg",
     "supplier": "Sample supplier",
     "synced": "Not connected yet"
   },
@@ -17,7 +17,7 @@
     "stars": "5",
     "price": "390",
     "currency": "USD",
-    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=80",
+    "image": "/images/travel/photo-1514282401047-d79a71a590e8.jpg",
     "supplier": "Sample supplier",
     "synced": "Not connected yet"
   },
@@ -28,7 +28,7 @@
     "stars": "4",
     "price": "140",
     "currency": "USD",
-    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=80",
+    "image": "/images/travel/photo-1537996194471-e657df975ab4.jpg",
     "supplier": "Sample supplier",
     "synced": "Not connected yet"
   },
@@ -39,7 +39,7 @@
     "stars": "5",
     "price": "560",
     "currency": "USD",
-    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85",
+    "image": "/images/travel/photo-1493976040374-85c8e12f0c0e.jpg",
     "supplier": "Rosewood collection",
     "synced": "Not connected yet"
   },
@@ -50,7 +50,7 @@
     "stars": "5",
     "price": "480",
     "currency": "USD",
-    "image": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1400&q=85",
+    "image": "/images/travel/photo-1573843981267-be1999ff37cd.jpg",
     "supplier": "Rosewood collection",
     "synced": "Not connected yet"
   },
@@ -61,7 +61,7 @@
     "stars": "5",
     "price": "690",
     "currency": "EUR",
-    "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85",
+    "image": "/images/travel/photo-1533105079780-92b9be482077.jpg",
     "supplier": "Rosewood collection",
     "synced": "Not connected yet"
   },
@@ -72,7 +72,7 @@
     "stars": "5",
     "price": "510",
     "currency": "EUR",
-    "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=85",
+    "image": "/images/travel/photo-1516483638261-f4dbaf036963.jpg",
     "supplier": "Rosewood collection",
     "synced": "Not connected yet"
   }

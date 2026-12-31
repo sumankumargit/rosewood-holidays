@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/TravelImage";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -96,54 +96,52 @@ export default function HomeSections() {
                 </div>
               </MotionReveal>
 
-              <div className="rw-snap-rail mt-8 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-3">
+              <div className="rw-snap-rail mt-8 md:auto-rows-fr md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-3">
                 {filteredOffers.map((offer) => (
                   <article
                     key={offer.id}
                     className="rw-card flex w-[86vw] flex-col overflow-hidden sm:w-[360px] md:w-auto"
                   >
-                    <div className="grid grid-cols-[110px_1fr] gap-4 p-4">
-                      <div className="relative h-full min-h-[116px] overflow-hidden rounded-xl bg-sand">
-                        <Image
-                          src={offer.image}
-                          alt={offer.title}
-                          fill
-                          sizes="120px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-[11px] font-semibold tracking-wide text-gold-text uppercase">
-                          {offer.service} · Sample
-                        </span>
-                        <h3 className="mt-1 font-sans text-sm font-semibold leading-snug text-primary-dark">
-                          {offer.title}
-                        </h3>
-                        <p className="mt-1 line-clamp-2 text-xs text-text-muted">
-                          {offer.description}
-                        </p>
-                        <div className="mt-auto pt-3 flex items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => copyCode(offer.code)}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-dashed border-primary/50 bg-rose/45 px-2.5 text-[11px] font-semibold tracking-wider text-primary-dark transition hover:bg-rose"
-                          >
-                            {copiedCode === offer.code ? (
-                              <>
-                                <Check className="h-3.5 w-3.5 text-success" strokeWidth={2} />
-                                Copied
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-3 w-3" strokeWidth={1.6} />
-                                {offer.code}
-                              </>
-                            )}
-                          </button>
-                          <Link href="/offers" className="text-xs font-semibold text-primary hover:underline">
-                            Terms
-                          </Link>
-                        </div>
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand">
+                      <Image
+                        src={offer.image}
+                        alt={offer.title}
+                        fill
+                        sizes="(max-width: 768px) 86vw, (max-width: 1024px) 45vw, 30vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-4">
+                      <span className="text-[11px] font-semibold tracking-wide text-gold-text uppercase">
+                        {offer.service} · Sample
+                      </span>
+                      <h3 className="mt-1 min-h-[2.5rem] line-clamp-2 font-sans text-sm font-semibold leading-snug text-primary-dark">
+                        {offer.title}
+                      </h3>
+                      <p className="mt-1 min-h-[2.5rem] line-clamp-2 text-xs text-text-muted">
+                        {offer.description}
+                      </p>
+                      <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => copyCode(offer.code)}
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-dashed border-primary/50 bg-rose/45 px-2.5 text-[11px] font-semibold tracking-wider text-primary-dark transition hover:bg-rose"
+                        >
+                          {copiedCode === offer.code ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-success" strokeWidth={2} />
+                              Copied
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" strokeWidth={1.6} />
+                              {offer.code}
+                            </>
+                          )}
+                        </button>
+                        <Link href="/offers" className="text-xs font-semibold text-primary hover:underline">
+                          Terms
+                        </Link>
                       </div>
                     </div>
                   </article>
@@ -401,7 +399,7 @@ export default function HomeSections() {
             <div className="rw-container">
               <div className="relative overflow-hidden rounded-[28px] bg-primary-dark">
                 <Image
-                  src="https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=2000&q=82"
+                  src="/images/travel/photo-1548574505-5e239809ee19.jpg"
                   alt="Cruise ship sailing open turquoise waters"
                   fill
                   sizes="100vw"

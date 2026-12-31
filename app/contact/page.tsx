@@ -9,7 +9,7 @@ export const metadata = pageMeta(
   "Contact Concierge",
   "Reach the RoseWood Holidays travel desk to plan stays, curated packages, private transfers, cruises or visa document preparation.",
   "/contact",
-  "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=80"
+  "/images/travel/photo-1516483638261-f4dbaf036963.jpg"
 );
 
 export default function ContactPage() {
@@ -20,7 +20,7 @@ export default function ContactPage() {
         overline="Private Travel Desk"
         title="Tell us what you have in mind"
         text="Share your dates, destinations and preferences. Our travel team responds with a structured, transparent plan."
-        image="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=80"
+        image="/images/travel/photo-1516483638261-f4dbaf036963.jpg"
       />
       <section className="rw-container grid gap-10 py-14 lg:grid-cols-[1fr_1.15fr]">
         <div className="space-y-6">

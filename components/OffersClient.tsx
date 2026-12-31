@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/TravelImage";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { sampleOffers } from "@/lib/content";
@@ -40,18 +40,18 @@ export default function OffersClient() {
         ))}
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((offer) => (
           <article key={offer.id} className="rw-card overflow-hidden flex flex-col">
-            <div className="relative aspect-[16/10] w-full bg-sand">
+            <div className="relative aspect-[16/9] w-full bg-sand">
               <Image src={offer.image} alt={offer.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
               <span className="absolute top-3 left-3 rounded-full bg-surface/92 px-3 py-1 text-[11px] font-semibold text-primary-dark">
                 {offer.service} · Sample
               </span>
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <h2 className="font-serif text-2xl font-semibold text-primary-dark">{offer.title}</h2>
-              <p className="mt-2 text-sm text-text-muted">{offer.description}</p>
+              <h2 className="min-h-[3.5rem] line-clamp-2 font-serif text-2xl font-semibold text-primary-dark">{offer.title}</h2>
+              <p className="mt-2 min-h-[2.75rem] line-clamp-2 text-sm text-text-muted">{offer.description}</p>
               <p className="mt-3 text-xs text-text-muted">{offer.validity}</p>
               <p className="mt-1 text-[11px] text-text-muted/90">{offer.terms}</p>
               <div className="mt-auto pt-4">

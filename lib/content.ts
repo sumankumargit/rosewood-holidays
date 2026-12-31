@@ -2,6 +2,7 @@ export type HeroSlide = {
   id: string;
   overline: string;
   headline: string;
+  highlightWord: string;
   subtitle: string;
   ctaLabel: string;
   ctaHref: string;
@@ -13,38 +14,67 @@ export type HeroSlide = {
 
 export const heroSlides: HeroSlide[] = [
   {
-    id: "slide-1",
-    overline: "Concierge-Curated Journeys",
-    headline: "Quiet luxury, thoughtfully arranged.",
-    subtitle: "Handpicked stays, private transfers, curated holidays and visa guidance — brought together with calm precision.",
-    ctaLabel: "Explore hotels",
-    ctaHref: "/hotels",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2200&q=85",
-    mobileImage: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=82",
+    id: "uae",
+    overline: "01 · United Arab Emirates",
+    headline: "Dubai, on your own time.",
+    highlightWord: "Dubai",
+    subtitle: "A skyline stay, a desert evening, or both — arranged around the way you want to travel.",
+    ctaLabel: "Discover the UAE",
+    ctaHref: "/hotels?destination=Dubai",
+    image: "/images/travel/photo-1512453979798-5ea266f8880c.jpg",
+    mobileImage: "/images/travel/hero-uae-mobile.jpg",
     startDate: "2026-01-01",
     endDate: "2027-12-31",
   },
   {
-    id: "slide-2",
-    overline: "Mediterranean Horizons",
-    headline: "Slow mornings above the Aegean.",
-    subtitle: "Whitewashed cliffside suites, private coastal transfers and sunset sailings paced entirely around you.",
-    ctaLabel: "View Santorini stay",
-    ctaHref: "/hotels/santorini-caldera-house",
-    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=2200&q=85",
-    mobileImage: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=82",
+    id: "maldives",
+    overline: "02 · Maldives",
+    headline: "Maldives, made for slow mornings.",
+    highlightWord: "Maldives",
+    subtitle: "Overwater calm, thoughtful resort transfers and unhurried days on your own island time.",
+    ctaLabel: "Find your island",
+    ctaHref: "/holiday-packages?destination=Maldives",
+    image: "/images/travel/photo-1514282401047-d79a71a590e8.jpg",
+    mobileImage: "/images/travel/hero-maldives-mobile.jpg",
     startDate: "2026-01-01",
     endDate: "2027-12-31",
   },
   {
-    id: "slide-3",
-    overline: "Heritage & Countryside",
-    headline: "Vineyards, stone villas and unhurried days.",
-    subtitle: "Escape between rolling Tuscan hills and Kyoto lantern lanes with every detail quietly taken care of.",
-    ctaLabel: "Browse holiday packages",
-    ctaHref: "/holiday-packages",
-    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2200&q=85",
-    mobileImage: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=82",
+    id: "thailand",
+    overline: "03 · Thailand",
+    headline: "Thailand, beyond the expected.",
+    highlightWord: "Thailand",
+    subtitle: "Temple mornings, island water and city nights, connected at a pace that feels like yours.",
+    ctaLabel: "Explore Thailand",
+    ctaHref: "/services/tours-activities?destination=Thailand",
+    image: "/images/travel/photo-1528181304800-259b08848526.jpg",
+    mobileImage: "/images/travel/hero-thailand-mobile.jpg",
+    startDate: "2026-01-01",
+    endDate: "2027-12-31",
+  },
+  {
+    id: "mauritius",
+    overline: "04 · Mauritius",
+    headline: "Mauritius, with room to breathe.",
+    highlightWord: "Mauritius",
+    subtitle: "Lagoon-side stays, a private island pace and the freedom to do as much — or as little — as you like.",
+    ctaLabel: "Escape to Mauritius",
+    ctaHref: "/holiday-packages?destination=Mauritius",
+    image: "/images/travel/photo-1540541338287-41700207dee6.jpg",
+    mobileImage: "/images/travel/hero-mauritius-mobile.jpg",
+    startDate: "2026-01-01",
+    endDate: "2027-12-31",
+  },
+  {
+    id: "indonesia",
+    overline: "05 · Indonesia",
+    headline: "Indonesia, wonderfully untamed.",
+    highlightWord: "Indonesia",
+    subtitle: "From Bali's green interiors to the coast, let local moments shape a more personal island escape.",
+    ctaLabel: "Explore Indonesia",
+    ctaHref: "/holiday-packages?destination=Indonesia",
+    image: "/images/travel/photo-1537996194471-e657df975ab4.jpg",
+    mobileImage: "/images/travel/hero-indonesia-mobile.jpg",
     startDate: "2026-01-01",
     endDate: "2027-12-31",
   },
@@ -70,7 +100,7 @@ export const sampleOffers: OfferItem[] = [
     code: "RWSTAYDEMO",
     validity: "Sample preview · Subject to confirmation",
     terms: "Demo placeholder coupon. Actual partner privileges are confirmed at quotation.",
-    image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1582719508461-905c673771fd.jpg",
   },
   {
     id: "off-2",
@@ -80,7 +110,7 @@ export const sampleOffers: OfferItem[] = [
     code: "RWPACKDEMO",
     validity: "Sample preview · Min 5 nights",
     terms: "Illustrative sample only. No cash value; final terms shared on booking quote.",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1514282401047-d79a71a590e8.jpg",
   },
   {
     id: "off-3",
@@ -90,7 +120,7 @@ export const sampleOffers: OfferItem[] = [
     code: "RWRIDEDEMO",
     validity: "Sample preview · Select cities",
     terms: "Sample offer for UI demonstration. Rates verified on confirmation.",
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1449965408869-eaa3f722e40d.jpg",
   },
   {
     id: "off-4",
@@ -100,7 +130,7 @@ export const sampleOffers: OfferItem[] = [
     code: "RWSAILDEMO",
     validity: "Sample preview · Selected sailings",
     terms: "Demo code illustrating coupon copy and filter UX.",
-    image: "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1548574505-5e239809ee19.jpg",
   },
   {
     id: "off-5",
@@ -110,7 +140,7 @@ export const sampleOffers: OfferItem[] = [
     code: "RWVISADEMO",
     validity: "Sample preview · 2+ applicants",
     terms: "Visa approval always rests with the respective embassy or authority.",
-    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1524492412937-b28074a5d7da.jpg",
   },
 ];
 
@@ -119,37 +149,37 @@ export const destinationMosaic = [
     name: "Maldives",
     subtitle: "Overwater calm",
     href: "/holiday-packages/maldives-lagoon",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=82",
+    image: "/images/travel/photo-1514282401047-d79a71a590e8.jpg",
   },
   {
     name: "Santorini",
     subtitle: "Caldera light",
     href: "/hotels/santorini-caldera-house",
-    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=82",
+    image: "/images/travel/photo-1533105079780-92b9be482077.jpg",
   },
   {
     name: "Kyoto",
     subtitle: "Lantern lanes",
     href: "/hotels/kyoto-machiya-house",
-    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=82",
+    image: "/images/travel/photo-1493976040374-85c8e12f0c0e.jpg",
   },
   {
     name: "Bali",
     subtitle: "Ubud sanctuary",
     href: "/hotels/ubud-rainforest-retreat",
-    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=82",
+    image: "/images/travel/photo-1537996194471-e657df975ab4.jpg",
   },
   {
     name: "Dubai",
     subtitle: "Coastal skyline",
     href: "/hotels/palm-suites-dubai",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=82",
+    image: "/images/travel/photo-1512453979798-5ea266f8880c.jpg",
   },
   {
     name: "Tuscany",
     subtitle: "Rolling estates",
     href: "/hotels/tuscan-vineyard-estate",
-    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=82",
+    image: "/images/travel/photo-1516483638261-f4dbaf036963.jpg",
   },
 ];
 
@@ -158,31 +188,31 @@ export const holidayThemes = [
     label: "Honeymoon",
     caption: "Private pools, candlelit tables and unhurried pacing",
     href: "/holiday-packages?theme=Honeymoon",
-    image: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=800&q=82",
+    image: "/images/travel/photo-1573843981267-be1999ff37cd.jpg",
   },
   {
     label: "Family",
     caption: "Interconnecting stays, smooth transfers and flexible days",
     href: "/holiday-packages?theme=Family",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=82",
+    image: "/images/travel/photo-1566073771259-6a8506099945.jpg",
   },
   {
     label: "Adventure",
     caption: "Safari drives, desert dunes and emerald island coves",
     href: "/holiday-packages?theme=Adventure",
-    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=82",
+    image: "/images/travel/photo-1516426122078-c23e76319801.jpg",
   },
   {
     label: "Luxury",
     caption: "Signature suites, private chauffeurs and rare access",
     href: "/holiday-packages?theme=Luxury",
-    image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=82",
+    image: "/images/travel/photo-1540541338287-41700207dee6.jpg",
   },
   {
     label: "Pilgrimage",
     caption: "Respectful heritage itineraries arranged with care",
     href: "/holiday-packages?destination=India",
-    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=82",
+    image: "/images/travel/photo-1524492412937-b28074a5d7da.jpg",
   },
 ];
 
@@ -194,7 +224,7 @@ export const serviceShowcase = [
     description: "Airport meet-and-greet, live flight tracking, luggage assistance, child seats and flexible full-day cars with drivers who know the route.",
     cta: "Explore transfers",
     href: "/transfers",
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=82",
+    image: "/images/travel/photo-1449965408869-eaa3f722e40d.jpg",
   },
   {
     key: "tours",
@@ -203,7 +233,7 @@ export const serviceShowcase = [
     description: "Step past the standard checklist with guided walks, limestone bay cruises, desert evenings and private half- or full-day excursions.",
     cta: "Explore tours & activities",
     href: "/services/tours-activities",
-    image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=82",
+    image: "/images/travel/photo-1528181304800-259b08848526.jpg",
   },
   {
     key: "visa",
@@ -212,7 +242,7 @@ export const serviceShowcase = [
     description: "Country-specific checklists, six-month passport validity checks, form review and appointment preparation. Approval rests with the respective authority.",
     cta: "Explore visa services",
     href: "/services/visa",
-    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=82",
+    image: "/images/travel/photo-1524492412937-b28074a5d7da.jpg",
   },
 ];
 
@@ -224,7 +254,7 @@ export const journalGuides = [
     excerpt: "Balancing early shrine walks, traditional ryokan stays and bullet-train transfers without rushing.",
     readTime: "4 min read",
     href: "/hotels/kyoto-machiya-house",
-    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1493976040374-85c8e12f0c0e.jpg",
   },
   {
     id: "guide-visa",
@@ -233,7 +263,7 @@ export const journalGuides = [
     excerpt: "A quick checklist of passport dates, supporting proofs and realistic buffer timelines before booking flights.",
     readTime: "3 min read",
     href: "/services/visa",
-    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1516483638261-f4dbaf036963.jpg",
   },
   {
     id: "guide-maldives",
@@ -242,7 +272,7 @@ export const journalGuides = [
     excerpt: "What flight landing times mean for daytime seaplanes, lounge waits and total island arrival comfort.",
     readTime: "4 min read",
     href: "/transfers/maldives-seaplane-connection",
-    image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80",
+    image: "/images/travel/photo-1514282401047-d79a71a590e8.jpg",
   },
 ];
 

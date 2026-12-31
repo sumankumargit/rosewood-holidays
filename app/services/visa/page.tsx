@@ -7,7 +7,7 @@ import { crumbs, pageMeta } from "@/lib/seo";
 const path = "/services/visa";
 const title = "Visa Services";
 const description = "Structured document checklists, six-month passport validity checks and application guidance. Approval rests solely with the authorities.";
-const image = "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=80";
+const image = "/images/travel/photo-1516483638261-f4dbaf036963.jpg";
 
 export const metadata = pageMeta(title, description, path, image);
 

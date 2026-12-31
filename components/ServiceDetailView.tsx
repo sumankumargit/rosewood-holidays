@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/TravelImage";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, CheckCircle2, MapPin, ShieldCheck, XCircle } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";

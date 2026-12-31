@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/TravelImage";
 import Link from "next/link";
 import { ArrowRight, Compass, FileCheck2, ShieldCheck } from "lucide-react";
 import Hero from "@/components/Hero";
@@ -9,7 +9,7 @@ export const metadata = pageMeta(
   "About RoseWood Holidays",
   "Learn how RoseWood Holidays approaches calm, transparent luxury travel planning across stays, holidays, cruises, transfers and visa guidance.",
   "/about",
-  "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=80"
+  "/images/travel/photo-1540541338287-41700207dee6.jpg"
 );
 
 export default function AboutPage() {
@@ -20,7 +20,7 @@ export default function AboutPage() {
         overline="Our Philosophy"
         title="Calm, considered travel planning"
         text="We believe booking a memorable trip should feel like speaking with a thoughtful hotel concierge — never navigating clutter or guesswork."
-        image="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=80"
+        image="/images/travel/photo-1540541338287-41700207dee6.jpg"
       />
 
       <section className="rw-container grid gap-12 py-16 lg:grid-cols-2 lg:items-center">
@@ -40,7 +40,7 @@ export default function AboutPage() {
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-sand shadow-[var(--shadow-raised)]">
           <Image
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=82"
+            src="/images/travel/photo-1566073771259-6a8506099945.jpg"
             alt="Serene resort courtyard"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"

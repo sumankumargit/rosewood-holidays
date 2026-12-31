@@ -10,7 +10,7 @@
       "Luggage help",
       "Flight tracking"
     ],
-    "image": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1400&q=80"
+    "image": "/images/travel/photo-1449965408869-eaa3f722e40d.jpg"
   },
   {
     "slug": "city-chauffeur",
@@ -23,7 +23,7 @@
       "Driver",
       "Flexible stops"
     ],
-    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80"
+    "image": "/images/travel/photo-1512453979798-5ea266f8880c.jpg"
   },
   {
     "slug": "bali-private-arrival",
@@ -32,7 +32,7 @@
     "length": "One way",
     "summary": "A smooth airport welcome and an unhurried drive to your stay.",
     "includes": ["Meet and greet", "Air-conditioned car", "Flight tracking"],
-    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1537996194471-e657df975ab4.jpg"
   },
   {
     "slug": "amalfi-coast-car-and-driver",
@@ -41,7 +41,7 @@
     "length": "Half day",
     "summary": "Take the coastal road with a local driver and time for every view.",
     "includes": ["Private vehicle", "Local driver", "Flexible stops"],
-    "image": "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1533587851505-d119e13fa0d7.jpg"
   },
   {
     "slug": "maldives-seaplane-connection",
@@ -50,7 +50,7 @@
     "length": "One way",
     "summary": "Coordinate your onward island transfer with your resort arrival.",
     "includes": ["Arrival coordination", "Lounge access", "Luggage assistance"],
-    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1514282401047-d79a71a590e8.jpg"
   },
   {
     "slug": "florence-to-tuscany",
@@ -59,7 +59,7 @@
     "length": "One way",
     "summary": "Travel from the city to your countryside retreat in comfort.",
     "includes": ["Private transfer", "Door-to-door service", "Child seats on request"],
-    "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1516483638261-f4dbaf036963.jpg"
   },
   {
     "slug": "kyoto-private-driver",
@@ -68,6 +68,6 @@
     "length": "Full day",
     "summary": "Explore further with a dedicated car and a driver who knows the city.",
     "includes": ["Private vehicle", "English-speaking driver", "Flexible itinerary"],
-    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1493976040374-85c8e12f0c0e.jpg"
   }
 ]

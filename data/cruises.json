@@ -10,7 +10,7 @@
       "Soft drinks",
       "Pickup on request"
     ],
-    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80"
+    "image": "/images/travel/photo-1512453979798-5ea266f8880c.jpg"
   },
   {
     "slug": "andaman-sail",
@@ -23,7 +23,7 @@
       "Lunch",
       "Snorkel gear"
     ],
-    "image": "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1400&q=80"
+    "image": "/images/travel/photo-1548574505-5e239809ee19.jpg"
   },
   {
     "slug": "cyclades-private-sailing",
@@ -32,7 +32,7 @@
     "length": "Full day",
     "summary": "Sail between quiet coves and whitewashed island villages.",
     "includes": ["Private yacht", "Lunch on board", "Swim stops"],
-    "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1533105079780-92b9be482077.jpg"
   },
   {
     "slug": "nile-sunset-dhow",
@@ -41,7 +41,7 @@
     "length": "3 hours",
     "summary": "A gentle river journey as the city glows in the evening light.",
     "includes": ["Traditional sailboat", "Refreshments", "Private guide"],
-    "image": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1503177119275-0aa32b3a9368.jpg"
   },
   {
     "slug": "halong-bay-heritage-cruise",
@@ -50,7 +50,7 @@
     "length": "Overnight",
     "summary": "Wake among limestone islands on a beautifully restored vessel.",
     "includes": ["Cabin stay", "Regional dining", "Kayak excursion"],
-    "image": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1528127269322-539801943592.jpg"
   },
   {
     "slug": "caribbean-sailing-day",
@@ -59,7 +59,7 @@
     "length": "Full day",
     "summary": "A day of open water, secluded beaches and unhurried island time.",
     "includes": ["Small-group sailing", "Island lunch", "Snorkel kit"],
-    "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1500375592092-40eb2168fd21.jpg"
   },
   {
     "slug": "norwegian-fjord-view",
@@ -68,6 +68,6 @@
     "length": "Half day",
     "summary": "Glide beneath dramatic cliffs on a small, comfortable vessel.",
     "includes": ["Fjord cruise", "Local captain", "Hot drinks"],
-    "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1518837695005-2083093ee35b.jpg"
   }
 ]

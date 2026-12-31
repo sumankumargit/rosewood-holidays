@@ -10,7 +10,7 @@ const title = "Hotels & Resorts";
 const description =
   "Browse curated beachfront, city and island hotels with transparent taxes, room comparisons and clear cancellation terms.";
 const image =
-  "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80";
+  "/images/travel/photo-1566073771259-6a8506099945.jpg";
 
 export const metadata = pageMeta(title, description, path, image);
 

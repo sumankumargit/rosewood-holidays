@@ -8,7 +8,7 @@ export const metadata = pageMeta(
   "Offers & Privileges",
   "Preview sample coupon codes and travel privileges across hotels, holiday packages, transfers, cruises and visa support.",
   path,
-  "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=80"
+  "/images/travel/photo-1582719508461-905c673771fd.jpg"
 );
 
 export default function OffersPage() {
@@ -19,7 +19,7 @@ export default function OffersPage() {
         overline="Sample Privileges"
         title="Offers & demo codes"
         text="All codes shown below are clearly marked preview samples for testing the booking summary and coupon workflow."
-        image="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=80"
+        image="/images/travel/photo-1582719508461-905c673771fd.jpg"
       />
       <section className="rw-container py-14">
         <OffersClient />

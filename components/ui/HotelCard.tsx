@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/TravelImage";
 import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, ChevronLeft, ChevronRight, Heart, MapPin, Star } from "lucide-react";

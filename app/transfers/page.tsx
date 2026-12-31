@@ -7,7 +7,7 @@ import { crumbs, pageMeta } from "@/lib/seo";
 const path = "/transfers";
 const title = "Private Transfers";
 const description = "Airport pickups, point-to-point rides and full-day chauffeurs with flight tracking and luggage help.";
-const image = "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1400&q=80";
+const image = "/images/travel/photo-1449965408869-eaa3f722e40d.jpg";
 
 export const metadata = pageMeta(title, description, path, image);
 

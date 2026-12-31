@@ -7,7 +7,7 @@ import { crumbs, pageMeta } from "@/lib/seo";
 const path = "/cruises";
 const title = "Cruises & Sailings";
 const description = "Evening dinner cruises, private island sails and overnight heritage voyages with itemized port guidance.";
-const image = "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1400&q=80";
+const image = "/images/travel/photo-1548574505-5e239809ee19.jpg";
 
 export const metadata = pageMeta(title, description, path, image);
 

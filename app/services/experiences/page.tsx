@@ -7,7 +7,7 @@ import { crumbs, pageMeta } from "@/lib/seo";
 const path = "/services/experiences";
 const title = "Experiences & Events";
 const description = "Private dining, celebration evenings, hot-air balloon mornings and curated local moments.";
-const image = "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1400&q=80";
+const image = "/images/travel/photo-1764397576341-30ccea0109c4.jpg";
 
 export const metadata = pageMeta(title, description, path, image);
 

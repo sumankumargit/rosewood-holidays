@@ -10,7 +10,7 @@
       "Private host",
       "Table styling"
     ],
-    "image": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1400&q=80"
+    "image": "/images/travel/photo-1764397576341-30ccea0109c4.jpg"
   },
   {
     "slug": "celebration-evening",
@@ -23,7 +23,7 @@
       "Decor",
       "Catering"
     ],
-    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80"
+    "image": "/images/travel/photo-1512453979798-5ea266f8880c.jpg"
   },
   {
     "slug": "kyoto-tea-and-garden",
@@ -32,7 +32,7 @@
     "length": "3 hours",
     "summary": "A private tea gathering in a garden that feels a world away.",
     "includes": ["Tea host", "Seasonal sweets", "Garden access"],
-    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1493976040374-85c8e12f0c0e.jpg"
   },
   {
     "slug": "maldives-private-yacht",
@@ -41,7 +41,7 @@
     "length": "Half day",
     "summary": "Set out for a private sail, a quiet sandbank and clear-water swims.",
     "includes": ["Private yacht", "Island picnic", "Snorkel equipment"],
-    "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1514282401047-d79a71a590e8.jpg"
   },
   {
     "slug": "marrakech-cooking-table",
@@ -50,7 +50,7 @@
     "length": "4 hours",
     "summary": "Shop the souk, cook with a local family and share the meal.",
     "includes": ["Market walk", "Private cooking lesson", "Lunch"],
-    "image": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1539020140153-e479b8c22e70.jpg"
   },
   {
     "slug": "serengeti-sunrise-flight",
@@ -59,7 +59,7 @@
     "length": "Morning",
     "summary": "See the plains wake from the calm of a hot-air balloon.",
     "includes": ["Balloon flight", "Bush breakfast", "Transfers"],
-    "image": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1516426122078-c23e76319801.jpg"
   },
   {
     "slug": "amalfi-coast-private-cinema",
@@ -68,6 +68,6 @@
     "length": "Evening",
     "summary": "A private film night with a coastal view and a table set for two.",
     "includes": ["Private screening", "Dinner hamper", "Seaside setting"],
-    "image": "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=1400&q=85"
+    "image": "/images/travel/photo-1533587851505-d119e13fa0d7.jpg"
   }
 ]

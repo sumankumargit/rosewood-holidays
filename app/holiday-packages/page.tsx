@@ -10,7 +10,7 @@ const title = "Holiday Packages";
 const description =
   "Private and fixed-departure itineraries across honeymoons, family journeys, safaris and coastal escapes — with clear day-by-day pacing.";
 const image =
-  "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=80";
+  "/images/travel/photo-1514282401047-d79a71a590e8.jpg";
 
 export const metadata = pageMeta(title, description, path, image);
 

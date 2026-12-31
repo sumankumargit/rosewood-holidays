@@ -78,11 +78,11 @@ export type ServiceCatalogItem = Item & {
 };
 
 const secondaryImages = [
-  "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80",
+  "/images/travel/photo-1582719508461-905c673771fd.jpg",
+  "/images/travel/photo-1566073771259-6a8506099945.jpg",
+  "/images/travel/photo-1540541338287-41700207dee6.jpg",
+  "/images/travel/photo-1573843981267-be1999ff37cd.jpg",
+  "/images/travel/photo-1533105079780-92b9be482077.jpg",
 ];
 
 const localityMap: Record<string, string> = {
