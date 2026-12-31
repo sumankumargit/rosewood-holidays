@@ -1,0 +1,70 @@
+[
+  {
+    "id": "TM-1",
+    "name": "Suman Kumar",
+    "email": "admin@rosewoodholidays.com",
+    "role": "Super Admin",
+    "active": true,
+    "permissions": [
+      "dashboard",
+      "records",
+      "hotels",
+      "packages",
+      "transfers",
+      "tours",
+      "experiences",
+      "cruises",
+      "visa",
+      "contact",
+      "users",
+      "team",
+      "content"
+    ],
+    "createdAt": "2026-01-10T09:00:00.000Z"
+  },
+  {
+    "id": "TM-2",
+    "name": "Priya Nair",
+    "email": "priya@rosewoodholidays.com",
+    "role": "Bookings Executive",
+    "active": true,
+    "permissions": [
+      "dashboard",
+      "records",
+      "packages",
+      "transfers",
+      "tours",
+      "visa",
+      "contact"
+    ],
+    "createdAt": "2026-06-14T09:00:00.000Z"
+  },
+  {
+    "id": "TM-3",
+    "name": "Arjun Rao",
+    "email": "arjun@rosewoodholidays.com",
+    "role": "Events Manager",
+    "active": true,
+    "permissions": [
+      "dashboard",
+      "records",
+      "experiences",
+      "cruises",
+      "contact"
+    ],
+    "createdAt": "2026-08-21T09:00:00.000Z"
+  },
+  {
+    "id": "TM-4",
+    "name": "Meera Iyer",
+    "email": "meera@rosewoodholidays.com",
+    "role": "User Manager",
+    "active": false,
+    "permissions": [
+      "dashboard",
+      "users",
+      "content"
+    ],
+    "createdAt": "2026-10-03T09:00:00.000Z"
+  }
+]

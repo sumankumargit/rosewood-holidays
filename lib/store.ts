@@ -5,6 +5,8 @@ const files = {
   hotels: "admin/manual-hotels.json",
   api: "admin/api-hotels.json",
   records: "admin/records.json",
+  users: "admin/users.json",
+  team: "admin/team.json",
 };
 
 export type Name = keyof typeof files;
@@ -18,7 +20,9 @@ export const read = async (n: Name) =>
 const save = (relPath: string, data: unknown) =>
   fs.writeFile(path.join(dataRoot, relPath), JSON.stringify(data, null, 2) + "\n");
 
-export async function write(n: "hotels" | "records", data: Record<string, unknown>[]) {
+export type WritableName = "hotels" | "records" | "users" | "team";
+
+export async function write(n: WritableName, data: Record<string, unknown>[]) {
   if (n === "hotels") {
     const live = data
       .filter((h) => h.status === "Published")

@@ -61,6 +61,15 @@ type PreferencesContextValue = {
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
+function mergeHomeSections(saved: unknown): HomeSectionConfig[] {
+  const defaults = defaultHomeSections;
+  if (!Array.isArray(saved) || saved.length === 0) return defaults;
+  return defaults.map((item) => {
+    const match = (saved as { id?: string; enabled?: boolean }[]).find((s) => s?.id === item.id);
+    return match && typeof match.enabled === "boolean" ? { ...item, enabled: match.enabled } : item;
+  });
+}
+
 function safeLoad<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
   try {
@@ -88,7 +97,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
       setRecentSearches(safeLoad("rw-recent-searches", []));
       setTrips(safeLoad("rw-demo-trips", []));
       setUser(safeLoad("rw-demo-user", null));
-      setHomeSectionsState(safeLoad("rw-home-sections", defaultHomeSections));
+      setHomeSectionsState(mergeHomeSections(safeLoad<string[]>("rw-home-sections", [])));
       setHydrated(true);
     });
     return () => window.cancelAnimationFrame(id);

@@ -31,10 +31,28 @@ export default function EnquiryForm({ subject = "Custom journey" }: { subject?: 
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setSent(true);
-        toast("Concierge enquiry saved (preview mode)", "success");
+        try {
+          const res = await fetch("/api/enquiries", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name,
+              email,
+              phone,
+              service: subject,
+              destination: guests,
+              message: notes,
+              source: "Service detail enquiry",
+            }),
+          });
+          if (!res.ok) throw new Error("send failed");
+          setSent(true);
+          toast("Enquiry received — our desk will respond shortly.", "success");
+        } catch {
+          toast("Could not send enquiry. Please try WhatsApp or email.", "error");
+        }
       }}
       className="space-y-4 rounded-[20px] border border-border bg-surface p-6 shadow-[var(--shadow-resting)]"
     >

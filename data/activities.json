@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "skydiving-over-the-palm",
+    "title": "Skydiving over the Palm",
+    "place": "Dubai",
+    "length": "Half day",
+    "summary": "Tandem freefall from 13,000 ft over the Palm Jumeirah with video and photos included.",
+    "includes": [
+      "Tandem jump",
+      "Instructor",
+      "Video & photos"
+    ],
+    "image": "/images/editorial/activity-skydiving.png"
+  },
+  {
+    "slug": "bungee-gorge-jump",
+    "title": "Bungee gorge jump",
+    "place": "Phuket · Thailand",
+    "length": "Half day",
+    "summary": "A 60-metre leap into a clear river gorge with rope-jump crew and pickup.",
+    "includes": [
+      "Jump ticket",
+      "Crew & gear",
+      "Pickup"
+    ],
+    "image": "/images/editorial/activity-bungee.png"
+  },
+  {
+    "slug": "dune-bashing-sunset",
+    "title": "Dune bashing at sunset",
+    "place": "Dubai",
+    "length": "Half day",
+    "summary": "4x4 dune driving, sandboarding and a BBQ camp under the stars.",
+    "includes": [
+      "4x4 pickup",
+      "Sandboarding",
+      "BBQ camp dinner"
+    ],
+    "image": "/images/travel/photo-1451337516015-6b6e9a44a8a3.jpg"
+  },
+  {
+    "slug": "scuba-discovery-dive",
+    "title": "Scuba discovery dive",
+    "place": "Maldives",
+    "length": "Half day",
+    "summary": "A guided two-tank reef dive with equipment and a certified instructor.",
+    "includes": [
+      "Equipment",
+      "Instructor",
+      "Boat ride"
+    ],
+    "image": "/images/travel/photo-1544551763-46a013bb70d5.jpg"
+  },
+  {
+    "slug": "jet-ski-lagoon-run",
+    "title": "Jet ski lagoon run",
+    "place": "Bali",
+    "length": "1 hour",
+    "summary": "High-speed guided jet ski circuit across a calm turquoise lagoon.",
+    "includes": [
+      "Jet ski rental",
+      "Guide",
+      "Life vest"
+    ],
+    "image": "/images/travel/photo-1500375592092-40eb2168fd21.jpg"
+  },
+  {
+    "slug": "parasailing-bay-view",
+    "title": "Parasailing bay view",
+    "place": "Phuket",
+    "length": "1 hour",
+    "summary": "Soar 50 metres above the bay for a panoramic view of the limestone cliffs.",
+    "includes": [
+      "Parasail flight",
+      "Boat ride",
+      "Life vest"
+    ],
+    "image": "/images/travel/photo-1518837695005-2083093ee35b.jpg"
+  }
+]

@@ -5,27 +5,35 @@ type HeroProps = {
   text: string;
   image: string;
   overline?: string;
+  children?: React.ReactNode;
+  compact?: boolean;
 };
 
-export default function Hero({ title, text, image, overline = "RoseWood Collection" }: HeroProps) {
+export default function Hero({ title, text, image, overline = "RoseWood Collection", children, compact = false }: HeroProps) {
   return (
-    <section className="relative isolate flex min-h-[340px] items-end overflow-hidden bg-primary-dark pt-[88px] md:min-h-[420px]">
+    <section
+      className={`relative isolate flex items-end overflow-hidden bg-primary-dark ${
+        compact ? "min-h-[360px] md:min-h-[440px]" : "min-h-[460px] md:min-h-[580px]"
+      }`}
+    >
       <Image
         src={image}
         alt={title}
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-center opacity-80"
+        className="-z-20 object-cover object-center"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-dark/90 via-primary-dark/45 to-primary-dark/25"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(26_6_14_/_0.86)_0%,rgb(26_6_14_/_0.55)_45%,rgb(26_6_14_/_0.2)_100%)]"
       />
-      <div className="rw-container py-12 md:py-16 text-white">
-        <p className="rw-overline rw-overline-light mb-2.5">{overline}</p>
-        <h1 className="rw-h1 max-w-3xl text-white">{title}</h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#f3eee7]">{text}</p>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-3 -z-10 border border-white/12 md:inset-5" />
+      <div className="rw-container pb-12 text-white md:pb-16">
+        <p className="rw-overline rw-overline-light rw-rise mb-4">{overline}</p>
+        <h1 className="rw-h1 max-w-4xl text-balance text-white">{title}</h1>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#efe4d8] md:text-base">{text}</p>
+        {children && <div className="mt-7">{children}</div>}
       </div>
     </section>
   );

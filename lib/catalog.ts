@@ -3,6 +3,7 @@ import rawManualHotels from "@/data/admin/manual-hotels.json";
 import rawPackages from "@/data/packages.json";
 import rawTransfers from "@/data/transfers.json";
 import rawTours from "@/data/tours.json";
+import rawActivities from "@/data/activities.json";
 import rawExperiences from "@/data/experiences.json";
 import rawCruises from "@/data/cruises.json";
 import rawVisa from "@/data/visa.json";
@@ -226,17 +227,15 @@ export const hotelsCatalog: HotelDetail[] = rawHotels.map((item, idx) => {
   };
 });
 
-const packageThemes: PackageDetail["theme"][] = [
-  "Honeymoon",
-  "Family",
-  "Luxury",
-  "Adventure",
-  "Adventure",
-  "Honeymoon",
-  "Luxury",
-];
-
-const packagePrices = [128000, 96000, 84000, 165000, 210000, 152000, 78000];
+const packageMetaBySlug: Record<string, { theme: PackageDetail["theme"]; price: number }> = {
+  "uae-skyline-and-desert": { theme: "Luxury", price: 148000 },
+  "maldives-lagoon": { theme: "Honeymoon", price: 128000 },
+  "thailand-bays-and-temples": { theme: "Adventure", price: 96000 },
+  "mauritius-lagoon-retreat": { theme: "Honeymoon", price: 84000 },
+  "bali-highlands": { theme: "Adventure", price: 102000 },
+};
+const fallbackThemes: PackageDetail["theme"][] = ["Luxury", "Family", "Adventure", "Honeymoon", "Pilgrimage"];
+const fallbackPrices = [165000, 152000, 132000, 98000, 78000];
 
 export const packagesCatalog: PackageDetail[] = rawPackages.map((item, idx) => {
   const nightsMatch = item.length.match(/\d+/);
@@ -244,8 +243,8 @@ export const packagesCatalog: PackageDetail[] = rawPackages.map((item, idx) => {
   return {
     ...item,
     nights,
-    theme: packageThemes[idx % packageThemes.length],
-    priceFrom: packagePrices[idx % packagePrices.length],
+    theme: packageMetaBySlug[item.slug]?.theme ?? fallbackThemes[idx % fallbackThemes.length],
+    priceFrom: packageMetaBySlug[item.slug]?.price ?? fallbackPrices[idx % fallbackPrices.length],
     gstPercent: 5,
     hotelClass: "5-star / Boutique curated",
     mealPlan: "Daily breakfast + select dinners",
@@ -296,11 +295,27 @@ export const toursCatalog: ServiceCatalogItem[] = rawTours.map((item, idx) => ({
   highlights: [...item.includes, "Flexible private or small-group option", "Clear meeting point details"],
 }));
 
+export const activitiesCatalog: ServiceCatalogItem[] = rawActivities.map((item, idx) => ({
+  ...item,
+  priceFrom: 12000 + idx * 3500,
+  gstPercent: 5,
+  category: "Adrenaline Activity",
+  cancellation: "Free cancellation up to 24 hrs prior",
+  highlights: [...item.includes, "Certified instructors & safety gear", "Hotel pickup where available"],
+}));
+
 export const experiencesCatalog: ServiceCatalogItem[] = rawExperiences.map((item, idx) => ({
   ...item,
   priceFrom: 14500 + idx * 4500,
   gstPercent: 18,
-  category: idx % 2 === 0 ? "Private Dining & Access" : "Celebration & Event",
+  category:
+    item.slug === "football-match-tickets"
+      ? "Football Tickets"
+      : item.slug === "formula-1-grand-prix"
+        ? "Grand Prix"
+        : item.slug === "luxury-cruise-party"
+          ? "Luxury Cruise Party"
+          : "VIP Access & Gala",
   cancellation: "Terms vary by venue & seat release",
   highlights: [...item.includes, "Dedicated event host", "Confirmed gate & seating briefing"],
 }));

@@ -15,7 +15,7 @@ export const primaryNav = [
   { label: "Home", href: "/" },
   { label: "Hotels", href: "/hotels" },
   { label: "Transfers", href: "/transfers" },
-  { label: "Holiday Packages", href: "/holiday-packages" },
+  { label: "Holiday Packages", href: "/services/packages" },
   { label: "Cruises", href: "/cruises" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -24,14 +24,14 @@ export const serviceMenuItems = [
   {
     label: "Tours & Activities",
     href: "/services/tours-activities",
-    description: "Guided city walks, island boats and desert evenings.",
+    description: "Landmark tours, skydiving, bungee and desert adventures.",
     image: "/images/travel/photo-1528181304800-259b08848526.jpg",
   },
   {
     label: "Experiences & Events",
     href: "/services/experiences",
-    description: "Private beach tables, celebrations and cultural access.",
-    image: "/images/travel/photo-1764397576341-30ccea0109c4.jpg",
+    description: "Football tickets, F1 Grand Prix, cruise parties and galas.",
+    image: "/images/editorial/events-football.png",
   },
   {
     label: "Visa Services",
@@ -46,10 +46,10 @@ export const footerColumns = [
     heading: "Services",
     links: [
       { label: "Hotels & Resorts", href: "/hotels" },
-      { label: "Holiday Packages", href: "/holiday-packages" },
+      { label: "Holiday Packages", href: "/services/packages" },
       { label: "Private Transfers", href: "/transfers" },
       { label: "Tours & Activities", href: "/services/tours-activities" },
-      { label: "Experiences & Events", href: "/services/experiences" },
+      { label: "Football & F1 Tickets", href: "/services/experiences" },
       { label: "Cruises & Sailings", href: "/cruises" },
       { label: "Visa Services", href: "/services/visa" },
     ],
@@ -57,12 +57,11 @@ export const footerColumns = [
   {
     heading: "Destinations",
     links: [
-      { label: "Dubai", href: "/hotels?destination=Dubai" },
-      { label: "Maldives", href: "/holiday-packages?destination=Maldives" },
-      { label: "Bali", href: "/hotels?destination=Bali" },
-      { label: "Kyoto", href: "/hotels?destination=Kyoto" },
-      { label: "Santorini", href: "/hotels?destination=Santorini" },
-      { label: "Tuscany", href: "/hotels?destination=Tuscany" },
+      { label: "UAE — Dubai & Abu Dhabi", href: "/services/packages?destination=UAE" },
+      { label: "Maldives", href: "/services/packages?destination=Maldives" },
+      { label: "Thailand", href: "/services/packages?destination=Thailand" },
+      { label: "Mauritius", href: "/services/packages?destination=Mauritius" },
+      { label: "Indonesia — Bali", href: "/services/packages?destination=Indonesia" },
     ],
   },
   {

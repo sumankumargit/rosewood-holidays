@@ -1,24 +1,20 @@
-import Cards from "@/components/Cards";
-import Hero from "@/components/Hero";
+import CruisesClient from "@/components/cruises/CruisesClient";
 import JsonLd from "@/components/JsonLd";
-import { cruisesCatalog } from "@/lib/catalog";
 import { crumbs, pageMeta } from "@/lib/seo";
 
 const path = "/cruises";
 const title = "Cruises & Sailings";
-const description = "Evening dinner cruises, private island sails and overnight heritage voyages with itemized port guidance.";
+const description =
+  "Evening dinner cruises, private superyacht charters and overnight voyages with deck, suite and shore-day planning handled by one desk.";
 const image = "/images/travel/photo-1548574505-5e239809ee19.jpg";
 
 export const metadata = pageMeta(title, description, path, image);
 
 export default function CruisesPage() {
   return (
-    <div className="bg-canvas pb-20">
+    <>
       <JsonLd data={crumbs([["Home", "/"], [title, path]])} />
-      <Hero overline="Ocean & River Routes" title="Cruises with every port briefed" text={description} image={image} />
-      <section className="rw-container py-14">
-        <Cards items={cruisesCatalog} base={path} />
-      </section>
-    </div>
+      <CruisesClient />
+    </>
   );
 }

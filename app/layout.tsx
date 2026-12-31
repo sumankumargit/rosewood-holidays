@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import MobileTabBar from "@/components/MobileTabBar";
@@ -9,17 +9,15 @@ import { travelAgencySchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-cormorant-garamond",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -30,7 +28,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    "Luxury hotels, curated holiday packages, private transfers, cruises, tours, experiences and visa guidance arranged with calm precision.",
+    "Luxury hotels, curated holiday packages, private transfers, cruises, touring, experiences and visa guidance arranged with calm precision.",
   manifest: "/icon/site.webmanifest",
   icons: {
     icon: [
@@ -43,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5B1325",
+  themeColor: "#2A0712",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -51,8 +49,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body>
+    <html lang="en" className={`${fraunces.variable} ${manrope.variable} bg-canvas`}>
+      <body className="bg-canvas font-sans text-text antialiased">
         <PreferencesProvider>
           <a href="#main-content" className="rw-skip-link rw-public-chrome">
             Skip to main content
