@@ -18,8 +18,8 @@ export type DeskKey = "all" | "hotels" | "packages" | "transfers" | "tours" | "e
 const STATUSES = ["New", "Contacted", "Quoted", "Confirmed", "Cancelled"] as const;
 
 const STATUS_STYLES: Record<string, string> = {
-  New: "bg-[#e1eff2] text-[#0a6472]",
-  Contacted: "bg-[#e8f1f3] text-[#0a6472]",
+  New: "bg-[#f6e2df] text-[#7c1830]",
+  Contacted: "bg-[#f0e4d2] text-[#7c1830]",
   Quoted: "bg-[#e8e7f8] text-[#3c3577]",
   Confirmed: "bg-[#e2f1e6] text-[#2f6b46]",
   Cancelled: "bg-[#f8e3e3] text-[#a3262a]",
@@ -280,9 +280,9 @@ export default function ServiceDesk({ desk }: { desk: DeskKey }) {
             key={s}
             type="button"
             onClick={() => setStatusFilter(s)}
-            className={`panelbox !p-4 text-left transition ${statusFilter === s ? "!border-[#0a6472] ring-1 ring-[#0a6472]" : "hover:!border-[#6cc5cf]"}`}
+            className={`panelbox !p-4 text-left transition ${statusFilter === s ? "!border-[#7c1830] ring-1 ring-[#7c1830]" : "hover:!border-[#c39a53]"}`}
           >
-            <b className="block text-[26px] font-semibold text-[#0a6472] tabular-nums">{counts[s] || 0}</b>
+            <b className="block text-[26px] font-semibold text-[#7c1830] tabular-nums">{counts[s] || 0}</b>
             <span className="text-xs text-[var(--adm-muted)]">{s}</span>
           </button>
         ))}
@@ -360,7 +360,7 @@ export default function ServiceDesk({ desk }: { desk: DeskKey }) {
           <aside className="drawer" role="dialog" aria-label={`Record ${draft.id}`} aria-modal="true">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.18em] text-[#0a6472] uppercase">{draft.kind || "Record"} · {draft.id}</p>
+                <p className="text-[10px] font-bold tracking-[0.18em] text-[#7c1830] uppercase">{draft.kind || "Record"} · {draft.id}</p>
                 <h2 className="!text-[26px]">{draft.name}</h2>
                 <p className="text-xs text-[var(--adm-muted)]">{draft.service || draft.hotel}</p>
               </div>
@@ -402,7 +402,7 @@ export default function ServiceDesk({ desk }: { desk: DeskKey }) {
 
             {/* 1:1 form details */}
             <section>
-              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#0a6472] uppercase">Request details</h3>
+              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#7c1830] uppercase">Request details</h3>
               <dl className="!grid !grid-cols-1 gap-0 overflow-hidden rounded-2xl border border-[var(--adm-border)]">
                 {BASE_FIELDS.filter((f) => f.key !== "remarks" && draft[f.key] !== undefined && draft[f.key] !== "").map((f) => (
                   <div key={f.key} className="grid grid-cols-[150px_1fr] gap-3 border-b border-[var(--adm-border)] px-3 py-2.5 text-[13px] last:border-b-0">
@@ -420,7 +420,7 @@ export default function ServiceDesk({ desk }: { desk: DeskKey }) {
             </section>
 
             <section>
-              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#0a6472] uppercase">Internal remarks</h3>
+              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#7c1830] uppercase">Internal remarks</h3>
               <textarea
                 rows={4}
                 value={draft.remarks || ""}

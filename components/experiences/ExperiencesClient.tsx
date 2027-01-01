@@ -44,9 +44,9 @@ export default function ExperiencesClient() {
           <div className="lg:col-span-7">
             <p className="rw-overline rw-overline-light rw-rise mb-5">Experiences &amp; Events</p>
             <h1 className="rw-hero-title text-white text-balance">
-              Stadium <span className="rw-italic text-[#a8e9ee]">roars.</span>
+              Stadium <span className="rw-italic text-[#ecd093]">roars.</span>
               <br />
-              Circuit <span className="rw-italic text-[#a8e9ee]">lights.</span>
+              Circuit <span className="rw-italic text-[#ecd093]">lights.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[#d5e6ec] md:text-base">
               Football match tickets and Formula 1 Grand Prix weekends are our headline acts — with cruise parties and VIP galas for the nights in between. Seats, hospitality and transfers confirmed on one reference.
@@ -66,12 +66,12 @@ export default function ExperiencesClient() {
           <div className="grid grid-cols-2 gap-3 lg:col-span-5">
             <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[24px] border border-white/15">
               <Image src={football.image} alt="Floodlit football stadium at night" fill sizes="(max-width: 1024px) 45vw, 22vw" className="object-cover" priority />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(4_17_25_/_0.85)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(26_5_14_/_0.85)_100%)]" />
               <p className="absolute bottom-5 left-5 right-4 font-serif text-[22px] leading-tight text-white">Matchday, up close</p>
             </div>
             <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-[24px] border border-white/15">
               <Image src={f1.image} alt="Formula 1 car on a floodlit street circuit" fill sizes="(max-width: 1024px) 45vw, 22vw" className="object-cover" priority />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(4_17_25_/_0.85)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(26_5_14_/_0.85)_100%)]" />
               <p className="absolute bottom-5 left-5 right-4 font-serif text-[22px] leading-tight text-white">Grand Prix weekends</p>
             </div>
           </div>
@@ -102,9 +102,9 @@ export default function ExperiencesClient() {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_4_10_/_0.3)_0%,rgb(18_4_10_/_0.5)_45%,rgb(18_4_10_/_0.95)_100%)]" />
                 <div className="absolute top-6 left-6 flex items-center gap-3">
-                  <span className="font-serif text-2xl text-[#a8e9ee] italic">{ev.index}</span>
-                  <span className="h-px w-8 bg-[#a8e9ee]/70" />
-                  <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-[#a8e9ee] uppercase">
+                  <span className="font-serif text-2xl text-[#ecd093] italic">{ev.index}</span>
+                  <span className="h-px w-8 bg-[#ecd093]/70" />
+                  <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-[#ecd093] uppercase">
                     <ev.icon className="h-3.5 w-3.5" strokeWidth={1.6} />
                     {ev.accent}
                   </span>
@@ -124,7 +124,7 @@ export default function ExperiencesClient() {
                       Reserve {ev.key === "f1" ? "F1 tickets" : "match tickets"}
                       <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
                     </button>
-                    <Link href={`/services/experiences/${ev.key === "f1" ? "formula-1-grand-prix" : "football-match-tickets"}`} className="text-[11px] font-bold tracking-[0.16em] text-white/85 uppercase underline-offset-4 hover:text-[#a8e9ee] hover:underline">
+                    <Link href={`/services/experiences/${ev.key === "f1" ? "formula-1-grand-prix" : "football-match-tickets"}`} className="text-[11px] font-bold tracking-[0.16em] text-white/85 uppercase underline-offset-4 hover:text-[#ecd093] hover:underline">
                       Event details
                     </Link>
                   </div>

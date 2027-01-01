@@ -29,14 +29,14 @@ export default function ServiceDetailView({
 
         <div className="relative aspect-[16/10] overflow-hidden rounded-[32px] bg-primary-dark shadow-[var(--shadow-raised)] md:aspect-[21/9]">
           <Image src={item.image} alt={item.title} fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.25)_0%,transparent_30%,rgb(4_17_25_/_0.9)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.25)_0%,transparent_30%,rgb(26_5_14_/_0.9)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
             <p className="rw-overline rw-overline-light mb-3">
               {item.length} · {item.place}
             </p>
             <h1 className="rw-h1 max-w-3xl text-balance text-white">{item.title}</h1>
-            <p className="mt-3 flex items-center gap-2 text-sm text-[#eef5f8]">
-              <MapPin className="h-4 w-4 text-[#a8e9ee]" strokeWidth={1.6} />
+            <p className="mt-3 flex items-center gap-2 text-sm text-[#fbf3e6]">
+              <MapPin className="h-4 w-4 text-[#ecd093]" strokeWidth={1.6} />
               {item.place}
             </p>
           </div>

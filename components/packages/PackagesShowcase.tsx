@@ -29,7 +29,7 @@ export default function PackagesShowcase() {
       >
         <div className="flex flex-wrap gap-2">
           {DESTINATIONS.filter((d) => d !== "All").map((d) => (
-            <a key={d} href="#package-list" onClick={() => setDestination(d)} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#a8e9ee] hover:text-[#a8e9ee]">
+            <a key={d} href="#package-list" onClick={() => setDestination(d)} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#ecd093] hover:text-[#ecd093]">
               {d}
             </a>
           ))}
@@ -71,13 +71,13 @@ export default function PackagesShowcase() {
               <article className="mt-10 grid overflow-hidden rounded-[34px] border border-border bg-surface shadow-[var(--shadow-resting)] lg:grid-cols-12">
                 <div className="relative min-h-[360px] lg:col-span-7 lg:min-h-[560px]">
                   <Image src={featured.image} alt={featured.title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.2)_0%,transparent_35%,rgb(4_17_25_/_0.85)_100%)]" />
-                  <span className="absolute top-6 left-6 inline-flex items-center gap-2 rounded-full bg-[#a8e9ee] px-4 py-1.5 text-[10px] font-bold tracking-[0.18em] text-primary-dark uppercase">
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.2)_0%,transparent_35%,rgb(26_5_14_/_0.85)_100%)]" />
+                  <span className="absolute top-6 left-6 inline-flex items-center gap-2 rounded-full bg-[#ecd093] px-4 py-1.5 text-[10px] font-bold tracking-[0.18em] text-primary-dark uppercase">
                     <Sparkles className="h-3.5 w-3.5" strokeWidth={1.7} />
                     Editor’s pick · {featured.nights} nights
                   </span>
                   <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <p className="text-[11px] font-bold tracking-[0.2em] text-[#a8e9ee] uppercase">{featured.place}</p>
+                    <p className="text-[11px] font-bold tracking-[0.2em] text-[#ecd093] uppercase">{featured.place}</p>
                     <h3 className="mt-2 font-serif text-[38px] leading-[0.98] md:text-[52px]">{featured.title}</h3>
                   </div>
                 </div>
@@ -144,7 +144,7 @@ export default function PackagesShowcase() {
                     >
                       <div className="relative aspect-[16/10] overflow-hidden bg-sand">
                         <Image src={pkg.image} alt={pkg.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="rw-card-img object-cover" />
-                        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(4_17_25_/_0.8)_100%)]" />
+                        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(26_5_14_/_0.8)_100%)]" />
                         <span className="absolute top-4 left-4 rounded-full bg-canvas/92 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-primary-dark uppercase">
                           {pkg.nights} nights · {pkg.theme}
                         </span>
@@ -183,7 +183,7 @@ export default function PackagesShowcase() {
           <div className="text-canvas lg:col-span-5">
             <p className="rw-overline rw-overline-light mb-3">Bespoke journeys</p>
             <h2 className="rw-h2 text-white text-balance">
-              Want it <span className="rw-italic text-[#a8e9ee]">yours alone?</span>
+              Want it <span className="rw-italic text-[#ecd093]">yours alone?</span>
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#d5e6ec]">
               Tell us the destination, the dates and the feeling you want. Our designers will draft a private itinerary with day-by-day pacing, stays and experiences — then refine until it fits.
@@ -191,7 +191,7 @@ export default function PackagesShowcase() {
             <ul className="mt-7 space-y-3 text-sm text-[#e6f1f5]">
               {["Private departures on your dates", "Hotel, transfer and ticket bundling", "Day-by-day plan before any payment"].map((t) => (
                 <li key={t} className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a8e9ee]" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ecd093]" />
                   {t}
                 </li>
               ))}

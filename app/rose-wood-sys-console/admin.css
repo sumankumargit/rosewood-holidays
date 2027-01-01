@@ -1,20 +1,20 @@
 /* RoseWood Operations Console — Calm Luxury SaaS Styles */
 
 .rw-admin-root {
-  --adm-bg: #f5f8f9;
+  --adm-bg: #faf4ea;
   --adm-surface: #ffffff;
-  --adm-surface-alt: #e8f1f3;
+  --adm-surface-alt: #f0e4d2;
   --adm-border: #d8e4e8;
-  --adm-text: #0b202c;
-  --adm-muted: #54697a;
-  --adm-sidebar: #061a26;
-  --adm-sidebar-text: #e8f1f3;
+  --adm-text: #2b0d15;
+  --adm-muted: #6d534a;
+  --adm-sidebar: #2a0713;
+  --adm-sidebar-text: #f0e4d2;
   display: grid;
   min-height: 100svh;
   grid-template-columns: 248px minmax(0, 1fr);
   background: var(--adm-bg);
   color: var(--adm-text);
-  font-family: var(--font-inter), "Inter", Arial, sans-serif;
+  font-family: var(--font-manrope), "Manrope", Arial, sans-serif;
   font-size: 14px;
 }
 
@@ -27,7 +27,7 @@
   --adm-surface: #221a1d;
   --adm-surface-alt: #2b2125;
   --adm-border: #3a2d32;
-  --adm-text: #e8f1f3;
+  --adm-text: #f0e4d2;
   --adm-muted: #c2b6b8;
 }
 
@@ -75,7 +75,7 @@
 }
 
 .rw-admin-root h1 {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   font-size: 32px;
   font-weight: 600;
   color: var(--adm-text);
@@ -83,7 +83,7 @@
 }
 
 .rw-admin-root h2 {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   font-size: 24px;
   font-weight: 600;
   color: var(--adm-text);
@@ -103,9 +103,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid #0a6472;
+  border: 1px solid #7c1830;
   border-radius: 10px;
-  background: #0a6472;
+  background: #7c1830;
   padding: 0 16px;
   color: #fff;
   font-size: 13px;
@@ -115,7 +115,7 @@
 }
 
 .ab:hover {
-  background: #061a26;
+  background: #2a0713;
 }
 
 .ab.ghost {
@@ -131,7 +131,7 @@
 .link {
   border: 0;
   background: none;
-  color: #0a6472;
+  color: #7c1830;
   font-size: 13px;
   font-weight: 600;
   text-decoration: underline;
@@ -168,7 +168,7 @@
   font-size: 28px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #0a6472;
+  color: #7c1830;
 }
 
 .rw-admin-root[data-theme="dark"] .stats b {
@@ -236,9 +236,9 @@
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: #e1eff2;
+  background: #f6e2df;
   padding: 2px 10px;
-  color: #061a26;
+  color: #2a0713;
   font-size: 12px;
   font-weight: 600;
 }
@@ -263,8 +263,8 @@
 }
 
 .tabs [data-on="true"] {
-  border-color: #0a6472;
-  background: #0a6472;
+  border-color: #7c1830;
+  background: #7c1830;
   color: #fff;
 }
 
@@ -302,7 +302,7 @@
 
 .rw-admin-root input[type="checkbox"] {
   width: auto;
-  accent-color: #0a6472;
+  accent-color: #7c1830;
 }
 
 .thumbs {
@@ -371,7 +371,7 @@
   min-height: 100svh;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0a6472, #061a26);
+  background: linear-gradient(135deg, #7c1830, #2a0713);
   padding: 16px;
 }
 
@@ -381,7 +381,7 @@
   gap: 14px;
   border: 1px solid rgb(197 160 89 / 0.4);
   border-radius: 20px;
-  background: #f5f8f9;
+  background: #faf4ea;
   padding: 32px;
   box-shadow: 0 24px 64px rgb(0 0 0 / 0.28);
 }
@@ -407,8 +407,8 @@
 }
 
 /* Console design refresh */
-.rw-admin-root { font-family: var(--font-inter), "Inter", sans-serif; }
-.rw-admin-root h1, .rw-admin-root h2 { font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif; letter-spacing: -0.02em; }
-.rw-admin-sidebar { background: linear-gradient(180deg, #3b0c1c 0%, #061a26 100%); }
+.rw-admin-root { font-family: var(--font-manrope), "Manrope", sans-serif; }
+.rw-admin-root h1, .rw-admin-root h2 { font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif; letter-spacing: -0.02em; }
+.rw-admin-sidebar { background: linear-gradient(180deg, #3b0c1c 0%, #2a0713 100%); }
 .panelbox { border-radius: 20px; }
-.rw-admin-root input:focus-visible, .rw-admin-root select:focus-visible, .rw-admin-root textarea:focus-visible { outline: 2px solid #0a6472; outline-offset: 1px; }
+.rw-admin-root input:focus-visible, .rw-admin-root select:focus-visible, .rw-admin-root textarea:focus-visible { outline: 2px solid #7c1830; outline-offset: 1px; }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Bodoni_Moda, Manrope } from "next/font/google";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import MobileTabBar from "@/components/MobileTabBar";
@@ -9,17 +9,18 @@ import { travelAgencySchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-bodoni",
   display: "swap",
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "variable",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2A0712",
+  themeColor: "#2A0713",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -51,7 +52,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} bg-canvas`}>
+    <html lang="en" suppressHydrationWarning className={`${bodoni.variable} ${manrope.variable} bg-canvas`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('rw-js')",
+          }}
+        />
+      </head>
       <body className="bg-canvas font-sans text-text antialiased">
         <PreferencesProvider>
           <a href="#main-content" className="rw-skip-link rw-public-chrome">

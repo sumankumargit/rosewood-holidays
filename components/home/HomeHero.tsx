@@ -6,32 +6,30 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Plane } from "lucide-react";
 import { heroSlides } from "@/lib/content";
 import SearchPanel from "@/components/home/SearchPanel";
+import { addScrollEffect, clamp, prefersReducedMotion } from "@/lib/scroll";
 
 const SHORT_NAMES = ["UAE", "Maldives", "Thailand", "Mauritius", "Indonesia"];
-const SLIDE_MS = 4500;
-
-function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const WORD_POSITIONS = ["50% 74%", "50% 58%", "50% 48%", "50% 68%", "50% 56%"];
+const SLIDE_MS = 5600;
 
 export default function HomeHero() {
   const [active, setActive] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [tick, setTick] = useState(0);
   const sectionRef = useRef<HTMLElement | null>(null);
-  const imageWrapRef = useRef<HTMLDivElement | null>(null);
+  const photoRef = useRef<HTMLDivElement | null>(null);
+  const ghostRef = useRef<HTMLSpanElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
-  const railRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
   const leaveTimer = useRef<number | null>(null);
   const activeRef = useRef(0);
+  const pointer = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     activeRef.current = active;
   }, [active]);
 
   const slide = heroSlides[active];
-  const words = slide.headline.split(" ");
 
   const goTo = useCallback((index: number) => {
     const total = heroSlides.length;
@@ -41,17 +39,16 @@ export default function HomeHero() {
     setActive(next);
     setTick((t) => t + 1);
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
-    leaveTimer.current = window.setTimeout(() => setPrev(null), 820);
+    leaveTimer.current = window.setTimeout(() => setPrev(null), 1200);
   }, []);
 
-  // Fast auto-advance, resets whenever the slide changes
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (document.hidden || prefersReducedMotion()) return;
       goTo(activeRef.current + 1);
     }, SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [active, goTo]);
+  }, [goTo]);
 
   useEffect(() => {
     return () => {
@@ -59,35 +56,60 @@ export default function HomeHero() {
     };
   }, []);
 
-  // Layered scroll parallax: photography drifts down, text rises, rail counters it
+  // One shared scroll loop for hero parallax + a rAF-throttled pointer tilt.
   useEffect(() => {
-    let frame = 0;
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    let scrollProgress = 0;
+    let pointerFrame = 0;
+
+    const paint = () => {
+      const photo = photoRef.current;
+      const content = contentRef.current;
+      const ghost = ghostRef.current;
+      const { x, y } = pointer.current;
+      if (photo) {
+        const px = x * 14;
+        const py = scrollProgress * 140 + y * 10;
+        photo.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(${(1 + scrollProgress * 0.07).toFixed(4)})`;
+      }
+      if (content) {
+        content.style.transform = `translate3d(0, ${(-scrollProgress * 44).toFixed(2)}px, 0)`;
+        content.style.opacity = `${(1 - Math.min(scrollProgress * 1.1, 0.6)).toFixed(3)}`;
+      }
+      if (ghost) {
+        ghost.style.transform = `translate3d(${(-x * 24).toFixed(2)}px, ${(-y * 18 + scrollProgress * -50).toFixed(2)}px, 0)`;
+      }
+    };
+
     const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const section = sectionRef.current;
-        const bg = imageWrapRef.current;
-        const content = contentRef.current;
-        const rail = railRef.current;
-        if (!section || !bg || prefersReducedMotion()) return;
-        const y = window.scrollY;
-        const span = window.innerHeight * 1.15;
-        if (y > span) return;
-        const p = y / span;
-        bg.style.transform = `translate3d(0, ${p * 130}px, 0) scale(${1 + p * 0.06})`;
-        if (content) {
-          content.style.transform = `translate3d(0, ${-p * 46}px, 0)`;
-          content.style.opacity = `${1 - Math.min(p * 0.9, 0.5)}`;
-        }
-        if (rail) rail.style.transform = `translate3d(0, ${-p * 96}px, 0)`;
+      const y = window.scrollY;
+      const span = window.innerHeight * 1.1;
+      scrollProgress = clamp(y / span, 0, 1);
+      paint();
+    };
+
+    const removeScroll = addScrollEffect(onScroll);
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = section.getBoundingClientRect();
+      const nx = clamp((event.clientX - rect.left) / rect.width, 0, 1) * 2 - 1;
+      const ny = clamp((event.clientY - rect.top) / rect.height, 0, 1) * 2 - 1;
+      pointer.current = { x: nx, y: ny };
+      if (pointerFrame) return;
+      pointerFrame = window.requestAnimationFrame(() => {
+        pointerFrame = 0;
+        paint();
       });
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+
+    section.addEventListener("pointermove", onPointerMove, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
+      removeScroll();
+      section.removeEventListener("pointermove", onPointerMove);
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
     };
   }, []);
 
@@ -106,10 +128,10 @@ export default function HomeHero() {
         else if (delta < -50) goTo(active + 1);
         touchStartX.current = null;
       }}
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-primary-dark"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-primary-dark text-white"
     >
-      {/* Photography layer with directional clip-wipe between slides */}
-      <div ref={imageWrapRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 will-change-transform">
+      {/* Layer 1 — photography, wine-graded to sit inside the palette */}
+      <div ref={photoRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 will-change-transform">
         {heroSlides.map((item, idx) => (
           <div
             key={item.id}
@@ -120,203 +142,249 @@ export default function HomeHero() {
               alt=""
               fill
               sizes="100vw"
-              quality={88}
+              quality={85}
               priority={idx === 0}
               fetchPriority={idx === 0 ? "high" : "auto"}
               className="object-cover object-center"
             />
           </div>
         ))}
-        {/* Neutral ink legibility gradients — photography keeps its true colour */}
-        <div className="absolute inset-0 z-20 bg-[linear-gradient(90deg,rgb(4_17_25_/_0.92)_0%,rgb(4_17_25_/_0.7)_30%,rgb(4_17_25_/_0.32)_56%,rgb(4_17_25_/_0.02)_76%)]" />
-        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.62)_0%,transparent_20%,rgb(4_17_25_/_0.34)_52%,rgb(4_17_25_/_0.97)_100%)]" />
-        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.5)_0%,rgb(4_17_25_/_0.3)_35%,rgb(4_17_25_/_0.5)_60%,rgb(4_17_25_/_0.96)_100%)] md:hidden" />
+
+        {/* Wine colour grade + legibility gradients */}
+        <div className="absolute inset-0 z-20 bg-[linear-gradient(100deg,#2a0713_0%,rgb(42_7_19/0.94)_22%,rgb(42_7_19/0.66)_44%,rgb(42_7_19/0.22)_68%,rgb(42_7_19/0.42)_100%)]" />
+        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(26_5_14/0.72)_0%,transparent_22%,transparent_55%,rgb(26_5_14/0.96)_100%)]" />
+        <div className="absolute inset-0 z-20 hidden bg-[radial-gradient(70%_60%_at_82%_38%,rgb(236_208_147/0.16),transparent_62%)] md:block" />
+        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(26_5_14/0.62)_0%,rgb(26_5_14/0.4)_38%,rgb(26_5_14/0.72)_66%,rgb(26_5_14/0.98)_100%)] md:hidden" />
         {tick > 0 && <span key={tick} className="rw-hero-sweep !z-30" />}
       </div>
 
-      {/* Hairline frame */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-3 z-20 border border-white/10 md:inset-5" />
+      {/* Hairline gold frame */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-3 z-20 border border-gold-light/15 md:inset-5" />
+
+      {/* Giant ghost index numeral */}
+      <span
+        ref={ghostRef}
+        aria-hidden="true"
+        className="rw-outline-text pointer-events-none absolute top-[13%] right-[3%] z-20 hidden font-serif text-[clamp(180px,22vw,340px)] leading-none font-medium select-none will-change-transform xl:block"
+      >
+        0{active + 1}
+      </span>
 
       <div className="relative z-30 flex flex-1 flex-col">
         <div ref={contentRef} className="flex flex-1 flex-col will-change-transform">
-        <div className="rw-container flex flex-1 flex-col pt-[96px] pb-8 md:pt-[120px] md:pb-10">
-          {/* Top meta strip */}
-          <div className="flex items-center justify-between gap-4 text-[10.5px] font-semibold tracking-[0.28em] text-white/65 uppercase">
-            <span className="inline-flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-glacier" />
-              Private travel atelier · Est. 2014
-            </span>
-            <span className="hidden items-center gap-2 sm:inline-flex">
-              Dubai · Maldives · Thailand · Mauritius · Bali
-            </span>
-          </div>
+          <div className="rw-container flex flex-1 flex-col pt-[92px] pb-5 md:pt-[100px] md:pb-6">
+            {/* Top meta strip */}
+            <div className="flex items-center justify-between gap-4 text-[10px] font-semibold tracking-[0.3em] text-white/60 uppercase">
+              <span className="inline-flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold-light shadow-[0_0_12px_rgb(236_208_147/0.9)]" />
+                Private travel atelier · Est. 2014
+              </span>
+              <span className="hidden items-center gap-2 sm:inline-flex">
+                Dubai · Maldives · Thailand · Mauritius · Bali
+              </span>
+            </div>
 
-          {/* Headline + vertical thumbnail rail */}
-          <div className="mt-auto grid items-end gap-8 pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:pt-24">
-            <div className="max-w-[900px]">
-              <p key={`o-${active}`} className="rw-fade-up rw-overline rw-overline-light mb-6">
-                {slide.overline}
-              </p>
-
-              <h1 className="rw-hero-title text-balance text-white">
-                {words.map((word, i) => {
-                  const clean = word.replace(/[^a-zA-Z]/g, "").toLowerCase();
-                  const highlight = clean === slide.highlightWord.toLowerCase();
-                  return (
-                    <span key={`${active}-${i}`} className="rw-mask">
-                      <span
-                        className={highlight ? "rw-italic text-glacier" : undefined}
-                        style={{ animationDelay: `${90 + i * 60}ms` }}
-                      >
-                        {word}
-                      </span>
-                      {i < words.length - 1 ? <span className="inline-block w-[0.26em]" aria-hidden="true" /> : null}
-                    </span>
-                  );
-                })}
-              </h1>
-
-              <div className="mt-8 grid gap-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10">
-                <p
-                  key={`s-${active}`}
-                  className="rw-fade-up max-w-xl text-[15px] leading-relaxed text-white/85 md:text-[17px]"
-                  style={{ animationDelay: "380ms" }}
-                >
-                  {slide.subtitle}
+            {/* Headline + destination rail */}
+            <div className="mt-auto grid items-end gap-10 pt-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:pt-8">
+              <div className="max-w-[980px]">
+                <p key={`o-${active}`} className="rw-fade-up rw-overline rw-overline-light mb-5 md:mb-7">
+                  {slide.overline}
                 </p>
-                <div className="rw-fade-up flex flex-wrap items-center gap-3" style={{ animationDelay: "460ms" }}>
-                  <Link href={slide.ctaHref} className="rw-btn rw-btn-gold rw-btn-lg rw-shine">
-                    {slide.ctaLabel}
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
-                  </Link>
-                  <Link href="/contact" className="rw-btn rw-btn-ghost-light rw-btn-lg">
-                    Talk to a designer
-                  </Link>
+
+                <h1 className="rw-hero-title text-balance text-white">
+                  {slide.lines.map((line, lineIndex) => (
+                    <span key={`${active}-${lineIndex}`} className="block overflow-hidden pb-[0.09em] -mb-[0.05em]">
+                      <span
+                        className="block will-change-transform"
+                        style={{ animation: "rw-mask-up 950ms var(--ease-luxury) both", animationDelay: `${120 + lineIndex * 95}ms` }}
+                      >
+                        {line.split(" ").map((word, wordIndex) => {
+                          const clean = word.replace(/[^a-zA-Z]/g, "").toLowerCase();
+                          const highlight = clean === slide.highlightWord.toLowerCase();
+                          return (
+                            <span key={wordIndex}>
+                              {highlight ? (
+                                <span
+                                  className="rw-italic rw-photo-word"
+                                  style={
+                                    {
+                                      "--word-image": `url(${slide.image})`,
+                                      "--word-pos": WORD_POSITIONS[active] ?? "50% 50%",
+                                    } as React.CSSProperties
+                                  }
+                                >
+                                  {word}
+                                </span>
+                              ) : (
+                                word
+                              )}
+                              {wordIndex < line.split(" ").length - 1 ? " " : ""}
+                            </span>
+                          );
+                        })}
+                      </span>
+                    </span>
+                  ))}
+                </h1>
+
+                <div className="mt-6 grid gap-7 md:mt-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10">
+                  <p
+                    key={`s-${active}`}
+                    className="rw-fade-up max-w-xl text-[15px] leading-relaxed text-white/80 md:text-[16.5px]"
+                    style={{ animationDelay: "420ms" }}
+                  >
+                    {slide.subtitle}
+                  </p>
+                  <div className="rw-fade-up flex flex-wrap items-center gap-3" style={{ animationDelay: "500ms" }}>
+                    <Link href={slide.ctaHref} className="rw-btn rw-btn-gold rw-btn-lg rw-shine">
+                      {slide.ctaLabel}
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
+                    </Link>
+                    <Link href="/contact" className="rw-btn rw-btn-ghost-light rw-btn-lg">
+                      Talk to a designer
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Thumbnail rail */}
+              <div className="hidden xl:block">
+                <div className="flex flex-col gap-2.5">
+                  {heroSlides.map((item, idx) => {
+                    const current = idx === active;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => goTo(idx)}
+                        aria-label={`Show ${SHORT_NAMES[idx]}`}
+                        aria-current={current ? "true" : undefined}
+                        className={`group relative h-[62px] overflow-hidden rounded-[14px] border transition-all duration-500 ease-[var(--ease-luxury)] active:scale-95 ${
+                          current
+                            ? "w-[196px] border-gold-light/80 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)]"
+                            : "w-[128px] border-white/20 opacity-65 hover:w-[168px] hover:border-gold-light/50 hover:opacity-100"
+                        }`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt=""
+                          fill
+                          sizes="200px"
+                          className="object-cover transition duration-700 group-hover:scale-105"
+                        />
+                        <span
+                          className={`absolute inset-0 transition ${
+                            current
+                              ? "bg-[linear-gradient(90deg,rgb(26_5_14/0.88),rgb(26_5_14/0.28))]"
+                              : "bg-[rgb(26_5_14/0.55)]"
+                          }`}
+                        />
+                        <span className="absolute inset-y-0 left-0 flex items-center gap-2.5 px-3.5">
+                          <span className="font-sans text-[10px] font-bold tracking-[0.18em] text-gold-light">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <span className="font-serif text-[17px] leading-none text-white">{SHORT_NAMES[idx]}</span>
+                        </span>
+                        {current && (
+                          <span
+                            key={`r-${tick}`}
+                            className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gold-light"
+                            style={{ animation: `rw-line-grow ${SLIDE_MS}ms linear both` }}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* Destination thumbnail rail */}
-            <div ref={railRef} className="hidden will-change-transform xl:block">
-              <div className="flex flex-col gap-2.5">
-                {heroSlides.map((item, idx) => {
-                  const current = idx === active;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => goTo(idx)}
-                      aria-label={`Show ${SHORT_NAMES[idx]}`}
-                      aria-current={current ? "true" : undefined}
-                      className={`group relative h-[62px] overflow-hidden rounded-[14px] border transition-all duration-500 ease-[var(--ease-luxury)] ${
-                        current
-                          ? "w-[196px] border-glacier/80 shadow-[0_18px_40px_-18px_rgb(0_0_0_/_0.65)]"
-                          : "w-[128px] border-white/20 opacity-70 hover:w-[168px] hover:opacity-100"
-                      }`}
-                    >
-                      <Image
-                        src={item.image}
-                        alt=""
-                        fill
-                        sizes="200px"
-                        className="object-cover transition duration-700 group-hover:scale-105"
-                      />
-                      <span
-                        className={`absolute inset-0 transition ${
-                          current
-                            ? "bg-[linear-gradient(90deg,rgb(4_17_25_/_0.86),rgb(4_17_25_/_0.3))]"
-                            : "bg-[rgb(4_17_25_/_0.55)]"
+            {/* Destination tabs + controls */}
+            <div className="mt-7 md:mt-8">
+              <div className="flex items-end justify-between gap-4">
+                <div
+                  className="no-scrollbar -mx-1 flex items-center gap-5 overflow-x-auto px-1 md:gap-9"
+                  role="tablist"
+                  aria-label="Destinations"
+                >
+                  {SHORT_NAMES.map((name, idx) => {
+                    const current = idx === active;
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        role="tab"
+                        aria-selected={current}
+                        onClick={() => goTo(idx)}
+                        className={`group relative shrink-0 pb-2 text-left font-serif text-xl leading-none transition-colors duration-300 active:scale-95 md:text-[27px] ${
+                          current ? "text-white" : "text-white/55 hover:text-white/90"
                         }`}
-                      />
-                      <span className="absolute inset-y-0 left-0 flex items-center gap-2.5 px-3.5">
-                        <span className="font-sans text-[10px] font-semibold tracking-[0.18em] text-glacier">
+                      >
+                        <span className="mr-2 align-super font-sans text-[9px] font-bold tracking-[0.18em] text-gold-light/70">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-serif text-[17px] leading-none text-white">{SHORT_NAMES[idx]}</span>
-                      </span>
-                      {current && (
-                        <span key={`r-${tick}`} className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-glacier [animation:rw-line-grow_4.5s_linear_both]" />
-                      )}
-                    </button>
-                  );
-                })}
+                        {name}
+                        <span
+                          className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gold-light transition-transform duration-500 ${
+                            current ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="hidden shrink-0 items-center gap-2 sm:flex">
+                  <span className="mr-2 font-serif text-[15px] text-white/60 tabular-nums">
+                    {String(active + 1).padStart(2, "0")}
+                    <span className="mx-1 text-white/30">/</span>
+                    {String(heroSlides.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => goTo(active - 1)}
+                    aria-label="Previous destination"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition duration-300 hover:border-gold-light hover:bg-gold-light hover:text-primary-dark active:scale-90"
+                  >
+                    <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={1.6} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goTo(active + 1)}
+                    aria-label="Next destination"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition duration-300 hover:border-gold-light hover:bg-gold-light hover:text-primary-dark active:scale-90"
+                  >
+                    <ChevronRight className="h-[18px] w-[18px]" strokeWidth={1.6} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-
-          {/* Flight-path timeline */}
-          <div className="mt-10 md:mt-12">
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-semibold tracking-[0.22em] text-white/55 tabular-nums">
-                {String(active + 1).padStart(2, "0")}
-              </span>
-              <div className="relative h-px flex-1 bg-white/20">
-                <span
-                  className="absolute inset-y-0 left-0 bg-glacier transition-[width] duration-700 ease-[var(--ease-luxury)]"
-                  style={{ width: `${((active + 1) / heroSlides.length) * 100}%` }}
-                />
-                <span
-                  className="absolute top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-glacier/60 bg-[rgb(4_17_25_/_0.55)] text-glacier backdrop-blur-md transition-[left] duration-700 ease-[var(--ease-luxury)]"
-                  style={{ left: `${((active + 1) / heroSlides.length) * 100}%` }}
-                  aria-hidden="true"
-                >
-                  <Plane className="h-4 w-4 rotate-45" strokeWidth={1.5} />
-                </span>
-              </div>
-              <span className="text-[10px] font-semibold tracking-[0.22em] text-white/55 tabular-nums">
-                {String(heroSlides.length).padStart(2, "0")}
-              </span>
-            </div>
-
-            <div className="mt-4 flex items-end justify-between gap-4">
-              <div className="no-scrollbar -mx-1 flex items-center gap-6 overflow-x-auto px-1 md:gap-9" role="tablist" aria-label="Destinations">
-                {SHORT_NAMES.map((name, idx) => {
-                  const current = idx === active;
-                  return (
-                    <button
-                      key={name}
-                      type="button"
-                      role="tab"
-                      aria-selected={current}
-                      onClick={() => goTo(idx)}
-                      className={`shrink-0 pb-1.5 text-left font-serif text-xl leading-none transition-colors md:text-[26px] ${
-                        current ? "text-white" : "text-white/40 hover:text-white/75"
-                      }`}
-                    >
-                      {name}
-                      {current && (
-                        <span key={`b-${tick}`} className="mt-1.5 block h-[2px] w-full origin-left bg-glacier [animation:rw-line-grow_4.5s_linear_both]" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="hidden shrink-0 items-center gap-2 sm:flex">
-                <button
-                  type="button"
-                  onClick={() => goTo(active - 1)}
-                  aria-label="Previous destination"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-glacier hover:text-glacier"
-                >
-                  <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={1.5} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goTo(active + 1)}
-                  aria-label="Next destination"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition hover:border-glacier hover:text-glacier"
-                >
-                  <ChevronRight className="h-[18px] w-[18px]" strokeWidth={1.5} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
         </div>
 
         {/* Overlapping search dock */}
         <div className="rw-container">
           <SearchPanel embedded />
+        </div>
+      </div>
+
+      {/* Rotating gold seal */}
+      <div aria-hidden="true" className="pointer-events-none absolute top-[15%] right-[5%] z-40 hidden xl:block">
+        <div className="relative h-[126px] w-[126px]">
+          <svg viewBox="0 0 120 120" className="rw-seal h-full w-full">
+            <defs>
+              <path id="rw-seal-path" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
+            </defs>
+            <text className="fill-gold-light font-sans text-[7.6px] font-semibold uppercase" style={{ letterSpacing: "0.12em" }}>
+              <textPath href="#rw-seal-path" startOffset="0" textLength="282" lengthAdjust="spacing">
+                Rosewood Holidays · Private travel atelier · Est 2014 ·
+              </textPath>
+            </text>
+          </svg>
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-light/40 bg-primary-dark/40 text-gold-light backdrop-blur-sm">
+              <Plane className="h-4 w-4 rotate-45" strokeWidth={1.5} />
+            </span>
+          </span>
         </div>
       </div>
     </section>

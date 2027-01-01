@@ -200,7 +200,7 @@ export default function ProfilePage() {
               <ul className="mt-4 space-y-2.5 text-[13px] text-[#d5e6ec]">
                 {["Passport & preferences saved", "Booking history in one place", "Dedicated designer contact"].map((t) => (
                   <li key={t} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#a8e9ee]" strokeWidth={1.8} />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ecd093]" strokeWidth={1.8} />
                     {t}
                   </li>
                 ))}

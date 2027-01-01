@@ -251,9 +251,9 @@ export default function TicketBookingFlow({ initialEvent }: TicketBookingFlowPro
       <aside className="flex flex-col justify-between overflow-hidden rounded-[28px] bg-primary-dark text-canvas shadow-[var(--shadow-raised)]">
         <div className="relative h-[220px] w-full overflow-hidden">
           <Image src={type.image} alt={type.headline} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_20%,rgb(4_17_25_/_0.95)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_20%,rgb(26_5_14_/_0.95)_100%)]" />
           <div className="absolute bottom-5 left-6 right-6">
-            <p className="text-[10px] font-bold tracking-[0.2em] text-[#a8e9ee] uppercase">Your selection</p>
+            <p className="text-[10px] font-bold tracking-[0.2em] text-[#ecd093] uppercase">Your selection</p>
             <h3 className="mt-1 font-serif text-[30px] leading-tight text-white">{type.headline}</h3>
           </div>
         </div>
@@ -266,7 +266,7 @@ export default function TicketBookingFlow({ initialEvent }: TicketBookingFlowPro
             <dt className="text-[#9db5c1]">Date &amp; venue</dt>
             <dd className="text-right font-semibold text-white">
               {option.date}
-              <span className="block text-[12px] font-normal text-[#b9cdd7]">{option.venue}, {option.city}</span>
+              <span className="block text-[12px] font-normal text-[#d8c6b6]">{option.venue}, {option.city}</span>
             </dd>
           </div>
           <div className="flex justify-between gap-4 border-b border-white/10 pb-4">
@@ -275,9 +275,9 @@ export default function TicketBookingFlow({ initialEvent }: TicketBookingFlowPro
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-[#9db5c1]">Tickets</dt>
-            <dd className="text-right font-semibold text-[#a8e9ee]">{tickets}</dd>
+            <dd className="text-right font-semibold text-[#ecd093]">{tickets}</dd>
           </div>
-          <p className="rounded-xl bg-white/[0.06] p-3 text-[12px] leading-relaxed text-[#b9cdd7]">
+          <p className="rounded-xl bg-white/[0.06] p-3 text-[12px] leading-relaxed text-[#d8c6b6]">
             Pricing is confirmed by our events desk based on seat release and demand — you will receive a payment link and e-tickets after confirmation.
           </p>
         </dl>

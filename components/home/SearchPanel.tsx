@@ -70,7 +70,7 @@ export default function SearchPanel({ embedded = false }: { embedded?: boolean }
     <div
       className={`relative z-30 ${
         embedded
-          ? "mx-auto w-full max-w-[1180px] rounded-t-[28px] border border-b-0 border-gold/30 bg-surface/97 px-5 pt-5 pb-6 shadow-[0_-30px_80px_-30px_rgb(6_26_38_/_0.65)] backdrop-blur-xl md:px-8 md:pt-6 md:pb-7"
+          ? "mx-auto w-full max-w-[1180px] rounded-t-[26px] border border-b-0 border-gold/45 bg-surface/95 px-5 pt-5 pb-6 shadow-[0_-30px_80px_-30px_rgb(20_4_10_/_0.7)] backdrop-blur-xl before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,rgb(195_154_83/0.85),transparent)] md:px-8 md:pt-6 md:pb-7"
           : "rounded-[28px] border border-border bg-surface p-6 shadow-[var(--shadow-raised)] md:p-8"
       }`}
     >
@@ -93,9 +93,9 @@ export default function SearchPanel({ embedded = false }: { embedded?: boolean }
                 setDestination("");
                 setExtra("");
               }}
-              className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[12px] font-semibold tracking-wide transition ${
+              className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[12px] font-semibold tracking-wide transition duration-300 active:scale-95 ${
                 selected
-                  ? "bg-primary text-canvas shadow-[0_10px_24px_-12px_rgb(6_26_38_/_0.8)]"
+                  ? "bg-primary text-canvas shadow-[0_10px_24px_-12px_rgb(42_7_19_/_0.8)]"
                   : "text-text-muted hover:bg-rose hover:text-primary"
               }`}
             >

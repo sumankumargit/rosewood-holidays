@@ -46,7 +46,7 @@ export default function LoginPage() {
         sizes="100vw"
         className="-z-20 object-cover opacity-35"
       />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.75)_0%,rgb(4_17_25_/_0.92)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.75)_0%,rgb(26_5_14_/_0.92)_100%)]" />
       <div className="grid w-full max-w-4xl overflow-hidden rounded-[30px] border border-white/12 bg-surface shadow-[var(--shadow-raised)] md:grid-cols-[1.05fr_1fr]">
         <div className="hidden flex-col justify-between [background-image:var(--grad-burgundy)] p-9 text-canvas md:flex">
           <Image src="/logo_rosewood.png" alt="RoseWood Holidays" width={180} height={60} className="h-11 w-auto self-start rounded-xl bg-white px-2.5 py-1.5 object-contain" />
