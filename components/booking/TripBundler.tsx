@@ -131,18 +131,18 @@ export default function TripBundler() {
     }
   };
 
-  const field = "h-12 w-full rounded-[12px] border border-white/25 bg-white/[0.07] px-4 text-sm text-canvas placeholder:text-canvas/45 focus:border-[#ecd093] focus:outline-2 focus:outline-[#ecd093]";
-  const label = "mb-1.5 block text-[10px] font-bold tracking-[0.18em] text-[#ecd093] uppercase";
+  const field = "h-12 w-full rounded-[12px] border border-white/25 bg-white/[0.07] px-4 text-sm text-canvas placeholder:text-canvas/45 focus:border-[#dfc286] focus:outline-2 focus:outline-[#dfc286]";
+  const label = "mb-1.5 block text-[10px] font-bold tracking-[0.18em] text-[#dfc286] uppercase";
 
   if (status === "done") {
     return (
-      <div className="rounded-[30px] border border-[#ecd093]/40 bg-white/[0.05] p-10 text-center text-canvas">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#ecd093] text-primary-dark">
+      <div className="rounded-[30px] border border-[#dfc286]/40 bg-white/[0.05] p-10 text-center text-canvas">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#dfc286] text-primary-dark">
           <Check className="h-6 w-6" strokeWidth={2} />
         </span>
         <p className="rw-overline rw-overline-light mt-5 justify-center">Bundle request received</p>
         <h3 className="mt-2 font-serif text-4xl text-white">Reference {reference || "RWH-PENDING"}</h3>
-        <p className="mx-auto mt-3 max-w-lg text-sm text-[#d8c6b6]">
+        <p className="mx-auto mt-3 max-w-lg text-sm text-[#cfc6b8]">
           We will combine your selected services into one itinerary, one combined quote and a single payment link. A designer will reply within 24 hours.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -176,14 +176,14 @@ export default function TripBundler() {
                 onClick={() => toggle(b.key)}
                 aria-pressed={active}
                 className={`flex items-start justify-between gap-3 rounded-2xl border p-4 text-left transition ${
-                  active ? "border-[#ecd093] bg-[#ecd093]/12" : "border-white/15 bg-white/[0.04] hover:border-white/35"
+                  active ? "border-[#dfc286] bg-[#dfc286]/12" : "border-white/15 bg-white/[0.04] hover:border-white/35"
                 }`}
               >
                 <div>
                   <p className="text-[14px] font-bold text-white">{b.label}</p>
-                  <p className="mt-0.5 text-[12px] leading-snug text-[#9db5c1]">{b.description}</p>
+                  <p className="mt-0.5 text-[12px] leading-snug text-[#b5ac9f]">{b.description}</p>
                 </div>
-                <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${active ? "border-[#ecd093] bg-[#ecd093] text-primary-dark" : "border-white/30 text-transparent"}`}>
+                <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${active ? "border-[#dfc286] bg-[#dfc286] text-primary-dark" : "border-white/30 text-transparent"}`}>
                   {active ? <Minus className="h-3.5 w-3.5" strokeWidth={2.2} /> : <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />}
                 </span>
               </button>
@@ -197,11 +197,11 @@ export default function TripBundler() {
             const config = BUNDLES.find((b) => b.key === key)!;
             return (
               <fieldset key={key} className="rounded-2xl border border-white/12 bg-white/[0.03] p-4">
-                <legend className="px-1 text-[11px] font-bold tracking-[0.14em] text-[#ecd093] uppercase">{config.label}</legend>
+                <legend className="px-1 text-[11px] font-bold tracking-[0.14em] text-[#dfc286] uppercase">{config.label}</legend>
                 <div className="mt-1 grid gap-3 sm:grid-cols-3">
                   {config.fields.map((f) => (
                     <div key={f.name}>
-                      <label htmlFor={`bundle-${key}-${f.name}`} className="mb-1 block text-[10px] font-bold tracking-[0.14em] text-[#9db5c1] uppercase">
+                      <label htmlFor={`bundle-${key}-${f.name}`} className="mb-1 block text-[10px] font-bold tracking-[0.14em] text-[#b5ac9f] uppercase">
                         {f.label}
                       </label>
                       {f.type === "select" ? (
@@ -253,27 +253,27 @@ export default function TripBundler() {
         </div>
 
         <div className="mt-5 rounded-2xl bg-white/[0.06] p-4">
-          <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#ecd093] uppercase">
+          <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#dfc286] uppercase">
             <Layers className="h-3.5 w-3.5" strokeWidth={1.7} />
             Your bundle ({selected.length}/3)
           </p>
-          <ul className="mt-2 space-y-1.5 text-[13px] text-[#d5e6ec]">
+          <ul className="mt-2 space-y-1.5 text-[13px] text-[#e5ded1]">
             {selected.map((k) => (
               <li key={k} className="flex items-center gap-2">
-                <Sparkles className="h-3.5 w-3.5 text-[#ecd093]" strokeWidth={1.6} />
+                <Sparkles className="h-3.5 w-3.5 text-[#dfc286]" strokeWidth={1.6} />
                 {BUNDLES.find((b) => b.key === k)!.label}
               </li>
             ))}
           </ul>
         </div>
 
-        {error && <p role="alert" className="mt-4 rounded-xl bg-white/10 px-4 py-3 text-sm text-[#ffd9d9]">{error}</p>}
+        {error && <p role="alert" className="mt-4 rounded-xl bg-white/10 px-4 py-3 text-sm text-[#f4ece6]">{error}</p>}
 
         <button type="submit" disabled={status === "sending" || selected.length === 0} className="rw-btn rw-btn-gold rw-btn-lg rw-shine mt-6 w-full disabled:opacity-60">
           {status === "sending" ? "Sending…" : "Request combined quote"}
           <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
         </button>
-        <p className="mt-3 text-center text-[11px] text-[#9db5c1]">
+        <p className="mt-3 text-center text-[11px] text-[#b5ac9f]">
           One reference · one combined payment link · no payment now
         </p>
       </div>

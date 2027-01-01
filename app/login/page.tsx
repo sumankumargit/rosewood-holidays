@@ -53,11 +53,11 @@ export default function LoginPage() {
           <div>
             <p className="rw-overline rw-overline-light mb-3">Welcome back</p>
             <h2 className="font-serif text-[38px] leading-[1.05] text-white">Your journeys, saved in one place.</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#d5e6ec]">
+            <p className="mt-3 text-sm leading-relaxed text-[#e5ded1]">
               Complete your traveller profile once, track every request and reach your designer faster.
             </p>
           </div>
-          <p className="text-[11px] tracking-wide text-[#9db5c1]">Considered journeys, arranged around you.</p>
+          <p className="text-[11px] tracking-wide text-[#b5ac9f]">Considered journeys, arranged around you.</p>
         </div>
 
         <div className="p-8 md:p-10">

@@ -44,11 +44,11 @@ export default function ExperiencesClient() {
           <div className="lg:col-span-7">
             <p className="rw-overline rw-overline-light rw-rise mb-5">Experiences &amp; Events</p>
             <h1 className="rw-hero-title text-white text-balance">
-              Stadium <span className="rw-italic text-[#ecd093]">roars.</span>
+              Stadium <span className="rw-italic text-[#dfc286]">roars.</span>
               <br />
-              Circuit <span className="rw-italic text-[#ecd093]">lights.</span>
+              Circuit <span className="rw-italic text-[#dfc286]">lights.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[#d5e6ec] md:text-base">
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[#e5ded1] md:text-base">
               Football match tickets and Formula 1 Grand Prix weekends are our headline acts — with cruise parties and VIP galas for the nights in between. Seats, hospitality and transfers confirmed on one reference.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -102,19 +102,19 @@ export default function ExperiencesClient() {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_4_10_/_0.3)_0%,rgb(18_4_10_/_0.5)_45%,rgb(18_4_10_/_0.95)_100%)]" />
                 <div className="absolute top-6 left-6 flex items-center gap-3">
-                  <span className="font-serif text-2xl text-[#ecd093] italic">{ev.index}</span>
-                  <span className="h-px w-8 bg-[#ecd093]/70" />
-                  <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-[#ecd093] uppercase">
+                  <span className="font-serif text-2xl text-[#dfc286] italic">{ev.index}</span>
+                  <span className="h-px w-8 bg-[#dfc286]/70" />
+                  <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-[#dfc286] uppercase">
                     <ev.icon className="h-3.5 w-3.5" strokeWidth={1.6} />
                     {ev.accent}
                   </span>
                 </div>
                 <div className="relative">
                   <h3 className="font-serif text-[40px] leading-[0.98] text-white md:text-[54px]">{ev.headline}</h3>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-[#d5e6ec]">{ev.tagline}</p>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-[#e5ded1]">{ev.tagline}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {ev.tiers.map((t) => (
-                      <span key={t.name} className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#e6f1f5] backdrop-blur-sm">
+                      <span key={t.name} className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#efe9dd] backdrop-blur-sm">
                         {t.name}
                       </span>
                     ))}
@@ -124,7 +124,7 @@ export default function ExperiencesClient() {
                       Reserve {ev.key === "f1" ? "F1 tickets" : "match tickets"}
                       <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
                     </button>
-                    <Link href={`/services/experiences/${ev.key === "f1" ? "formula-1-grand-prix" : "football-match-tickets"}`} className="text-[11px] font-bold tracking-[0.16em] text-white/85 uppercase underline-offset-4 hover:text-[#ecd093] hover:underline">
+                    <Link href={`/services/experiences/${ev.key === "f1" ? "formula-1-grand-prix" : "football-match-tickets"}`} className="text-[11px] font-bold tracking-[0.16em] text-white/85 uppercase underline-offset-4 hover:text-[#dfc286] hover:underline">
                       Event details
                     </Link>
                   </div>

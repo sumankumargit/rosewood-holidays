@@ -197,10 +197,10 @@ export default function ProfilePage() {
             <div className="rounded-[28px] [background-image:var(--grad-burgundy)] p-7 text-canvas">
               <p className="rw-overline rw-overline-light mb-3">Member benefits</p>
               <h2 className="font-serif text-[28px] leading-tight text-white">Faster quotes, fewer forms.</h2>
-              <ul className="mt-4 space-y-2.5 text-[13px] text-[#d5e6ec]">
+              <ul className="mt-4 space-y-2.5 text-[13px] text-[#e5ded1]">
                 {["Passport & preferences saved", "Booking history in one place", "Dedicated designer contact"].map((t) => (
                   <li key={t} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#ecd093]" strokeWidth={1.8} />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#dfc286]" strokeWidth={1.8} />
                     {t}
                   </li>
                 ))}

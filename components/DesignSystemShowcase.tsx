@@ -15,7 +15,7 @@ const swatches = [
   { name: "primary-dark", hex: "#3D0B18", text: "text-white" },
   { name: "canvas", hex: "#faf4ea", text: "text-text" },
   { name: "surface", hex: "#FFFFFF", text: "text-text" },
-  { name: "sand", hex: "#fbf3e6", text: "text-text" },
+  { name: "sand", hex: "#faf8f5", text: "text-text" },
   { name: "border", hex: "#E6E0D8", text: "text-text" },
   { name: "border-input", hex: "#8F8581", text: "text-white" },
   { name: "text", hex: "#1E191A", text: "text-white" },

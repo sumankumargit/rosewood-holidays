@@ -35,8 +35,8 @@ export default function ServiceDetailView({
               {item.length} · {item.place}
             </p>
             <h1 className="rw-h1 max-w-3xl text-balance text-white">{item.title}</h1>
-            <p className="mt-3 flex items-center gap-2 text-sm text-[#fbf3e6]">
-              <MapPin className="h-4 w-4 text-[#ecd093]" strokeWidth={1.6} />
+            <p className="mt-3 flex items-center gap-2 text-sm text-[#faf8f5]">
+              <MapPin className="h-4 w-4 text-[#dfc286]" strokeWidth={1.6} />
               {item.place}
             </p>
           </div>

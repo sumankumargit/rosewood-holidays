@@ -53,15 +53,15 @@ export default function HotelsPage() {
         <div className="rw-container relative">
           <p className="rw-overline rw-overline-light mb-4">Destination-wise hotel collection</p>
           <h1 className="rw-hero-title max-w-4xl text-balance text-white">
-            Stays worth <span className="rw-italic text-[#ecd093]">travelling for.</span>
+            Stays worth <span className="rw-italic text-[#dfc286]">travelling for.</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#d5e6ec] md:text-base">{description}</p>
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#e5ded1] md:text-base">{description}</p>
           <div className="mt-7 flex flex-wrap gap-2">
             {["UAE", "Maldives", "Thailand", "Mauritius", "Indonesia"].map((d) => (
               <a
                 key={d}
                 href="#hotel-list"
-                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#ecd093] hover:text-[#ecd093]"
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#dfc286] hover:text-[#dfc286]"
               >
                 {d}
               </a>

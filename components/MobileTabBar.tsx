@@ -59,7 +59,7 @@ export default function MobileTabBar() {
     <>
       <nav
         aria-label="Mobile app navigation"
-        className="fixed inset-x-0 bottom-0 z-[110] border-t border-border/80 bg-canvas/92 backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-[110] border-t border-white/25 bg-canvas/80 backdrop-blur-xl md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         <div className="grid h-[68px] grid-cols-5 items-center px-1">
@@ -76,6 +76,7 @@ export default function MobileTabBar() {
                 }`}
               >
                 <span className={`flex h-8 w-12 items-center justify-center rounded-full transition-colors ${active ? "bg-primary text-canvas" : ""}`}>
+                  {/* active pill */}
                   <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 1.75 : 1.5} />
                 </span>
                 <span className="leading-none">{tab.label}</span>
@@ -93,7 +94,7 @@ export default function MobileTabBar() {
           >
             <span className="relative flex h-8 w-12 items-center justify-center rounded-full">
               <LayoutGrid className="h-[19px] w-[19px]" strokeWidth={1.5} />
-              {wishlist.length > 0 && <span className="absolute top-1.5 right-3 h-2 w-2 rounded-full bg-ruby" />}
+              {wishlist.length > 0 && <span className="absolute top-1.5 right-3 h-2 w-2 rounded-full bg-primary" />}
             </span>
             <span className="leading-none">More</span>
           </button>
@@ -119,12 +120,12 @@ export default function MobileTabBar() {
                 className="flex min-h-[52px] items-center justify-between gap-3 py-3 text-sm font-medium text-text transition hover:text-primary"
               >
                 <span className="flex items-center gap-3.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-rose text-primary">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sand text-primary">
                     <Icon className="h-4 w-4" strokeWidth={1.5} />
                   </span>
                   {item.href === "/login" && user ? "My Profile" : item.label}
                   {item.href === "/wishlist" && wishlist.length > 0 && (
-                    <span className="rounded-full bg-rose px-2 py-0.5 text-[11px] font-semibold text-primary-dark">{wishlist.length}</span>
+                    <span className="rounded-full bg-sand px-2 py-0.5 text-[11px] font-semibold text-primary">{wishlist.length}</span>
                   )}
                 </span>
                 <ChevronRight className="h-4 w-4 text-text-muted" strokeWidth={1.5} />

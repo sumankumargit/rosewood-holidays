@@ -44,9 +44,9 @@ export default function ToursActivitiesClient() {
             <p className="rw-overline rw-overline-light rw-rise mb-5">Tours &amp; Activities</p>
             <h1 className="rw-hero-title text-white text-balance">
               See it slowly. <br />
-              <span className="rw-italic text-[#ecd093]">Feel it fast.</span>
+              <span className="rw-italic text-[#dfc286]">Feel it fast.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[#d5e6ec]">
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[#e5ded1]">
               Two distinct ways to know a place: landmark tours with a guide who reads the city like a book, and high-adrenaline activities for the stories you will retell for years.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -66,7 +66,7 @@ export default function ToursActivitiesClient() {
               <Image src="/images/travel/photo-1512453979798-5ea266f8880c.jpg" alt="Dubai skyline at golden hour" fill sizes="(max-width: 1024px) 45vw, 26vw" className="object-cover" priority />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(26_5_14_/_0.9)_100%)]" />
               <div className="absolute bottom-5 left-5 right-4">
-                <p className="text-[10px] font-bold tracking-[0.2em] text-[#ecd093] uppercase">Tours</p>
+                <p className="text-[10px] font-bold tracking-[0.2em] text-[#dfc286] uppercase">Tours</p>
                 <p className="font-serif text-[26px] leading-tight text-white">Landmarks &amp; sightseeing</p>
               </div>
             </div>
@@ -74,7 +74,7 @@ export default function ToursActivitiesClient() {
               <Image src="/images/editorial/activity-skydiving.png" alt="Skydiving above an island coast" fill sizes="(max-width: 1024px) 45vw, 26vw" className="object-cover" priority />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(26_5_14_/_0.9)_100%)]" />
               <div className="absolute bottom-5 left-5 right-4">
-                <p className="text-[10px] font-bold tracking-[0.2em] text-[#ecd093] uppercase">Activities</p>
+                <p className="text-[10px] font-bold tracking-[0.2em] text-[#dfc286] uppercase">Activities</p>
                 <p className="font-serif text-[26px] leading-tight text-white">High-adrenaline adventures</p>
               </div>
             </div>
@@ -134,9 +134,9 @@ export default function ToursActivitiesClient() {
                 Activities · High-adrenaline adventures
               </p>
               <h2 className="rw-h2 text-white text-balance">
-                Adrenaline, <span className="rw-italic text-[#ecd093]">properly briefed.</span>
+                Adrenaline, <span className="rw-italic text-[#dfc286]">properly briefed.</span>
               </h2>
-              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#d5e6ec]">
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#e5ded1]">
                 Skydiving from 13,000 ft, a 60-metre bungee leap, dune bashing at sunset and reef dives with certified crews — every thrill comes with equipment, insurance and a clear safety brief.
               </p>
             </div>
@@ -148,8 +148,8 @@ export default function ToursActivitiesClient() {
                   { icon: MountainSnow, label: "Water sports & diving" },
                   { icon: ShieldAlert, label: "Certified safety crews" },
                 ].map((item) => (
-                  <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/[0.05] px-4 py-3 text-sm text-[#e6f1f5]">
-                    <item.icon className="h-4.5 w-4.5 shrink-0 text-[#ecd093]" strokeWidth={1.5} />
+                  <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/[0.05] px-4 py-3 text-sm text-[#efe9dd]">
+                    <item.icon className="h-4.5 w-4.5 shrink-0 text-[#dfc286]" strokeWidth={1.5} />
                     {item.label}
                   </div>
                 ))}
@@ -157,7 +157,7 @@ export default function ToursActivitiesClient() {
             </div>
           </div>
 
-          <div className="mt-10 [&_a]:!bg-white/[0.05] [&_a]:!border-white/12 [&_a]:backdrop-blur-md [&_a_h3]:!text-white [&_a_p]:!text-[#d8c6b6]">
+          <div className="mt-10 [&_a]:!bg-white/[0.05] [&_a]:!border-white/12 [&_a]:backdrop-blur-md [&_a_h3]:!text-white [&_a_p]:!text-[#cfc6b8]">
             <Cards items={activities} base="/services/tours-activities" />
           </div>
         </div>

@@ -1,61 +1,63 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #7c1830;
-  --color-primary-dark: #2a0713;
-  --color-ruby: #a62c47;
-  --color-canvas: #faf4ea;
-  --color-surface: #fffbf4;
-  --color-sand: #f0e4d2;
-  --color-border: #e2d1bb;
-  --color-border-input: #9a8370;
-  --color-text: #2b0d15;
-  --color-text-muted: #6d534a;
-  --color-gold: #c39a53;
-  --color-gold-light: #ecd093;
-  --color-gold-text: #86601f;
-  --color-rose: #f6e2df;
-  --color-glacier: #ecd093;
-  --color-ink: #20050f;
+  --color-primary: #4a1525;
+  --color-primary-dark: #141416;
+  --color-espresso: #1c1917;
+  --color-ruby: #6b2a3d;
+  --color-canvas: #faf8f5;
+  --color-surface: #fdfcfa;
+  --color-sand: #f2ede4;
+  --color-border: #e3dccf;
+  --color-border-input: #b3a894;
+  --color-text: #1c1917;
+  --color-text-muted: #6b6258;
+  --color-gold: #c5a059;
+  --color-gold-light: #dfc286;
+  --color-gold-text: #8a6a2c;
+  --color-rose: #f4ece6;
+  --color-glacier: #dfc286;
+  --color-ink: #141416;
   --color-success: #2f6b46;
   --color-warning: #8a5a12;
   --color-danger: #a3262a;
 
-  --font-serif: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
-  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-bodoni), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.83, 0, 0.17, 1);
 }
 
 :root {
-  --primary: #7c1830;
-  --primary-dark: #2a0713;
-  --ruby: #a62c47;
-  --canvas: #faf4ea;
-  --surface: #fffbf4;
-  --sand: #f0e4d2;
-  --border: #e2d1bb;
-  --border-input: #9a8370;
-  --text: #2b0d15;
-  --text-muted: #6d534a;
-  --gold: #c39a53;
-  --gold-light: #ecd093;
-  --gold-text: #86601f;
-  --rose: #f6e2df;
-  --glacier: #ecd093;
-  --ink: #20050f;
+  --primary: #4a1525;
+  --primary-dark: #141416;
+  --espresso: #1c1917;
+  --ruby: #6b2a3d;
+  --canvas: #faf8f5;
+  --surface: #fdfcfa;
+  --sand: #f2ede4;
+  --border: #e3dccf;
+  --border-input: #b3a894;
+  --text: #1c1917;
+  --text-muted: #6b6258;
+  --gold: #c5a059;
+  --gold-light: #dfc286;
+  --gold-text: #8a6a2c;
+  --rose: #f4ece6;
+  --glacier: #dfc286;
+  --ink: #141416;
   --success: #2f6b46;
   --warning: #8a5a12;
   --danger: #a3262a;
-  --grad-burgundy: linear-gradient(135deg, #57102a 0%, #330a19 46%, #1b040d 100%);
-  --grad-gold-foil: linear-gradient(110deg, #9b7431 0%, #d9b469 20%, #fbeec5 46%, #e0b96e 62%, #9b7431 100%);
-  --grad-rose-foil: linear-gradient(108deg, #7c1830 0%, #a62c47 34%, #d98a8f 50%, #a62c47 66%, #7c1830 100%);
-  --grad-ink-soft: radial-gradient(70% 80% at 88% 0%, rgb(236 208 147 / 0.16), transparent 55%),
-    radial-gradient(80% 80% at 0% 100%, rgb(166 44 71 / 0.34), transparent 55%);
-  --shadow-resting: 0 1px 2px rgb(42 7 19 / 0.06), 0 14px 34px -22px rgb(42 7 19 / 0.3);
-  --shadow-raised: 0 34px 80px -36px rgb(42 7 19 / 0.48);
-  --shadow-glow: 0 18px 46px -20px rgb(124 24 48 / 0.55);
+  --grad-burgundy: linear-gradient(135deg, #4a1525 0%, #2c0c16 46%, #141416 100%);
+  --grad-gold-foil: linear-gradient(110deg, #a5823f 0%, #c5a059 20%, #f2e2b8 46%, #dfc286 62%, #a5823f 100%);
+  --grad-rose-foil: linear-gradient(108deg, #4a1525 0%, #6b2a3d 34%, #9c5468 50%, #6b2a3d 66%, #4a1525 100%);
+  --grad-ink-soft: radial-gradient(70% 80% at 88% 0%, rgb(223 194 134 / 0.12), transparent 55%),
+    radial-gradient(80% 80% at 0% 100%, rgb(74 21 37 / 0.35), transparent 55%);
+  --shadow-resting: 0 1px 2px rgb(20 20 22 / 0.05), 0 14px 34px -22px rgb(20 20 22 / 0.28);
+  --shadow-raised: 0 34px 80px -36px rgb(20 20 22 / 0.42);
+  --shadow-glow: 0 18px 46px -20px rgb(74 21 37 / 0.5);
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.83, 0, 0.17, 1);
   --header-height: 78px;
@@ -82,7 +84,7 @@
     min-height: 100svh;
     background-color: var(--canvas);
     color: var(--text);
-    font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-manrope), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.6;
     overflow-x: clip;
@@ -96,9 +98,9 @@
   h3,
   h4,
   .font-display {
-    font-family: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+    font-family: var(--font-bodoni), "Cormorant Garamond", Georgia, serif;
     font-weight: 500;
-    letter-spacing: -0.018em;
+    letter-spacing: -0.02em;
     font-optical-sizing: auto;
   }
 
@@ -116,7 +118,7 @@
 
   ::selection {
     background: var(--primary);
-    color: #fbf3e6;
+    color: #faf8f5;
   }
 }
 
@@ -173,7 +175,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-family: var(--font-manrope), "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.4;
@@ -195,30 +197,30 @@
 }
 
 .rw-h1 {
-  font-family: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  font-family: var(--font-bodoni), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(44px, 5.8vw, 82px);
   font-weight: 500;
-  line-height: 0.94;
-  letter-spacing: -0.028em;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
 }
 
 .rw-h2 {
-  font-family: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  font-family: var(--font-bodoni), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(36px, 4.6vw, 66px);
   font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.026em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
 .rw-h3 {
-  font-family: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  font-family: var(--font-bodoni), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(26px, 2.6vw, 36px);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.12;
 }
 
 .rw-hero-title {
-  font-family: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  font-family: var(--font-bodoni), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(46px, 8.4vw, 142px);
   font-weight: 500;
   line-height: 0.84;
@@ -236,14 +238,14 @@
 }
 
 .rw-price {
-  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-family: var(--font-manrope), "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 /* Word whose interior is filled with the destination photograph */
 .rw-photo-word {
-  background-image: linear-gradient(125deg, rgb(236 208 147 / 0.92), rgb(166 44 71 / 0.92)), var(--word-image, none),
+  background-image: linear-gradient(125deg, rgb(223 194 134 / 0.92), rgb(107 42 61 / 0.92)), var(--word-image, none),
     var(--grad-gold-foil);
   background-size: 100% 100%, var(--word-size, 150vw auto), 100% 100%;
   background-position: center, var(--word-pos, 50% 60%), center;
@@ -273,6 +275,7 @@
 .rw-gold-text {
   background-image: var(--grad-gold-foil);
   background-size: 200% 100%;
+  /* champagne foil lettering */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -301,7 +304,7 @@
 
 .rw-outline-text {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(236 208 147 / 0.34);
+  -webkit-text-stroke: 1px rgb(223 194 134 / 0.34);
 }
 
 /* ------------------------------------------------------------------ */
@@ -318,7 +321,7 @@
   overflow: hidden;
   border-radius: 999px;
   padding-inline: 26px;
-  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-family: var(--font-manrope), "Plus Jakarta Sans", sans-serif;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -350,18 +353,18 @@
 }
 
 .rw-btn-primary {
-  background: linear-gradient(135deg, #95203b, #7c1830 52%, #570f20);
-  color: #fdf6ea;
-  box-shadow: 0 16px 34px -16px rgb(124 24 48 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.2);
+  background: linear-gradient(135deg, #5d1c30, #4a1525 52%, #2e0d17);
+  color: #faf8f5;
+  box-shadow: 0 16px 34px -16px rgb(74 21 37 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.2);
 }
 
 .rw-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 46px -18px rgb(124 24 48 / 0.72), inset 0 1px 0 rgb(255 255 255 / 0.28);
+  box-shadow: 0 24px 46px -18px rgb(74 21 37 / 0.68), inset 0 1px 0 rgb(255 255 255 / 0.28);
 }
 
 .rw-btn-secondary {
-  border: 1px solid rgb(124 24 48 / 0.34);
+  border: 1px solid rgb(74 21 37 / 0.34);
   background: transparent;
   color: var(--primary);
 }
@@ -369,15 +372,15 @@
 .rw-btn-secondary:hover {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fbf3e6;
+  color: #faf8f5;
   transform: translateY(-2px);
 }
 
 .rw-btn-gold {
   background: var(--grad-gold-foil);
   background-size: 180% 100%;
-  color: #2a0713;
-  box-shadow: 0 16px 34px -16px rgb(195 154 83 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.65);
+  color: #1c1917;
+  box-shadow: 0 16px 34px -16px rgb(197 160 89 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.65);
   transition: transform 300ms var(--ease-luxury), background-position 700ms var(--ease-luxury),
     box-shadow 300ms var(--ease-luxury), filter 300ms var(--ease-luxury);
 }
@@ -385,7 +388,7 @@
 .rw-btn-gold:hover {
   transform: translateY(-2px);
   background-position: 100% 50%;
-  box-shadow: 0 22px 44px -16px rgb(195 154 83 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.8);
+  box-shadow: 0 22px 44px -16px rgb(197 160 89 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.8);
 }
 
 .rw-btn-ghost-light {
@@ -418,7 +421,7 @@
 
 .rw-gold-badge {
   background: var(--grad-gold-foil);
-  color: #2a0713;
+  color: #1c1917;
 }
 
 @keyframes rw-shine-hover {
@@ -480,7 +483,7 @@
 
 .rw-card:hover {
   transform: translateY(-7px);
-  border-color: rgb(195 154 83 / 0.75);
+  border-color: rgb(197 160 89 / 0.75);
   box-shadow: var(--shadow-raised);
 }
 
@@ -498,16 +501,16 @@
 
 /* Glass panels on dark photography */
 .rw-glass-dark {
-  border: 1px solid rgb(236 208 147 / 0.2);
-  background: rgb(42 7 19 / 0.48);
+  border: 1px solid rgb(223 194 134 / 0.2);
+  background: rgb(20 20 22 / 0.48);
   backdrop-filter: blur(16px) saturate(130%);
 }
 
 .rw-glass-light {
   border: 1px solid rgb(255 255 255 / 0.72);
-  background: rgb(255 251 244 / 0.86);
+  background: rgb(250 248 245 / 0.86);
   backdrop-filter: blur(18px) saturate(130%);
-  box-shadow: 0 30px 70px -34px rgb(42 7 19 / 0.45);
+  box-shadow: 0 30px 70px -34px rgb(20 20 22 / 0.4);
 }
 
 .rw-ink-section {
@@ -517,7 +520,7 @@
 
 .rw-hairline-light {
   height: 1px;
-  background: linear-gradient(90deg, rgb(236 208 147 / 0), rgb(236 208 147 / 0.32), rgb(236 208 147 / 0));
+  background: linear-gradient(90deg, rgb(223 194 134 / 0), rgb(223 194 134 / 0.32), rgb(223 194 134 / 0));
 }
 
 /* ------------------------------------------------------------------ */
@@ -577,7 +580,7 @@
   z-index: 40;
   width: 26vw;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(236 208 147 / 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgb(223 194 134 / 0.2), transparent);
   animation: rw-hero-sweep 1100ms var(--ease-snap) both;
 }
 
@@ -762,6 +765,7 @@
   border-color: var(--primary);
   outline: 2px solid var(--gold-text);
   outline-offset: 0;
+  outline-offset: 0;
 }
 
 .rw-field-label {
@@ -786,7 +790,7 @@
 
 /* Skeleton shimmer */
 .rw-skeleton {
-  background: linear-gradient(90deg, #f0e4d2 25%, #faf4ea 50%, #f0e4d2 75%);
+  background: linear-gradient(90deg, #f2ede4 25%, #faf8f5 50%, #f2ede4 75%);
   background-size: 200% 100%;
   animation: rw-shimmer 1.4s ease-in-out infinite;
 }
@@ -926,16 +930,16 @@ body:has(.rw-admin-root) .rw-main-pad {
     transition: none !important;
   }
   .rw-photo-word {
-    -webkit-text-fill-color: #ecd093;
-    color: #ecd093;
+    -webkit-text-fill-color: #dfc286;
+    color: #dfc286;
   }
   .rw-gold-text {
-    -webkit-text-fill-color: #ecd093;
-    color: #ecd093;
+    -webkit-text-fill-color: #dfc286;
+    color: #dfc286;
   }
   .rw-rose-text {
-    -webkit-text-fill-color: #a62c47;
-    color: #a62c47;
+    -webkit-text-fill-color: #6b2a3d;
+    color: #6b2a3d;
   }
 }
 

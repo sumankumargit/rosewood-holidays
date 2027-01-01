@@ -150,11 +150,11 @@ export default function HomeHero() {
           </div>
         ))}
 
-        {/* Wine colour grade + legibility gradients */}
-        <div className="absolute inset-0 z-20 bg-[linear-gradient(100deg,#2a0713_0%,rgb(42_7_19/0.94)_22%,rgb(42_7_19/0.66)_44%,rgb(42_7_19/0.22)_68%,rgb(42_7_19/0.42)_100%)]" />
-        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(26_5_14/0.72)_0%,transparent_22%,transparent_55%,rgb(26_5_14/0.96)_100%)]" />
-        <div className="absolute inset-0 z-20 hidden bg-[radial-gradient(70%_60%_at_82%_38%,rgb(236_208_147/0.16),transparent_62%)] md:block" />
-        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(26_5_14/0.62)_0%,rgb(26_5_14/0.4)_38%,rgb(26_5_14/0.72)_66%,rgb(26_5_14/0.98)_100%)] md:hidden" />
+        {/* Obsidian colour grade + legibility gradients */}
+        <div className="absolute inset-0 z-20 bg-[linear-gradient(100deg,#141416_0%,rgb(20_20_22/0.9)_22%,rgb(20_20_22/0.6)_44%,rgb(20_20_22/0.18)_68%,rgb(28_25_23/0.4)_100%)]" />
+        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(20_20_22/0.68)_0%,transparent_22%,transparent_55%,rgb(20_20_22/0.94)_100%)]" />
+        <div className="absolute inset-0 z-20 hidden bg-[radial-gradient(70%_60%_at_82%_38%,rgb(223_194_134/0.14),transparent_62%)] md:block" />
+        <div className="absolute inset-0 z-20 bg-[linear-gradient(180deg,rgb(20_20_22/0.6)_0%,rgb(20_20_22/0.36)_38%,rgb(20_20_22/0.7)_66%,rgb(20_20_22/0.97)_100%)] md:hidden" />
         {tick > 0 && <span key={tick} className="rw-hero-sweep !z-30" />}
       </div>
 
@@ -275,8 +275,8 @@ export default function HomeHero() {
                         <span
                           className={`absolute inset-0 transition ${
                             current
-                              ? "bg-[linear-gradient(90deg,rgb(26_5_14/0.88),rgb(26_5_14/0.28))]"
-                              : "bg-[rgb(26_5_14/0.55)]"
+                              ? "bg-[linear-gradient(90deg,rgb(20_20_22/0.85),rgb(20_20_22/0.25))]"
+                              : "bg-[rgb(20_20_22/0.5)]"
                           }`}
                         />
                         <span className="absolute inset-y-0 left-0 flex items-center gap-2.5 px-3.5">
@@ -302,6 +302,7 @@ export default function HomeHero() {
             {/* Destination tabs + controls */}
             <div className="mt-7 md:mt-8">
               <div className="flex items-end justify-between gap-4">
+                {/* frosted concierge strip */}
                 <div
                   className="no-scrollbar -mx-1 flex items-center gap-5 overflow-x-auto px-1 md:gap-9"
                   role="tablist"
@@ -316,8 +317,10 @@ export default function HomeHero() {
                         role="tab"
                         aria-selected={current}
                         onClick={() => goTo(idx)}
-                        className={`group relative shrink-0 pb-2 text-left font-serif text-xl leading-none transition-colors duration-300 active:scale-95 md:text-[27px] ${
-                          current ? "text-white" : "text-white/55 hover:text-white/90"
+                        className={`group relative shrink-0 rounded-2xl px-3 pb-2 pt-1.5 text-left font-serif text-xl leading-none backdrop-blur-xl transition-colors duration-300 active:scale-95 md:text-[27px] ${
+                          current
+                            ? "border border-white/25 bg-white/15 text-white"
+                            : "border border-transparent text-white/60 hover:border-white/15 hover:bg-white/10 hover:text-white/90"
                         }`}
                       >
                         <span className="mr-2 align-super font-sans text-[9px] font-bold tracking-[0.18em] text-gold-light/70">

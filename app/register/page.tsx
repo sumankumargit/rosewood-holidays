@@ -49,11 +49,11 @@ export default function RegisterPage() {
           <div>
             <p className="rw-overline rw-overline-light mb-3">Create your account</p>
             <h2 className="font-serif text-[38px] leading-[1.05] text-white">A desk that remembers how you travel.</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#d5e6ec]">
+            <p className="mt-3 text-sm leading-relaxed text-[#e5ded1]">
               Save your passport details, preferences and trips. Travellers and travel partners are both welcome.
             </p>
           </div>
-          <p className="text-[11px] tracking-wide text-[#9db5c1]">B2C guests · B2B travel partners</p>
+          <p className="text-[11px] tracking-wide text-[#b5ac9f]">B2C guests · B2B travel partners</p>
         </div>
 
         <div className="p-8 md:p-10">

@@ -100,8 +100,8 @@ export default function ServicesPage() {
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.15)_0%,rgb(26_5_14_/_0.45)_55%,rgb(26_5_14_/_0.94)_100%)]" />
                 <div className="relative">
                   <h2 className="font-serif text-[32px] leading-tight text-white md:text-[38px]">{s.title}</h2>
-                  <p className="mt-2 max-w-md text-[13px] leading-relaxed text-[#d5e6ec]">{s.desc}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#ecd093] uppercase">
+                  <p className="mt-2 max-w-md text-[13px] leading-relaxed text-[#e5ded1]">{s.desc}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#dfc286] uppercase">
                     Explore
                     <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.7} />
                   </span>
@@ -119,9 +119,9 @@ export default function ServicesPage() {
           <div className="max-w-3xl">
             <p className="rw-overline rw-overline-light mb-4">Multi-service trip bundler</p>
             <h2 className="rw-h2 text-white text-balance">
-              Combine two or three services into <span className="rw-italic text-[#ecd093]">one checkout.</span>
+              Combine two or three services into <span className="rw-italic text-[#dfc286]">one checkout.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#d5e6ec]">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#e5ded1]">
               Add transfers to your hotel, match tickets to your weekend, or a cruise to your island stay. We quote the bundle together and send a single combined payment link — or take it to WhatsApp.
             </p>
           </div>

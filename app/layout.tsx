@@ -1,25 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import MobileTabBar from "@/components/MobileTabBar";
 import Navbar from "@/components/Navbar";
+import { CurrencyProvider } from "@/lib/currency";
 import { PreferencesProvider } from "@/lib/preferences";
+import SmoothScroll from "@/components/ui/SmoothScroll";
 import { travelAgencySchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
+const bodoni = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-bodoni",
   display: "swap",
 });
 
-const manrope = Manrope({
+const manrope = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["300", "400", "500", "600"],
   variable: "--font-manrope",
   display: "swap",
 });
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2A0713",
+  themeColor: "#141416",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -62,20 +64,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-canvas font-sans text-text antialiased">
         <PreferencesProvider>
-          <a href="#main-content" className="rw-skip-link rw-public-chrome">
-            Skip to main content
-          </a>
-          <JsonLd data={travelAgencySchema()} />
-          <div className="rw-public-chrome">
-            <Navbar />
-          </div>
-          <main id="main-content" className="rw-main-pad min-h-[70svh]">
-            {children}
-          </main>
-          <div className="rw-public-chrome">
-            <Footer />
-            <MobileTabBar />
-          </div>
+          <CurrencyProvider>
+            <SmoothScroll>
+              <a href="#main-content" className="rw-skip-link rw-public-chrome">
+                Skip to main content
+              </a>
+              <JsonLd data={travelAgencySchema()} />
+              <div className="rw-public-chrome">
+                <Navbar />
+              </div>
+              <main id="main-content" className="rw-main-pad min-h-[70svh]">
+                {children}
+              </main>
+              <div className="rw-public-chrome">
+                <Footer />
+                <MobileTabBar />
+              </div>
+            </SmoothScroll>
+          </CurrencyProvider>
         </PreferencesProvider>
       </body>
     </html>

@@ -1219,7 +1219,7 @@ function InquirySection() {
                     />
                   </div>
                   {error && (
-                    <p role="alert" className="rounded-xl bg-white/10 px-4 py-3 text-sm text-[#ffd9d9] sm:col-span-2">
+                    <p role="alert" className="rounded-xl bg-white/10 px-4 py-3 text-sm text-[#f4ece6] sm:col-span-2">
                       {error}
                     </p>
                   )}

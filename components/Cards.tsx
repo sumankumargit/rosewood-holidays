@@ -34,7 +34,7 @@ export default function Cards({ items, base }: CardsProps) {
                 {item.badge}
               </span>
             )}
-            <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-primary-dark/35 text-white backdrop-blur-sm transition duration-500 group-hover:border-[#ecd093] group-hover:bg-[#ecd093] group-hover:text-primary-dark">
+            <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-primary-dark/35 text-white backdrop-blur-sm transition duration-500 group-hover:border-[#dfc286] group-hover:bg-[#dfc286] group-hover:text-primary-dark">
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
             </span>
           </div>
