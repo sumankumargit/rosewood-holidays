@@ -29,14 +29,14 @@ export default function ServiceDetailView({
 
         <div className="relative aspect-[16/10] overflow-hidden rounded-[32px] bg-primary-dark shadow-[var(--shadow-raised)] md:aspect-[21/9]">
           <Image src={item.image} alt={item.title} fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_6_14_/_0.25)_0%,transparent_30%,rgb(26_6_14_/_0.9)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.25)_0%,transparent_30%,rgb(4_17_25_/_0.9)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
             <p className="rw-overline rw-overline-light mb-3">
               {item.length} · {item.place}
             </p>
             <h1 className="rw-h1 max-w-3xl text-balance text-white">{item.title}</h1>
-            <p className="mt-3 flex items-center gap-2 text-sm text-[#f3eee7]">
-              <MapPin className="h-4 w-4 text-[#e6c98d]" strokeWidth={1.6} />
+            <p className="mt-3 flex items-center gap-2 text-sm text-[#eef5f8]">
+              <MapPin className="h-4 w-4 text-[#a8e9ee]" strokeWidth={1.6} />
               {item.place}
             </p>
           </div>
@@ -195,7 +195,7 @@ export default function ServiceDetailView({
         </div>
 
         <div
-          className="fixed inset-x-0 bottom-[68px] z-[95] flex items-center justify-between border-t border-border bg-surface/96 px-4 py-3 shadow-[0_-8px_24px_rgb(42_7_18_/_0.08)] backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-[68px] z-[95] flex items-center justify-between border-t border-border bg-surface/96 px-4 py-3 shadow-[0_-8px_24px_rgb(6_26_38_/_0.08)] backdrop-blur-md lg:hidden"
           style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom, 0px))" }}
         >
           <div>

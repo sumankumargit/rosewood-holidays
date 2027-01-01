@@ -45,12 +45,12 @@ export default function ServiceInquiryForm({
   const dark = tone === "dark";
   const fieldClass = `${baseFieldClass} ${
     dark
-      ? "border-white/25 bg-white/[0.07] text-canvas placeholder:text-canvas/40 focus:border-[#e6c98d]"
+      ? "border-white/25 bg-white/[0.07] text-canvas placeholder:text-canvas/40 focus:border-[#a8e9ee]"
       : "border-border-input/50 bg-canvas text-text focus:border-primary"
   }`;
-  const labelClass = `mb-1.5 block text-[10px] font-bold tracking-[0.18em] uppercase ${dark ? "text-[#e6c98d]" : "text-text-muted"}`;
+  const labelClass = `mb-1.5 block text-[10px] font-bold tracking-[0.18em] uppercase ${dark ? "text-[#a8e9ee]" : "text-text-muted"}`;
   const textareaClass = dark
-    ? "w-full rounded-[12px] border border-white/25 bg-white/[0.07] p-4 text-sm text-canvas placeholder:text-canvas/40 focus:border-[#e6c98d] focus:outline-2 focus:outline-[#e6c98d]"
+    ? "w-full rounded-[12px] border border-white/25 bg-white/[0.07] p-4 text-sm text-canvas placeholder:text-canvas/40 focus:border-[#a8e9ee] focus:outline-2 focus:outline-[#a8e9ee]"
     : "w-full rounded-[12px] border border-border-input/50 bg-canvas p-4 text-sm text-text placeholder:text-text-muted/70 focus:border-primary focus:outline-2 focus:outline-gold-text";
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -110,7 +110,7 @@ export default function ServiceInquiryForm({
         </span>
         <p className={`rw-overline mt-5 justify-center ${dark ? "rw-overline-light" : ""}`}>Request received</p>
         <h3 className={`mt-2 font-serif text-3xl ${dark ? "text-white" : "text-primary-dark"}`}>Reference {reference || "RWH-PENDING"}</h3>
-        <p className={`mx-auto mt-2 max-w-md text-sm ${dark ? "text-[#d9c9bb]" : "text-text-muted"}`}>
+        <p className={`mx-auto mt-2 max-w-md text-sm ${dark ? "text-[#b9cdd7]" : "text-text-muted"}`}>
           {summary}. A RoseWood travel designer will respond within 24 hours with a tailored plan and payment link options.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -135,7 +135,7 @@ export default function ServiceInquiryForm({
     >
       <p className={`rw-overline mb-3 ${dark ? "rw-overline-light" : ""}`}>Tailored request</p>
       <h3 className={`font-serif text-[32px] leading-tight ${dark ? "text-white" : "text-primary-dark"}`}>{title}</h3>
-      {description && <p className={`mt-2 max-w-xl text-sm leading-relaxed ${dark ? "text-[#d9cbbd]" : "text-text-muted"}`}>{description}</p>}
+      {description && <p className={`mt-2 max-w-xl text-sm leading-relaxed ${dark ? "text-[#b9cdd7]" : "text-text-muted"}`}>{description}</p>}
 
       <div className={`mt-6 grid gap-4 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2"}`}>
         <div>
@@ -190,7 +190,7 @@ export default function ServiceInquiryForm({
       )}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className={`text-[11px] leading-relaxed ${dark ? "text-[#c9b8a9]" : "text-text-muted"}`}>
+        <p className={`text-[11px] leading-relaxed ${dark ? "text-[#9db5c1]" : "text-text-muted"}`}>
           No payment now. We reply within 24 hours with availability and a payment link if you wish to proceed.
         </p>
         <button type="submit" disabled={status === "sending"} className={`rw-btn rw-btn-lg rw-shine shrink-0 disabled:opacity-60 ${dark ? "rw-btn-gold" : "rw-btn-primary"}`}>

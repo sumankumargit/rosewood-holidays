@@ -79,12 +79,57 @@ export type ServiceCatalogItem = Item & {
 };
 
 const secondaryImages = [
+  "/images/editorial/hotel-dubai.png",
+  "/images/editorial/hotel-maldives.png",
+  "/images/editorial/hotel-thailand.png",
   "/images/travel/photo-1582719508461-905c673771fd.jpg",
   "/images/travel/photo-1566073771259-6a8506099945.jpg",
-  "/images/travel/photo-1540541338287-41700207dee6.jpg",
-  "/images/travel/photo-1573843981267-be1999ff37cd.jpg",
-  "/images/travel/photo-1533105079780-92b9be482077.jpg",
 ];
+
+const placeGallery: Record<string, string[]> = {
+  Dubai: [
+    "/images/editorial/hotel-dubai.png",
+    "/images/hero/hero-uae.webp",
+    "/images/travel/photo-1512453979798-5ea266f8880c.jpg",
+    "/images/travel/photo-1582719508461-905c673771fd.jpg",
+    "/images/travel/photo-1566073771259-6a8506099945.jpg",
+  ],
+  "Abu Dhabi": [
+    "/images/editorial/hotel-dubai.png",
+    "/images/hero/hero-uae.webp",
+    "/images/travel/photo-1512453979798-5ea266f8880c.jpg",
+    "/images/travel/photo-1582719508461-905c673771fd.jpg",
+    "/images/travel/photo-1566073771259-6a8506099945.jpg",
+  ],
+  Maldives: [
+    "/images/editorial/hotel-maldives.png",
+    "/images/hero/hero-maldives.webp",
+    "/images/travel/photo-1514282401047-d79a71a590e8.jpg",
+    "/images/travel/photo-1582719508461-905c673771fd.jpg",
+    "/images/travel/photo-1566073771259-6a8506099945.jpg",
+  ],
+  Phuket: [
+    "/images/editorial/hotel-thailand.png",
+    "/images/hero/hero-thailand.webp",
+    "/images/travel/photo-1528181304800-259b08848526.jpg",
+    "/images/travel/photo-1566073771259-6a8506099945.jpg",
+    "/images/travel/photo-1582719508461-905c673771fd.jpg",
+  ],
+  Mauritius: [
+    "/images/hero/hero-mauritius.webp",
+    "/images/travel/photo-1540541338287-41700207dee6.jpg",
+    "/images/travel/photo-1582719508461-905c673771fd.jpg",
+    "/images/editorial/hotel-thailand.png",
+    "/images/travel/photo-1566073771259-6a8506099945.jpg",
+  ],
+  Bali: [
+    "/images/hero/hero-indonesia.webp",
+    "/images/travel/photo-1582719508461-905c673771fd.jpg",
+    "/images/editorial/hotel-thailand.png",
+    "/images/travel/photo-1566073771259-6a8506099945.jpg",
+    "/images/travel/photo-1540541338287-41700207dee6.jpg",
+  ],
+};
 
 const localityMap: Record<string, string> = {
   Dubai: "Palm Jumeirah West Crescent",
@@ -137,15 +182,23 @@ export const hotelsCatalog: HotelDetail[] = rawHotels.map((item, idx) => {
   const stars = Number(m?.stars || 5);
   const cutoff = Number(m?.cutoff || 48);
   const baseRoom = m?.rooms?.[0];
-  const altImage1 = secondaryImages[(idx + 1) % secondaryImages.length];
-  const altImage2 = secondaryImages[(idx + 2) % secondaryImages.length];
+  const pool = [...(placeGallery[item.place] ?? [...secondaryImages, ...secondaryImages])].filter(
+    (url) => url !== item.image
+  );
+  while (pool.length < 4) {
+    const next = [...secondaryImages, ...secondaryImages].find((url) => url !== item.image && !pool.includes(url));
+    if (!next) break;
+    pool.push(next);
+  }
+  const altImage1 = pool[0];
+  const altImage2 = pool[1];
 
   const gallery = [
     { url: item.image, category: "Exterior", caption: `${item.title} signature view` },
     { url: altImage1, category: "Suites", caption: "Spacious daylight suite interior" },
     { url: altImage2, category: "Pool & Spa", caption: "Quiet courtyard pool and wellness deck" },
-    { url: secondaryImages[(idx + 3) % secondaryImages.length], category: "Dining", caption: "Seasonal breakfast terrace" },
-    { url: secondaryImages[(idx + 4) % secondaryImages.length], category: "Surroundings", caption: `Around ${item.place}` },
+    { url: pool[2], category: "Dining", caption: "Seasonal breakfast terrace" },
+    { url: pool[3], category: "Surroundings", caption: `Around ${item.place}` },
   ];
 
   const rooms: RoomOption[] = [

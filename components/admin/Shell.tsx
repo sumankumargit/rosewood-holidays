@@ -181,16 +181,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <form onSubmit={handleLogin}>
           <Image src="/logo_rosewood.png" alt="RoseWood Holidays" width={220} height={70} className="mx-auto h-14 w-auto rounded-xl bg-white px-3 py-2 object-contain" />
           <div className="text-center">
-            <h1 className="!text-2xl !text-[#2a0712]">Operations Console</h1>
-            <p className="mt-1 text-xs text-[#63565a]">
+            <h1 className="!text-2xl !text-[#061a26]">Operations Console</h1>
+            <p className="mt-1 text-xs text-[#54697a]">
               Sign in with a team email to load your role and module permissions.
             </p>
           </div>
-          <label className="grid gap-1 text-xs font-semibold text-[#63565a]">
+          <label className="grid gap-1 text-xs font-semibold text-[#54697a]">
             Team email
             <input name="email" type="email" required placeholder="admin@rosewoodholidays.com" />
           </label>
-          <label className="grid gap-1 text-xs font-semibold text-[#63565a]">
+          <label className="grid gap-1 text-xs font-semibold text-[#54697a]">
             Password
             <input name="password" type="password" required placeholder="Enter any demo password" />
           </label>
@@ -198,10 +198,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <button className="ab !h-11 w-full" type="submit" disabled={loginBusy}>
             {loginBusy ? "Signing in…" : "Sign in to console"}
           </button>
-          <p className="rounded-xl bg-[#f3ebde] px-3 py-2 text-center text-[11px] leading-relaxed text-[#63565a]">
+          <p className="rounded-xl bg-[#e8f1f3] px-3 py-2 text-center text-[11px] leading-relaxed text-[#54697a]">
             Super Admin: <strong>admin@rosewoodholidays.com</strong> · Staff: priya@, arjun@, meera@rosewoodholidays.com
           </p>
-          <Link href="/" className="text-center text-xs font-medium text-[#4e1024] hover:underline">
+          <Link href="/" className="text-center text-xs font-medium text-[#0a6472] hover:underline">
             ← Return to public website
           </Link>
         </form>
@@ -224,13 +224,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <div className="mb-5 flex items-center justify-between px-2">
           {!collapsed ? (
             <div>
-              <span className="block font-serif text-[24px] leading-none text-[#e6c98d]">RoseWood</span>
-              <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-[#e6c98d]/70 uppercase">Operations console</span>
+              <span className="block font-serif text-[24px] leading-none text-[#a8e9ee]">RoseWood</span>
+              <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-[#a8e9ee]/70 uppercase">Operations console</span>
             </div>
           ) : (
-            <span className="mx-auto font-serif text-xl text-[#e6c98d]">R</span>
+            <span className="mx-auto font-serif text-xl text-[#a8e9ee]">R</span>
           )}
-          <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close sidebar" className="text-[#f3eee7] lg:hidden">
+          <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close sidebar" className="text-[#eef5f8] lg:hidden">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -238,7 +238,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         {!collapsed && (
           <div className="mb-5 rounded-2xl border border-white/10 bg-white/[0.05] px-3 py-2.5">
             <p className="truncate text-[12px] font-semibold text-white">{member?.name || user.split("@")[0]}</p>
-            <p className="truncate text-[10px] font-bold tracking-[0.12em] text-[#e6c98d] uppercase">
+            <p className="truncate text-[10px] font-bold tracking-[0.12em] text-[#a8e9ee] uppercase">
               {member?.role || "Super Admin (preview)"}
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           {visibleGroups.map((group) => (
             <div key={group.label}>
               {!collapsed && (
-                <p className="mb-1.5 px-2.5 text-[10px] font-bold tracking-[0.16em] text-[#e6c98d]/75 uppercase">{group.label}</p>
+                <p className="mb-1.5 px-2.5 text-[10px] font-bold tracking-[0.16em] text-[#a8e9ee]/75 uppercase">{group.label}</p>
               )}
               <div className="space-y-0.5">
                 {group.items.map((item) => {
@@ -262,10 +262,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                       onClick={() => setMobileOpen(false)}
                       title={collapsed ? item.name : undefined}
                       className={`relative flex h-9 items-center gap-3 rounded-[10px] px-2.5 text-[12.5px] font-medium transition ${
-                        active ? "bg-white/12 text-white" : "text-[#f3eee7]/75 hover:bg-white/8 hover:text-white"
+                        active ? "bg-white/12 text-white" : "text-[#eef5f8]/75 hover:bg-white/8 hover:text-white"
                       }`}
                     >
-                      {active && <span aria-hidden="true" className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[#e6c98d]" />}
+                      {active && <span aria-hidden="true" className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[#a8e9ee]" />}
                       <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
                       {!collapsed && <span className="truncate">{item.name}</span>}
                     </Link>
@@ -277,7 +277,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="mt-5 space-y-0.5 border-t border-white/12 pt-3">
-          <Link href="/" className="flex h-9 items-center gap-3 rounded-[10px] px-2.5 text-[12.5px] text-[#f3eee7]/80 hover:bg-white/8 hover:text-white">
+          <Link href="/" className="flex h-9 items-center gap-3 rounded-[10px] px-2.5 text-[12.5px] text-[#eef5f8]/80 hover:bg-white/8 hover:text-white">
             <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.6} />
             {!collapsed && <span>View website</span>}
           </Link>
@@ -287,7 +287,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               sessionStorage.removeItem("rw-user");
               setUser("");
             }}
-            className="flex h-9 w-full items-center gap-3 rounded-[10px] px-2.5 text-left text-[12.5px] text-[#f3eee7]/80 hover:bg-white/8 hover:text-white"
+            className="flex h-9 w-full items-center gap-3 rounded-[10px] px-2.5 text-left text-[12.5px] text-[#eef5f8]/80 hover:bg-white/8 hover:text-white"
           >
             <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.6} />
             {!collapsed && <span>Sign out</span>}
@@ -317,7 +317,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              className="flex h-9 items-center gap-2 rounded-lg border border-[var(--adm-border)] bg-[var(--adm-bg)] px-3 text-xs text-[var(--adm-muted)] hover:border-[#c6a15a]"
+              className="flex h-9 items-center gap-2 rounded-lg border border-[var(--adm-border)] bg-[var(--adm-bg)] px-3 text-xs text-[var(--adm-muted)] hover:border-[#6cc5cf]"
             >
               <Search className="h-3.5 w-3.5" strokeWidth={1.6} />
               <span className="hidden sm:inline">Quick search…</span>
@@ -342,7 +342,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <Bell className="h-4 w-4" strokeWidth={1.6} />
               <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#a62626]" />
             </button>
-            <div className="hidden rounded-full bg-[#f3e3e0] px-3 py-1 text-xs font-semibold text-[#2a0712] sm:block">
+            <div className="hidden rounded-full bg-[#e1eff2] px-3 py-1 text-xs font-semibold text-[#061a26] sm:block">
               {member?.name || user.split("@")[0]}
             </div>
           </div>

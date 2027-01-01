@@ -393,7 +393,7 @@ export default function HotelDetailClient({
 
       {/* Mobile sticky action bar */}
       <div
-        className="fixed inset-x-0 bottom-[68px] z-[95] flex items-center justify-between border-t border-border bg-surface/96 px-4 py-3 shadow-[0_-8px_24px_rgb(61_11_24_/_0.08)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-[68px] z-[95] flex items-center justify-between border-t border-border bg-surface/96 px-4 py-3 shadow-[0_-8px_24px_rgb(6_26_38_/_0.08)] backdrop-blur-md lg:hidden"
         style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom, 0px))" }}
       >
         <div>

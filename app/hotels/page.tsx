@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Suspense } from "react";
 import HotelsListingClient from "@/components/hotels/HotelsListingClient";
 import JsonLd from "@/components/JsonLd";
@@ -33,22 +34,34 @@ export default function HotelsPage() {
 
       {/* Header band */}
       <section className="relative isolate overflow-hidden bg-primary-dark pt-[128px] pb-16 text-canvas md:pt-[156px] md:pb-20">
+        <Image
+          src="/images/hero/hero-uae.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="rw-hero-zoom -z-20 object-cover object-center"
+        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgb(198_161_90_/_0.18),transparent_42%),radial-gradient(circle_at_5%_100%,rgb(142_33_65_/_0.4),transparent_45%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_17_25_/_0.93)_0%,rgb(4_17_25_/_0.72)_40%,rgb(4_17_25_/_0.22)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.55)_0%,transparent_30%,rgb(4_17_25_/_0.72)_100%)]"
         />
         <div className="rw-container relative">
           <p className="rw-overline rw-overline-light mb-4">Destination-wise hotel collection</p>
           <h1 className="rw-hero-title max-w-4xl text-balance text-white">
-            Stays worth <span className="rw-italic text-[#e6c98d]">travelling for.</span>
+            Stays worth <span className="rw-italic text-[#a8e9ee]">travelling for.</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#e9ddd2] md:text-base">{description}</p>
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#d5e6ec] md:text-base">{description}</p>
           <div className="mt-7 flex flex-wrap gap-2">
             {["UAE", "Maldives", "Thailand", "Mauritius", "Indonesia"].map((d) => (
               <a
                 key={d}
                 href="#hotel-list"
-                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#e6c98d] hover:text-[#e6c98d]"
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#a8e9ee] hover:text-[#a8e9ee]"
               >
                 {d}
               </a>

@@ -41,19 +41,19 @@ export default function RegisterPage() {
 
   return (
     <div className="relative flex min-h-[88svh] items-center justify-center overflow-hidden bg-primary-dark px-4 pt-24 pb-20">
-      <Image src="/images/travel/photo-1514282401047-d79a71a590e8.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-35" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(26_6_14_/_0.75)_0%,rgb(26_6_14_/_0.92)_100%)]" />
+      <Image src="/images/hero/hero-maldives.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-35" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.75)_0%,rgb(4_17_25_/_0.92)_100%)]" />
       <div className="grid w-full max-w-4xl overflow-hidden rounded-[30px] border border-white/12 bg-surface shadow-[var(--shadow-raised)] md:grid-cols-[1.05fr_1fr]">
         <div className="hidden flex-col justify-between [background-image:var(--grad-burgundy)] p-9 text-canvas md:flex">
           <Image src="/logo_rosewood.png" alt="RoseWood Holidays" width={180} height={60} className="h-11 w-auto self-start rounded-xl bg-white px-2.5 py-1.5 object-contain" />
           <div>
             <p className="rw-overline rw-overline-light mb-3">Create your account</p>
             <h2 className="font-serif text-[38px] leading-[1.05] text-white">A desk that remembers how you travel.</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#e9ddd2]">
+            <p className="mt-3 text-sm leading-relaxed text-[#d5e6ec]">
               Save your passport details, preferences and trips. Travellers and travel partners are both welcome.
             </p>
           </div>
-          <p className="text-[11px] tracking-wide text-[#c9b8a9]">B2C guests · B2B travel partners</p>
+          <p className="text-[11px] tracking-wide text-[#9db5c1]">B2C guests · B2B travel partners</p>
         </div>
 
         <div className="p-8 md:p-10">
