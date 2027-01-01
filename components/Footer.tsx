@@ -10,14 +10,14 @@ export default function Footer() {
   const [openCol, setOpenCol] = useState<string | null>(footerColumns[0].heading);
 
   return (
-    <footer className="relative overflow-hidden bg-primary-dark text-[#fbf3e6]">
+    <footer className="relative overflow-hidden bg-primary-dark text-[#f8eeef]">
       {/* Closing invitation */}
       <div className="relative border-b border-white/10">
         <div className="rw-container flex flex-col items-start justify-between gap-7 py-14 md:flex-row md:items-end md:py-20">
           <div className="max-w-2xl">
             <p className="rw-overline rw-overline-light mb-4">Private travel desk</p>
             <h2 className="font-serif text-[38px] leading-[1.02] text-white text-balance md:text-[58px]">
-              Where would you like to <span className="rw-italic text-[#ecd093]">wake up next?</span>
+              Where would you like to <span className="rw-italic text-[#f0cfd3]">wake up next?</span>
             </h2>
           </div>
           <Link href="/contact" className="rw-btn rw-btn-gold rw-btn-lg rw-shine shrink-0">
@@ -32,24 +32,24 @@ export default function Footer() {
           <Link href="/" className="inline-flex rounded-[14px] bg-white px-3 py-2">
             <Image src="/logo_rosewood.png" alt={site.name} width={180} height={60} className="h-[40px] w-auto object-contain" />
           </Link>
-          <p className="max-w-xs text-sm leading-relaxed text-[#d8c6b6]">
+          <p className="max-w-xs text-sm leading-relaxed text-[#dcc4c9]">
             {site.tagline} Stays, curated holidays, cruises, private transfers, tickets and visa preparation handled by one desk.
           </p>
-          <div className="space-y-2.5 pt-1 text-[13px] text-[#d8c6b6]">
+          <div className="space-y-2.5 pt-1 text-[13px] text-[#dcc4c9]">
             <p className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 shrink-0 text-[#ecd093]" strokeWidth={1.5} />
+              <Mail className="h-4 w-4 shrink-0 text-[#f0cfd3]" strokeWidth={1.5} />
               <a href={`mailto:${site.email}`} className="hover:text-white hover:underline"> {site.email}</a>
             </p>
             <p className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-[#ecd093]" strokeWidth={1.5} />
+              <Phone className="h-4 w-4 shrink-0 text-[#f0cfd3]" strokeWidth={1.5} />
               <span>{site.phone}</span>
             </p>
             <p className="flex items-center gap-2.5">
-              <Clock className="h-4 w-4 shrink-0 text-[#ecd093]" strokeWidth={1.5} />
+              <Clock className="h-4 w-4 shrink-0 text-[#f0cfd3]" strokeWidth={1.5} />
               <span>{site.hours}</span>
             </p>
             <p className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ecd093]" strokeWidth={1.5} />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f0cfd3]" strokeWidth={1.5} />
               <span>{site.address}</span>
             </p>
           </div>
@@ -57,11 +57,11 @@ export default function Footer() {
 
         {footerColumns.map((col) => (
           <div key={col.heading} className="hidden lg:block">
-            <h3 className="mb-4 font-sans text-[10px] font-bold tracking-[0.22em] text-[#ecd093] uppercase">{col.heading}</h3>
+            <h3 className="mb-4 font-sans text-[10px] font-bold tracking-[0.22em] text-[#f0cfd3] uppercase">{col.heading}</h3>
             <ul className="space-y-2.5">
               {col.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-[13px] text-[#d8c6b6] transition hover:text-white">
+                  <Link href={link.href} className="text-[13px] text-[#dcc4c9] transition hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -79,7 +79,7 @@ export default function Footer() {
                   type="button"
                   onClick={() => setOpenCol(open ? null : col.heading)}
                   aria-expanded={open}
-                  className="flex min-h-[52px] w-full items-center justify-between py-3 text-left text-[11px] font-bold tracking-[0.2em] text-[#ecd093] uppercase"
+                  className="flex min-h-[52px] w-full items-center justify-between py-3 text-left text-[11px] font-bold tracking-[0.2em] text-[#f0cfd3] uppercase"
                 >
                   {col.heading}
                   <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
@@ -88,7 +88,7 @@ export default function Footer() {
                   <ul className="space-y-2 pb-4">
                     {col.links.map((link) => (
                       <li key={link.href}>
-                        <Link href={link.href} className="block py-1 text-sm text-[#d8c6b6] hover:text-white">
+                        <Link href={link.href} className="block py-1 text-sm text-[#dcc4c9] hover:text-white">
                           {link.label}
                         </Link>
                       </li>
@@ -102,12 +102,12 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="rw-container flex flex-col gap-3 py-6 text-[11px] tracking-wide text-[#9db5c1] md:flex-row md:items-center md:justify-between">
+        <div className="rw-container flex flex-col gap-3 py-6 text-[11px] tracking-wide text-[#c7a9af] md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}. Preview rates and demo bookings are labelled throughout.
           </p>
           <p className="inline-flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#ecd093]" strokeWidth={1.5} />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#f0cfd3]" strokeWidth={1.5} />
             <span>Hosted gateway checkout planned — no card numbers are ever stored.</span>
           </p>
         </div>

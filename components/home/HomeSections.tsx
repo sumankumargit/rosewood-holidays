@@ -2,18 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
   CalendarDays,
   CarFront,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Headset,
   Landmark,
   MapPin,
-  Plane,
   ReceiptText,
   ShieldCheck,
   Ship,
@@ -56,6 +58,14 @@ function packagesForDestination(destination: string) {
   return packagesCatalog.filter((p) => p.place.toLowerCase() === destination.toLowerCase());
 }
 
+/* Cursor-following spotlight used on interactive cards */
+function spotlightMove(event: React.PointerEvent<HTMLElement>) {
+  const target = event.currentTarget;
+  const rect = target.getBoundingClientRect();
+  target.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+  target.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+}
+
 function SectionHeading({
   overline,
   title,
@@ -80,11 +90,12 @@ function SectionHeading({
       }`}
     >
       <div className={align === "center" ? "mx-auto max-w-3xl" : "max-w-2xl"}>
-        <p className={`rw-overline mb-5 ${light ? "rw-overline-light" : ""}`}>{overline}</p>
-        <h2 className={`rw-h2 text-balance ${light ? "text-white" : "text-primary-dark"}`}>{title}</h2>
+        <p className={`rw-overline mb-4 ${light ? "rw-overline-light" : ""}`}>{overline}</p>
+        <h2 dir="ltr" className={`rw-h2 text-balance ${light ? "text-white" : "text-primary-dark"}`}>{title}</h2>
         {description && (
           <p
-            className={`mt-5 max-w-xl text-[15px] leading-relaxed md:text-base ${
+            dir="ltr"
+            className={`mt-5 max-w-xl text-[15px] leading-relaxed md:text-[16px] ${
               light ? "text-white/75" : "text-text-muted"
             } ${align === "center" ? "mx-auto" : ""}`}
           >
@@ -95,7 +106,7 @@ function SectionHeading({
       {href && hrefLabel && (
         <Link
           href={href}
-          className={`group inline-flex shrink-0 items-center gap-3 text-[11.5px] font-bold tracking-[0.2em] uppercase active:scale-95 ${
+          className={`group inline-flex shrink-0 items-center gap-3 text-[11px] font-semibold tracking-[0.2em] uppercase active:scale-95 ${
             light ? "text-gold-light" : "text-primary"
           }`}
         >
@@ -131,9 +142,9 @@ function MarqueeBand() {
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden border-y border-gold-light/25 [background-image:var(--grad-burgundy)] py-5 md:py-6"
+      className="relative overflow-hidden border-y border-gold-light/25 [background-image:var(--grad-burgundy)] py-5 md:py-7"
     >
-      <div className="rw-marquee-track items-center gap-0">
+      <div dir="ltr" className="rw-marquee-track items-center gap-0">
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center">
             {MARQUEE_ITEMS.map((item) => (
@@ -155,17 +166,18 @@ function MarqueeBand() {
 /* Editorial intro                                                     */
 /* ------------------------------------------------------------------ */
 function AtelierSection() {
+  const { t } = usePreferences();
   const facts = [
-    { k: "Est. 2014", v: "A dozen years composing private journeys" },
+    { k: "2014", v: "Composing private journeys since" },
     { k: "24 hrs", v: "Designer reply on every enquiry" },
-    { k: "1 reference", v: "Stays, transfers and tickets under one desk" },
+    { k: "1 ref", v: "Stays, transfers and tickets on one desk" },
   ];
 
   return (
     <section className="relative overflow-hidden bg-canvas py-20 md:py-32">
-      <div className="rw-container grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
+      <div className="rw-container grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
         <MotionReveal className="lg:col-span-6 xl:col-span-5">
-          <p className="rw-overline mb-5">The RoseWood standard</p>
+          <p className="rw-overline mb-5">{t("section.std")}</p>
           <h2 className="rw-h2 text-balance text-primary-dark">
             Travel, composed with <span className="rw-italic rw-rose-text">quiet precision.</span>
           </h2>
@@ -182,37 +194,34 @@ function AtelierSection() {
               Explore services
             </Link>
           </div>
-          <dl className="mt-12 grid grid-cols-1 gap-6 border-t border-border pt-7 sm:grid-cols-3">
+          <dl className="mt-12 grid grid-cols-3 gap-5 border-t border-border pt-7">
             {facts.map((fact) => (
-              <div key={fact.k}>
-                <dt className="font-serif text-[32px] leading-none text-primary-dark">{fact.k}</dt>
-                <dd className="mt-2.5 text-[13px] leading-snug text-text-muted">{fact.v}</dd>
+              <div key={fact.k} className="group">
+                <dt className="font-serif text-[30px] leading-none text-primary transition-transform duration-500 group-hover:-translate-y-0.5 md:text-[36px]">
+                  {fact.k}
+                </dt>
+                <dd className="mt-2.5 text-[12.5px] leading-snug text-text-muted">{fact.v}</dd>
               </div>
             ))}
           </dl>
         </MotionReveal>
 
         <div className="relative lg:col-span-6 xl:col-span-7">
-          <div className="relative ml-auto w-[84%] pb-16">
+          <div className="relative ml-auto w-[86%] pb-20 sm:pb-24">
             <Fly y={64}>
-              <div className="group relative aspect-[4/5] overflow-hidden rounded-[32px] bg-sand shadow-[var(--shadow-raised)]">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-[200px_200px_28px_28px] bg-sand shadow-[var(--shadow-raised)]">
                 <Image
                   src="/images/hero/hero-mauritius.webp"
                   alt="Le Morne lagoon in Mauritius at midday"
                   fill
-                  sizes="(max-width: 1024px) 84vw, 42vw"
-                  className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-luxury)] group-hover:scale-[1.06]"
+                  sizes="(max-width: 1024px) 86vw, 42vw"
+                  className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-luxury)] group-hover:scale-[1.07]"
                 />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(26_5_14_/_0.55))]" />
-                <span className="absolute bottom-6 left-6 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] text-white uppercase">
-                  <MapPin className="h-4 w-4 text-glacier" strokeWidth={1.6} />
-                  Le Morne · Mauritius
-                </span>
               </div>
             </Fly>
 
-            <Fly y={-96} x={42} className="absolute -bottom-2 -left-4 w-[44%] sm:-left-10">
-              <div className="group relative aspect-[4/5] overflow-hidden rounded-[26px] border-[6px] border-canvas bg-sand shadow-[var(--shadow-raised)] transition-transform duration-700 hover:scale-[1.03]">
+            <Fly y={-96} x={42} className="absolute -bottom-2 -left-2 w-[46%] sm:-left-10">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-[24px] border-[7px] border-canvas bg-sand shadow-[var(--shadow-raised)] transition-transform duration-700 ease-[var(--ease-luxury)] hover:scale-[1.04]">
                 <Image
                   src="/images/hero/hero-thailand.webp"
                   alt="Limestone islands of Phang Nga Bay, Thailand"
@@ -223,14 +232,16 @@ function AtelierSection() {
               </div>
             </Fly>
 
-            <Fly y={150} className="absolute top-6 right-2 hidden sm:block lg:right-6">
-              <div className="rw-glass-light max-w-[240px] rounded-[20px] px-5 py-4">
+            <Fly y={150} className="absolute top-8 right-0 hidden sm:block lg:-right-2">
+              <div className="rw-glass-light max-w-[250px] rounded-[22px] px-5 py-4">
                 <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-gold-text uppercase">
-                  <Plane className="h-3.5 w-3.5" strokeWidth={1.7} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-ruby" />
                   Private transfer
                 </p>
-                <p className="mt-2 font-serif text-[23px] leading-[1.05] text-primary-dark">
-                  Flight tracked. Car waiting.
+                <p className="mt-2 font-serif text-[24px] leading-[1.04] text-primary-dark">
+                  Flight tracked.
+                  <br />
+                  <span className="italic">Car waiting.</span>
                 </p>
               </div>
             </Fly>
@@ -244,46 +255,48 @@ function AtelierSection() {
 /* ------------------------------------------------------------------ */
 /* Destinations                                                        */
 /* ------------------------------------------------------------------ */
-function DestinationCard({ dest, idx }: { dest: (typeof destinationMosaic)[number]; idx: number }) {
+function DestinationCard({ dest, idx, expanded = false }: { dest: (typeof destinationMosaic)[number]; idx: number; expanded?: boolean }) {
   return (
-    <Link href={dest.href} className="group/card absolute inset-0 block">
+    <Link href={dest.href} className="group/card absolute inset-0 block" onPointerMove={spotlightMove}>
       <Image
         src={dest.image}
         alt={`${dest.name} — ${dest.subtitle}`}
         fill
-        sizes="(max-width: 1024px) 80vw, 32vw"
-        className="object-cover object-[50%_66%] transition duration-[1400ms] ease-[var(--ease-luxury)] group-hover/card:scale-[1.06] group-hover:scale-[1.06]"
+        sizes={expanded ? "(max-width: 1024px) 80vw, 34vw" : "(max-width: 1024px) 80vw, 20vw"}
+        className="object-cover object-[50%_62%] transition duration-[1400ms] ease-[var(--ease-luxury)] group-hover/card:scale-[1.07]"
       />
-      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.05)_0%,rgb(26_5_14_/_0.16)_42%,rgb(26_5_14_/_0.92)_100%)]" />
-      <span className="absolute top-5 left-5 inline-flex max-w-[calc(100%-76px)] items-center gap-2 overflow-hidden text-[10.5px] font-semibold tracking-[0.2em] whitespace-nowrap text-white/80 uppercase">
-        <span className="shrink-0 text-glacier">0{idx + 1}</span>
-        <span className="hidden max-w-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:inline-block group-hover:max-w-[15rem] group-hover:opacity-100">
-          {dest.note}
-        </span>
+      <span className="absolute top-5 left-5 font-serif text-[26px] leading-none text-white/85 drop-shadow-[0_2px_12px_rgb(28_7_16/0.45)]">
+        {String(idx + 1).padStart(2, "0")}
       </span>
-      <span className="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/5 text-white backdrop-blur-md transition duration-500 group-hover:border-glacier group-hover:bg-glacier group-hover:text-primary-dark">
+      <span className="absolute top-5 right-5 flex h-10 w-10 translate-y-1 items-center justify-center rounded-full border border-white/40 bg-canvas/90 text-primary opacity-0 transition duration-500 group-hover/card:translate-y-0 group-hover/card:opacity-100">
         <ArrowUpRight className="h-4 w-4" strokeWidth={1.7} />
       </span>
-      <span className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-        <span className="block font-serif text-[40px] leading-[0.92] text-white transition-all duration-700 ease-[var(--ease-luxury)] group-hover/card:-translate-y-1 group-hover/card:text-gold-light md:text-[46px]">
+
+      {/* Ivory plaque replaces any colour wash over the photograph */}
+      <span className="absolute inset-x-3 bottom-3 block rounded-[20px] bg-canvas/95 p-5 backdrop-blur-md transition duration-500 ease-[var(--ease-luxury)] group-hover/card:bg-canvas md:inset-x-4 md:bottom-4 md:p-6">
+        <span className="block truncate text-[9.5px] font-semibold tracking-[0.2em] text-gold-text uppercase">{dest.note}</span>
+        <span className="mt-1.5 block font-serif text-[32px] leading-[0.95] text-primary-dark md:text-[36px]">
           {dest.name}
         </span>
-        <span className="mt-2 block translate-y-2 text-[13px] leading-relaxed text-white/80 opacity-90 transition-all duration-500 ease-[var(--ease-luxury)] group-hover/card:translate-y-0 group-hover/card:opacity-100">
-          {dest.subtitle}
+        <span className="mt-2 flex items-end justify-between gap-3 lg:max-h-0 lg:opacity-0 lg:transition-all lg:duration-500 lg:ease-[var(--ease-luxury)] lg:group-hover/card:max-h-24 lg:group-hover/card:opacity-100">
+          <span className="block max-w-[22ch] text-[13px] leading-snug text-text-muted">{dest.subtitle}</span>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-canvas transition duration-500 group-hover/card:translate-x-1">
+            <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
+          </span>
         </span>
-        <span className="mt-3 block h-px w-10 origin-left scale-x-0 bg-gold-light transition-transform duration-500 ease-[var(--ease-luxury)] group-hover/card:scale-x-100" />
       </span>
     </Link>
   );
 }
 
 function DestinationsSection() {
+  const { t } = usePreferences();
   return (
     <section id="destinations" className="relative overflow-hidden bg-surface py-20 md:py-28">
       <div className="rw-container">
         <MotionReveal>
           <SectionHeading
-            overline="Where you'll wake up"
+            overline={t("section.destinations")}
             title={
               <>
                 Five destinations, <span className="rw-italic rw-rose-text">one exacting standard.</span>
@@ -296,32 +309,39 @@ function DestinationsSection() {
         </MotionReveal>
       </div>
 
-      {/* Desktop: expanding photographic panels with drifting parallax */}
+      {/* Desktop: expanding photographic panels */}
       <div className="rw-container mt-14 hidden lg:block">
         <div className="flex h-[600px] gap-3.5">
           {destinationMosaic.map((dest, idx) => (
             <Fly
               key={dest.name}
-              y={idx % 2 === 0 ? 64 : -64}
-              className="group relative min-w-0 flex-1 overflow-hidden rounded-[28px] bg-primary-dark transition-[flex-grow] duration-700 ease-[var(--ease-luxury)] hover:flex-[2.8] focus-within:flex-[2.8]"
+              y={idx % 2 === 0 ? 56 : -56}
+              className="rw-panel"
             >
-              <DestinationCard dest={dest} idx={idx} />
+              <div className="relative h-full w-full">
+                <DestinationCard dest={dest} idx={idx} expanded />
+              </div>
             </Fly>
           ))}
         </div>
       </div>
 
       {/* Mobile & tablet: snap rail */}
-      <div className="no-scrollbar rw-container mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:hidden">
+      <div className="rw-rail rw-container mt-10 lg:hidden">
         {destinationMosaic.map((dest, idx) => (
           <div
             key={dest.name}
-            className="relative h-[440px] w-[78vw] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-[26px] bg-primary-dark"
+            className="relative h-[460px] w-[80vw] max-w-[340px] shrink-0 overflow-hidden rounded-[26px] bg-primary-dark"
           >
             <DestinationCard dest={dest} idx={idx} />
           </div>
         ))}
       </div>
+      <p className="rw-container mt-5 flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-text-muted uppercase lg:hidden">
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
+        Swipe to explore
+        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+      </p>
     </section>
   );
 }
@@ -330,12 +350,13 @@ function DestinationsSection() {
 /* VIP Events spotlight                                                */
 /* ------------------------------------------------------------------ */
 function VipEventsSection() {
+  const { t } = usePreferences();
   return (
     <section className="relative overflow-hidden bg-canvas py-20 md:py-28">
       <div className="rw-container">
         <MotionReveal>
           <SectionHeading
-            overline="VIP events & sporting access"
+            overline={t("section.events")}
             title={
               <>
                 The <span className="rw-italic rw-rose-text">main event</span>, arranged to the minute.
@@ -347,42 +368,48 @@ function VipEventsSection() {
           />
         </MotionReveal>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {vipEvents.map((event, idx) => (
             <MotionReveal key={event.id} delay={idx * 0.08}>
               <Fly y={idx === 0 ? 40 : -40}>
                 <Link
                   href={event.href}
-                  className="group relative isolate flex min-h-[500px] flex-col justify-end overflow-hidden rounded-[30px] bg-primary-dark p-7 transition-transform duration-500 ease-[var(--ease-luxury)] active:scale-[0.985] md:min-h-[580px] md:p-10"
+                  onPointerMove={spotlightMove}
+                  className="rw-card rw-spot group flex h-full flex-col overflow-hidden rounded-[28px] active:scale-[0.99]"
                 >
-                  <Image
-                    src={event.image}
-                    alt={event.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition duration-[1400ms] ease-[var(--ease-luxury)] group-hover:scale-[1.06]"
-                  />
-                  <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.18)_0%,rgb(26_5_14_/_0.42)_50%,rgb(26_5_14_/_0.95)_100%)]" />
-                  <span className="rw-glass-dark absolute top-6 left-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-glacier uppercase">
-                    <Ticket className="h-3.5 w-3.5" strokeWidth={1.6} />
-                    {event.kicker}
-                  </span>
-                  <div className="relative">
-                    <h3 className="font-serif text-[40px] leading-[0.95] text-white md:text-[58px]">{event.title}</h3>
-                    <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80 md:text-[15px]">{event.description}</p>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
+                    <Image
+                      src={event.image}
+                      alt={event.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="rw-card-img object-cover"
+                    />
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-canvas/95 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-primary uppercase backdrop-blur">
+                      <Ticket className="h-3.5 w-3.5 text-gold-text" strokeWidth={1.7} />
+                      {event.kicker}
+                    </span>
+                  </div>
+                  <div className="relative z-10 flex flex-1 flex-col p-6 md:p-8">
+                    <h3 className="font-serif text-[34px] leading-[0.98] text-primary-dark transition-colors duration-500 group-hover:text-primary md:text-[44px]">
+                      {event.title}
+                    </h3>
+                    <p className="mt-4 max-w-md text-[14px] leading-relaxed text-text-muted md:text-[15px]">
+                      {event.description}
+                    </p>
                     <div className="mt-5 flex flex-wrap gap-2">
                       {event.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/18 bg-white/[0.07] px-3.5 py-1.5 text-[11.5px] font-medium text-white/90 backdrop-blur-sm"
+                          className="rounded-full border border-border bg-canvas px-3.5 py-1.5 text-[11.5px] font-medium text-text transition duration-300 group-hover:border-gold"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-                    <span className="mt-8 inline-flex items-center gap-2.5 text-[11.5px] font-semibold tracking-[0.18em] text-glacier uppercase">
+                    <span className="mt-7 inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.18em] text-primary uppercase">
                       {event.cta}
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-glacier/50 transition group-hover:translate-x-1 group-hover:bg-glacier group-hover:text-primary-dark">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/25 transition duration-500 group-hover:translate-x-1 group-hover:border-primary group-hover:bg-primary group-hover:text-canvas">
                         <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
                       </span>
                     </span>
@@ -402,7 +429,11 @@ function VipEventsSection() {
 /* ------------------------------------------------------------------ */
 function HotelTile({ hotel }: { hotel: HotelDetail }) {
   return (
-    <Link href={`/hotels/${hotel.slug}`} className="rw-card group flex flex-col overflow-hidden">
+    <Link
+      href={`/hotels/${hotel.slug}`}
+      onPointerMove={spotlightMove}
+      className="rw-card rw-spot group flex flex-col overflow-hidden"
+    >
       <div className="relative aspect-[16/11] w-full overflow-hidden bg-sand">
         <Image
           src={hotel.image}
@@ -411,16 +442,16 @@ function HotelTile({ hotel }: { hotel: HotelDetail }) {
           sizes="(max-width: 768px) 100vw, 33vw"
           className="rw-card-img object-cover"
         />
-        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-primary-dark uppercase shadow-sm backdrop-blur-sm">
+        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-canvas/95 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-primary-dark uppercase backdrop-blur-sm">
           <MapPin className="h-3 w-3 text-gold-text" strokeWidth={1.7} />
           {hotel.place}
         </span>
       </div>
-      <div className="flex flex-1 flex-col p-6 md:p-7">
+      <div className="relative z-10 flex flex-1 flex-col p-6 md:p-7">
         <p className="text-[10.5px] font-semibold tracking-[0.18em] text-gold-text uppercase">
           {hotel.propertyType} · {hotel.stars}-Star
         </p>
-        <h3 className="mt-2 font-serif text-[28px] leading-[1.05] text-primary-dark transition group-hover:text-primary">
+        <h3 className="mt-2 font-serif text-[28px] leading-[1.02] text-primary-dark transition-colors duration-500 group-hover:text-primary">
           {hotel.title}
         </h3>
         <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-text-muted">{hotel.summary}</p>
@@ -434,7 +465,7 @@ function HotelTile({ hotel }: { hotel: HotelDetail }) {
         <div className="mt-auto flex items-center justify-between border-t border-border pt-5">
           <span className="text-[11px] font-semibold tracking-[0.16em] text-primary uppercase">View stay</span>
           <ArrowUpRight
-            className="h-[18px] w-[18px] text-primary transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="h-[18px] w-[18px] text-primary transition duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             strokeWidth={1.7}
           />
         </div>
@@ -444,16 +475,17 @@ function HotelTile({ hotel }: { hotel: HotelDetail }) {
 }
 
 function HotelsSection() {
+  const { t } = usePreferences();
   const [destination, setDestination] = useState("UAE");
   const hotels = useMemo(() => hotelsForDestination(destination), [destination]);
-  const tabs = ["UAE", ...DESTINATION_ORDER.slice(1)];
+  const tabs = DESTINATION_ORDER;
 
   return (
     <section className="rw-section border-y border-border/70 bg-surface">
       <div className="rw-container">
         <MotionReveal>
           <SectionHeading
-            overline="Destination-wise hotel collection"
+            overline={t("section.hotels")}
             title={
               <>
                 Stays chosen <span className="rw-italic rw-rose-text">door to view.</span>
@@ -465,31 +497,35 @@ function HotelsSection() {
           />
         </MotionReveal>
 
-        <div className="no-scrollbar mt-9 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Hotels by destination">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              aria-selected={destination === tab}
-              onClick={() => setDestination(tab)}
-              className={`h-11 shrink-0 rounded-full border px-5 text-[11.5px] font-semibold tracking-[0.12em] uppercase transition duration-300 active:scale-95 ${
-                destination === tab
-                  ? "border-primary bg-primary text-canvas shadow-[var(--shadow-glow)]"
-                  : "border-border bg-canvas text-text-muted hover:-translate-y-0.5 hover:border-gold hover:bg-rose hover:text-primary"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+        <div className="rw-rail -mx-1 mt-9 px-1 pb-1">
+          <div role="tablist" aria-label="Hotels by destination" className="rw-segment shrink-0">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={destination === tab}
+                onClick={() => setDestination(tab)}
+                className="rw-segment-btn"
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {hotels.map((hotel) => (
-            <HotelTile key={hotel.slug} hotel={hotel} />
+        <div key={destination} className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {hotels.map((hotel, index) => (
+            <div
+              key={hotel.slug}
+              className="rw-fade-up flex"
+              style={{ animationDelay: `${index * 70}ms` }}
+            >
+              <HotelTile hotel={hotel} />
+            </div>
           ))}
           {hotels.length < 3 && (
-            <div className="relative flex flex-col justify-between overflow-hidden rounded-[20px] [background-image:var(--grad-burgundy)] p-8 text-canvas md:p-9">
+            <div className="rw-fade-up relative flex flex-col justify-between overflow-hidden rounded-[22px] [background-image:var(--grad-burgundy)] p-8 text-canvas md:p-9">
               <div>
                 <p className="rw-overline rw-overline-light mb-4">Travel designer&apos;s note</p>
                 <p className="font-serif text-[28px] leading-snug text-white">
@@ -501,7 +537,7 @@ function HotelsSection() {
                   RoseWood concierge desk
                 </span>
                 <Link href="/contact" className="rw-btn rw-btn-gold shrink-0">
-                  Ask for options
+                  {t("cta.click")}
                 </Link>
               </div>
             </div>
@@ -516,6 +552,7 @@ function HotelsSection() {
 /* Tours & Activities preview                                          */
 /* ------------------------------------------------------------------ */
 function ToursPreviewSection() {
+  const { t } = usePreferences();
   const tourList = toursCatalog.slice(0, 3);
   const activityList = activitiesCatalog.slice(0, 3);
   return (
@@ -523,7 +560,7 @@ function ToursPreviewSection() {
       <div className="rw-container">
         <MotionReveal>
           <SectionHeading
-            overline="Tours & activities"
+            overline={t("section.tours")}
             title={
               <>
                 Landmarks by day. <span className="rw-italic rw-rose-text">Adrenaline by choice.</span>
@@ -535,35 +572,34 @@ function ToursPreviewSection() {
           />
         </MotionReveal>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Tours */}
           <MotionReveal>
-            <div className="flex h-full flex-col overflow-hidden rounded-[30px] border border-border bg-surface shadow-[var(--shadow-resting)]">
-              <div className="relative h-[280px] w-full overflow-hidden bg-primary-dark md:h-[340px]">
+            <div className="flex h-full flex-col overflow-hidden rounded-[30px] border border-border bg-surface shadow-[var(--shadow-resting)] transition duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-raised)]">
+              <div className="relative h-[260px] w-full overflow-hidden bg-primary-dark md:h-[320px]">
                 <Image
                   src="/images/hero/hero-uae.webp"
                   alt="Dubai skyline at blue hour"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="rw-card-img object-cover"
                 />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgb(26_5_14_/_0.9)_100%)]" />
-                <div className="absolute bottom-6 left-6 flex items-center gap-3.5 text-white">
-                  <span className="rw-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-glacier">
+                <span className="absolute bottom-5 left-5 flex items-center gap-3.5 rounded-full bg-canvas/95 py-2.5 pr-6 pl-3 backdrop-blur">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-rose text-primary">
                     <Landmark className="h-5 w-5" strokeWidth={1.5} />
                   </span>
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.22em] text-glacier uppercase">Sightseeing</p>
-                    <h3 className="font-serif text-[38px] leading-none text-white">Tours</h3>
-                  </div>
-                </div>
+                  <span>
+                    <span className="block text-[9px] font-semibold tracking-[0.22em] text-gold-text uppercase">Sightseeing</span>
+                    <span className="block font-serif text-[26px] leading-none text-primary-dark">Tours</span>
+                  </span>
+                </span>
               </div>
               <ul className="flex flex-1 flex-col divide-y divide-border px-6">
                 {tourList.map((tour) => (
                   <li key={tour.slug}>
                     <Link
                       href={`/services/tours-activities/${tour.slug}`}
-                      className="group -mx-4 flex items-center gap-4 rounded-2xl px-4 py-4 transition-colors duration-300 active:scale-[0.99] hover:bg-sand/60"
+                      className="group -mx-3 flex items-center gap-4 rounded-2xl px-3 py-4 transition-colors duration-300 active:scale-[0.99] hover:bg-rose/70"
                     >
                       <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-sand">
                         <Image
@@ -582,7 +618,10 @@ function ToursPreviewSection() {
                           {tour.place} · {tour.length}
                         </p>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-text-muted transition group-hover:text-primary" strokeWidth={1.6} />
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-text-muted transition duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                        strokeWidth={1.6}
+                      />
                     </Link>
                   </li>
                 ))}
@@ -592,32 +631,31 @@ function ToursPreviewSection() {
 
           {/* Activities */}
           <MotionReveal delay={0.08}>
-            <div className="flex h-full flex-col overflow-hidden rounded-[30px] bg-primary-dark text-canvas shadow-[var(--shadow-raised)]">
-              <div className="relative h-[280px] w-full overflow-hidden md:h-[340px]">
+            <div className="flex h-full flex-col overflow-hidden rounded-[30px] bg-primary-dark text-canvas shadow-[var(--shadow-raised)] transition duration-500 hover:-translate-y-1">
+              <div className="relative h-[260px] w-full overflow-hidden md:h-[320px]">
                 <Image
                   src="/images/editorial/activity-skydiving.png"
                   alt="Skydiver in freefall above an island coastline"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="rw-card-img object-cover"
                 />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.1)_0%,rgb(26_5_14_/_0.94)_100%)]" />
-                <div className="absolute bottom-6 left-6 flex items-center gap-3.5">
-                  <span className="rw-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-glacier">
+                <span className="absolute bottom-5 left-5 flex items-center gap-3.5 rounded-full bg-canvas/95 py-2.5 pr-6 pl-3 backdrop-blur">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-rose text-primary">
                     <Wind className="h-5 w-5" strokeWidth={1.5} />
                   </span>
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.22em] text-glacier uppercase">Thrill & adventure</p>
-                    <h3 className="font-serif text-[38px] leading-none text-white">Activities</h3>
-                  </div>
-                </div>
+                  <span>
+                    <span className="block text-[9px] font-semibold tracking-[0.22em] text-gold-text uppercase">Thrill &amp; adventure</span>
+                    <span className="block font-serif text-[26px] leading-none text-primary-dark">Activities</span>
+                  </span>
+                </span>
               </div>
               <ul className="flex flex-1 flex-col divide-y divide-white/10 px-6">
                 {activityList.map((activity) => (
                   <li key={activity.slug}>
                     <Link
                       href={`/services/tours-activities/${activity.slug}`}
-                      className="group -mx-4 flex items-center gap-4 rounded-2xl px-4 py-4 transition-colors duration-300 active:scale-[0.99] hover:bg-white/[0.06]"
+                      className="group -mx-3 flex items-center gap-4 rounded-2xl px-3 py-4 transition-colors duration-300 active:scale-[0.99] hover:bg-white/[0.06]"
                     >
                       <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-white/10">
                         <Image
@@ -632,7 +670,7 @@ function ToursPreviewSection() {
                         </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-serif text-[22px] leading-tight text-white group-hover:text-glacier">
+                        <p className="truncate font-serif text-[22px] leading-tight text-white transition-colors group-hover:text-glacier">
                           {activity.title}
                         </p>
                         <p className="text-xs text-white/60">
@@ -640,7 +678,7 @@ function ToursPreviewSection() {
                         </p>
                       </div>
                       <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-glacier transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="h-4 w-4 shrink-0 text-glacier transition duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         strokeWidth={1.6}
                       />
                     </Link>
@@ -659,9 +697,10 @@ function ToursPreviewSection() {
 /* Transfers (dark editorial split)                                    */
 /* ------------------------------------------------------------------ */
 function TransfersSection() {
+  const { t } = usePreferences();
   return (
     <section className="rw-ink-section relative overflow-hidden py-20 text-canvas md:py-32">
-      <div className="rw-container grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+      <div className="rw-container grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
           <Fly y={70}>
             <div className="group relative aspect-[4/3] overflow-hidden rounded-[32px] border border-gold-light/15 shadow-[0_50px_100px_-50px_rgb(0_0_0_/_0.9)]">
@@ -672,10 +711,9 @@ function TransfersSection() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-luxury)] group-hover:scale-[1.06]"
               />
-              <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(26_5_14_/_0.72))]" />
             </div>
           </Fly>
-          <Fly y={-120} className="relative z-10 -mt-10 ml-auto mr-4 w-max">
+          <Fly y={-120} className="relative z-10 -mt-9 mr-4 ml-auto w-max">
             <div className="rw-glass-dark flex items-center gap-3 rounded-2xl px-5 py-4">
               <CalendarDays className="h-5 w-5 shrink-0 text-glacier" strokeWidth={1.5} />
               <p className="text-[13px] leading-snug text-white/85">
@@ -686,7 +724,7 @@ function TransfersSection() {
         </div>
 
         <MotionReveal className="lg:col-span-6">
-          <p className="rw-overline rw-overline-light mb-5">Seamless arrivals</p>
+          <p className="rw-overline rw-overline-light mb-5">{t("section.transfers")}</p>
           <h2 className="rw-h2 text-balance text-white">
             Private transfers that <span className="rw-italic rw-gold-text">already know</span> your flight.
           </h2>
@@ -694,14 +732,14 @@ function TransfersSection() {
             Airport meet-and-greet, luggage help and chauffeurs who know the route — for a single journey or a full day of
             stops.
           </p>
-          <ul className="mt-9 grid gap-4 sm:grid-cols-1">
+          <ul className="mt-9 grid grid-cols-1 gap-4">
             {[
               { icon: CarFront, text: "Sedans, SUVs and luxury class with English-speaking drivers" },
               { icon: ShieldCheck, text: "Fixed quoted fares with tolls, parking and taxes shown upfront" },
               { icon: Headset, text: "One WhatsApp thread with your driver and our desk" },
             ].map((item) => (
-              <li key={item.text} className="flex items-start gap-4 text-[15px] text-white/90">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-glacier/35 bg-white/[0.05] text-glacier">
+              <li key={item.text} className="group flex items-start gap-4 text-[15px] text-white/90">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-glacier/35 bg-white/[0.05] text-glacier transition duration-500 group-hover:border-glacier group-hover:bg-glacier group-hover:text-primary-dark">
                   <item.icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
                 </span>
                 <span className="pt-2">{item.text}</span>
@@ -722,6 +760,7 @@ function TransfersSection() {
 /* Holiday packages (magazine)                                         */
 /* ------------------------------------------------------------------ */
 function PackagesSection() {
+  const { t } = usePreferences();
   const [destination, setDestination] = useState("All");
   const list = useMemo(() => packagesForDestination(destination), [destination]);
   const featured = list[0];
@@ -733,7 +772,7 @@ function PackagesSection() {
       <div className="rw-container">
         <MotionReveal>
           <SectionHeading
-            overline="Holiday packages"
+            overline={t("section.packages")}
             title={
               <>
                 Itineraries written like <span className="rw-italic rw-rose-text">stories.</span>
@@ -745,113 +784,112 @@ function PackagesSection() {
           />
         </MotionReveal>
 
-        <div className="no-scrollbar mt-9 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Packages by destination">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              aria-selected={destination === tab}
-              onClick={() => setDestination(tab)}
-              className={`h-11 shrink-0 rounded-full border px-5 text-[11.5px] font-semibold tracking-[0.12em] uppercase transition duration-300 active:scale-95 ${
-                destination === tab
-                  ? "border-primary bg-primary text-canvas shadow-[var(--shadow-glow)]"
-                  : "border-border bg-canvas text-text-muted hover:-translate-y-0.5 hover:border-gold hover:bg-rose hover:text-primary"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+        <div className="rw-rail -mx-1 mt-9 px-1 pb-1">
+          <div role="tablist" aria-label="Packages by destination" className="rw-segment shrink-0">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={destination === tab}
+                onClick={() => setDestination(tab)}
+                className="rw-segment-btn"
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
         </div>
 
         {featured ? (
-          <div className="mt-9 grid gap-6 lg:grid-cols-12">
-            <MotionReveal className="lg:col-span-7">
+          <div key={destination} className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="rw-fade-up lg:col-span-7">
               <Link
                 href={`/services/packages/${featured.slug}`}
-                className="group relative isolate flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[30px] bg-primary-dark p-8 transition-transform duration-500 ease-[var(--ease-luxury)] active:scale-[0.985] md:min-h-[580px] md:p-10"
+                onPointerMove={spotlightMove}
+                className="rw-card rw-spot group flex h-full flex-col overflow-hidden rounded-[28px] active:scale-[0.99]"
               >
-                <Image
-                  src={featured.image}
-                  alt={featured.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover transition duration-[1400ms] ease-[var(--ease-luxury)] group-hover:scale-[1.05]"
-                />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.12)_0%,rgb(26_5_14_/_0.35)_45%,rgb(26_5_14_/_0.94)_100%)]" />
-                <span className="absolute top-6 left-6 inline-flex items-center gap-2 rounded-full bg-glacier px-4 py-1.5 text-[10px] font-bold tracking-[0.18em] text-primary-dark uppercase">
-                  {featured.theme} · {featured.nights} nights
-                </span>
-                <div className="relative">
-                  <p className="text-[11px] font-semibold tracking-[0.22em] text-glacier uppercase">{featured.place}</p>
-                  <h3 className="mt-2 max-w-xl font-serif text-[40px] leading-[0.95] text-white md:text-[56px]">
+                <div className="relative aspect-[16/11] w-full overflow-hidden bg-sand md:aspect-[16/10]">
+                  <Image
+                    src={featured.image}
+                    alt={featured.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="rw-card-img object-cover"
+                  />
+                  <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-canvas/95 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-primary uppercase backdrop-blur">
+                    {featured.theme} · {featured.nights} nights
+                  </span>
+                </div>
+                <div className="relative z-10 flex flex-1 flex-col p-7 md:p-9">
+                  <p className="text-[11px] font-semibold tracking-[0.22em] text-gold-text uppercase">{featured.place}</p>
+                  <h3 className="mt-2 max-w-xl font-serif text-[38px] leading-[0.96] text-primary-dark transition-colors duration-500 group-hover:text-primary md:text-[52px]">
                     {featured.title}
                   </h3>
-                  <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/80 md:text-[15px]">{featured.summary}</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  <p className="mt-4 max-w-lg text-sm leading-relaxed text-text-muted md:text-[15px]">{featured.summary}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {featured.highlights.slice(0, 4).map((h) => (
                       <span
                         key={h}
-                        className="rounded-full border border-white/18 bg-white/[0.07] px-3.5 py-1.5 text-[11.5px] text-white/90 backdrop-blur-sm"
+                        className="rounded-full border border-border bg-canvas px-3.5 py-1.5 text-[11.5px] text-text transition group-hover:border-gold"
                       >
                         {h}
                       </span>
                     ))}
                   </div>
-                  <div className="mt-8 flex items-center gap-3 text-[11.5px] font-semibold tracking-[0.18em] text-glacier uppercase">
+                  <div className="mt-7 flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-primary uppercase">
                     View itinerary
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-glacier/50 transition group-hover:bg-glacier group-hover:text-primary-dark">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/25 transition duration-500 group-hover:bg-primary group-hover:text-canvas">
                       <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
                     </span>
                   </div>
                 </div>
               </Link>
-            </MotionReveal>
+            </div>
 
             <div className="flex flex-col gap-6 lg:col-span-5">
               {rest.slice(0, 2).map((pkg, i) => (
-                <MotionReveal key={pkg.slug} delay={i * 0.06}>
-                  <Fly y={i === 0 ? 26 : -26}>
+                <div key={pkg.slug} className="rw-fade-up flex" style={{ animationDelay: `${100 + i * 80}ms` }}>
+                  <Fly y={i === 0 ? 26 : -26} className="w-full">
                     <Link
                       href={`/services/packages/${pkg.slug}`}
-                      className="rw-card group grid h-full grid-cols-[140px_1fr] overflow-hidden sm:grid-cols-[200px_1fr]"
+                      onPointerMove={spotlightMove}
+                      className="rw-card rw-spot group grid h-full grid-cols-[132px_1fr] overflow-hidden sm:grid-cols-[190px_1fr]"
                     >
                       <div className="relative min-h-[160px] w-full overflow-hidden bg-sand">
                         <Image src={pkg.image} alt={pkg.title} fill sizes="200px" className="rw-card-img object-cover" />
                       </div>
-                      <div className="flex flex-col justify-center p-5 md:p-6">
+                      <div className="relative z-10 flex flex-col justify-center p-5 md:p-6">
                         <p className="text-[10px] font-semibold tracking-[0.18em] text-gold-text uppercase">
                           {pkg.place} · {pkg.nights} nights
                         </p>
-                        <h3 className="mt-1.5 font-serif text-[26px] leading-[1.05] text-primary-dark transition group-hover:text-primary md:text-[30px]">
+                        <h3 className="mt-1.5 font-serif text-[24px] leading-[1.02] text-primary-dark transition-colors group-hover:text-primary md:text-[29px]">
                           {pkg.title}
                         </h3>
                         <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-text-muted">{pkg.summary}</p>
                         <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] text-primary uppercase">
-                          Explore <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" strokeWidth={1.7} />
+                          Explore <ArrowRight className="h-3.5 w-3.5 transition duration-500 group-hover:translate-x-1" strokeWidth={1.7} />
                         </span>
                       </div>
                     </Link>
                   </Fly>
-                </MotionReveal>
+                </div>
               ))}
 
-              <MotionReveal>
-                <div className="rounded-[22px] border border-border bg-canvas p-6">
-                  <p className="text-[10.5px] font-semibold tracking-[0.2em] text-gold-text uppercase">Travel by mood</p>
-                  <div className="mt-3.5 flex flex-wrap gap-2">
-                    {holidayThemes.map((theme) => (
-                      <Link
-                        key={theme.label}
-                        href={theme.href}
-                        className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-primary-dark transition hover:border-gold hover:bg-rose"
-                      >
-                        {theme.label}
-                      </Link>
-                    ))}
-                  </div>
+              <div className="rounded-[22px] border border-border bg-canvas p-6">
+                <p className="text-[10.5px] font-semibold tracking-[0.2em] text-gold-text uppercase">Travel by mood</p>
+                <div className="mt-3.5 flex flex-wrap gap-2">
+                  {holidayThemes.map((theme) => (
+                    <Link
+                      key={theme.label}
+                      href={theme.href}
+                      className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-primary-dark transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-rose hover:text-primary"
+                    >
+                      {theme.label}
+                    </Link>
+                  ))}
                 </div>
-              </MotionReveal>
+              </div>
             </div>
           </div>
         ) : (
@@ -868,35 +906,15 @@ function PackagesSection() {
 /* Cruises teaser                                                      */
 /* ------------------------------------------------------------------ */
 function CruisesSection() {
+  const { t } = usePreferences();
   return (
-    <section className="relative isolate overflow-hidden bg-primary-dark py-20 text-canvas md:py-32">
-      <Image
-        src="/images/hero/cruise-yacht.webp"
-        alt="Private superyacht anchored in a turquoise lagoon"
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover opacity-40"
-      />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(26_5_14_/_0.96)_0%,rgb(26_5_14_/_0.78)_52%,rgb(26_5_14_/_0.35)_100%)]" />
+    <section className="rw-ink-section relative isolate overflow-hidden py-20 text-canvas md:py-32">
       <div className="rw-container">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
           <MotionReveal className="lg:col-span-5">
-            <p className="rw-overline rw-overline-light mb-5">Ocean & river sailings</p>
+            <p className="rw-overline rw-overline-light mb-5">{t("section.cruises")}</p>
             <h2 className="rw-h2 text-balance text-white">
-              Wake up{" "}
-              <span
-                className="rw-italic rw-photo-word"
-                style={
-                  {
-                    "--word-image": "url(/images/hero/cruise-yacht.webp)",
-                    "--word-pos": "50% 42%",
-                    "--word-size": "140vw auto",
-                  } as React.CSSProperties
-                }
-              >
-                somewhere
-              </span>{" "}
-              <span className="rw-italic rw-gold-text">new</span> every morning.
+              Wake up <span className="rw-italic rw-gold-text">somewhere new</span> every morning.
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/75">
               Sunset dinners on Dubai Creek, private superyacht charters in the Maldives and overnight heritage voyages —
@@ -906,25 +924,46 @@ function CruisesSection() {
               Explore cruises
               <Ship className="h-4 w-4" strokeWidth={1.8} />
             </Link>
+
+            <div className="relative mt-10 hidden overflow-hidden rounded-[26px] border border-gold-light/15 lg:block">
+              <div className="relative aspect-[16/9] w-full">
+                <Image
+                  src="/images/hero/cruise-yacht.webp"
+                  alt="Private superyacht anchored in a turquoise lagoon"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover transition-transform duration-[1600ms] ease-[var(--ease-luxury)] hover:scale-[1.05]"
+                />
+              </div>
+            </div>
           </MotionReveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {cruisesCatalog.slice(0, 4).map((cruise, idx) => (
               <MotionReveal key={cruise.slug} delay={idx * 0.06}>
                 <Link
                   href={`/cruises/${cruise.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-[22px] border border-white/14 bg-white/[0.06] p-6 backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:border-glacier/60 hover:bg-white/[0.11]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-white/14 bg-white/[0.05] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:border-glacier/60 hover:bg-white/[0.1]"
                 >
-                  <div>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={cruise.image}
+                      alt={cruise.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 30vw"
+                      className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-luxury)] group-hover:scale-[1.07]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 md:p-6">
                     <p className="text-[10px] font-semibold tracking-[0.2em] text-glacier uppercase">
                       {cruise.place} · {cruise.length}
                     </p>
-                    <h3 className="mt-2.5 font-serif text-[28px] leading-[1.05] text-white">{cruise.title}</h3>
+                    <h3 className="mt-2.5 font-serif text-[26px] leading-[1.04] text-white md:text-[28px]">{cruise.title}</h3>
+                    <span className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-white/85 uppercase">
+                      View sailing
+                      <ArrowRight className="h-3.5 w-3.5 transition duration-500 group-hover:translate-x-1" strokeWidth={1.7} />
+                    </span>
                   </div>
-                  <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-white/85 uppercase">
-                    View sailing
-                    <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" strokeWidth={1.7} />
-                  </span>
                 </Link>
               </MotionReveal>
             ))}
@@ -939,6 +978,7 @@ function CruisesSection() {
 /* Why choose us                                                       */
 /* ------------------------------------------------------------------ */
 function TrustSection() {
+  const { t } = usePreferences();
   const pillars = [
     {
       icon: ReceiptText,
@@ -967,7 +1007,7 @@ function TrustSection() {
       <div className="rw-container">
         <MotionReveal>
           <SectionHeading
-            overline="Why RoseWood"
+            overline={t("section.why")}
             title={
               <>
                 Quiet luxury, <span className="rw-italic rw-rose-text">loud clarity.</span>
@@ -977,17 +1017,17 @@ function TrustSection() {
           />
         </MotionReveal>
         <MotionReveal staggerSelector=".rw-pillar" className="mt-14">
-          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className="rw-pillar group relative border-t border-primary/20 pt-6 transition duration-500 ease-[var(--ease-luxury)] hover:-translate-y-1.5 hover:border-gold"
+                className="rw-pillar group relative border-t border-primary/20 pt-6 transition duration-500 ease-[var(--ease-luxury)] hover:-translate-y-1.5 hover:border-ruby"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 bg-surface text-gold-text transition duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-canvas">
                     <pillar.icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
                   </span>
-                  <span className="font-serif text-[26px] rw-rose-text">0{idx + 1}</span>
+                  <span className="rw-rose-text font-serif text-[28px] leading-none">0{idx + 1}</span>
                 </div>
                 <h3 className="mt-6 font-serif text-[27px] leading-[1.05] text-primary-dark">{pillar.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-text-muted">{pillar.body}</p>
@@ -1001,50 +1041,86 @@ function TrustSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Reviews                                                             */
+/* Reviews — snap slider with arrows                                   */
 /* ------------------------------------------------------------------ */
 function ReviewsSection() {
+  const { t } = usePreferences();
+  const railRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const rtl = document.documentElement.dir === "rtl";
+    const amount = Math.min(rail.clientWidth * 0.8, 420);
+    rail.scrollBy({ left: amount * direction * (rtl ? -1 : 1), behavior: "smooth" });
+  };
+
   return (
-    <section className="rw-section bg-sand">
+    <section className="rw-section overflow-hidden bg-sand">
       <div className="rw-container">
         <MotionReveal>
-          <SectionHeading
-            align="center"
-            overline="Guest reviews"
-            title={
-              <>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="rw-overline mb-4">{t("section.reviews")}</p>
+              <h2 className="rw-h2 text-balance text-primary-dark">
                 Told best by the people <span className="rw-italic rw-rose-text">who travelled.</span>
-              </>
-            }
-          />
+              </h2>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollByCard(-1)}
+                aria-label="Previous reviews"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-surface text-primary transition duration-300 hover:bg-primary hover:text-canvas active:scale-90"
+              >
+                <ChevronLeft className="h-[18px] w-[18px]" strokeWidth={1.7} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByCard(1)}
+                aria-label="More reviews"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-surface text-primary transition duration-300 hover:bg-primary hover:text-canvas active:scale-90"
+              >
+                <ChevronRight className="h-[18px] w-[18px]" strokeWidth={1.7} />
+              </button>
+            </div>
+          </div>
         </MotionReveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+      </div>
+
+      <div className="rw-container mt-12">
+        <div ref={railRef} className="rw-rail">
           {guestReviews.map((review, idx) => (
-            <MotionReveal key={review.name} delay={idx * 0.06}>
-              <Fly y={idx === 1 ? 36 : -22}>
-                <figure className="flex h-full flex-col rounded-[26px] border border-border bg-surface p-7 shadow-[var(--shadow-resting)] transition duration-500 ease-[var(--ease-luxury)] hover:-translate-y-2 hover:border-gold/70 hover:shadow-[var(--shadow-raised)] md:p-8">
-                  <span aria-hidden="true" className="rw-rose-text font-serif text-[64px] leading-[0.7]">
-                    &ldquo;
+            <figure
+              key={review.name}
+              onPointerMove={spotlightMove}
+              className="rw-spot group flex w-[86vw] max-w-[440px] flex-col rounded-[26px] border border-border bg-surface p-7 shadow-[var(--shadow-resting)] transition duration-500 ease-[var(--ease-luxury)] hover:-translate-y-2 hover:border-gold hover:shadow-[var(--shadow-raised)] sm:w-[420px] md:p-8"
+            >
+              <div className="flex items-center justify-between">
+                <span aria-hidden="true" className="rw-rose-text font-serif text-[64px] leading-[0.7]">
+                  &ldquo;
+                </span>
+                <span className="text-[10px] font-semibold tracking-[0.2em] text-gold-text uppercase">
+                  {String(idx + 1).padStart(2, "0")} / {String(guestReviews.length).padStart(2, "0")}
+                </span>
+              </div>
+              <blockquote className="relative z-10 mt-3 flex-1 font-serif text-[24px] leading-[1.34] text-primary-dark md:text-[26px]">
+                {review.quote}
+              </blockquote>
+              <figcaption className="mt-7 flex items-center gap-3 border-t border-border pt-5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-rose font-serif text-lg text-primary">
+                  {review.name.charAt(0)}
+                </span>
+                <span>
+                  <span className="block text-[12px] font-semibold tracking-[0.12em] text-primary-dark uppercase">
+                    {review.name}
                   </span>
-                  <blockquote className="mt-3 flex-1 font-serif text-[24px] leading-[1.35] text-primary-dark">
-                    {review.quote}
-                  </blockquote>
-                  <figcaption className="mt-7 flex items-center gap-3 border-t border-border pt-5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-serif text-lg text-primary">
-                      {review.name.charAt(0)}
-                    </span>
-                    <span>
-                      <span className="block text-[12px] font-semibold tracking-[0.12em] text-primary-dark uppercase">
-                        {review.name}
-                      </span>
-                      <span className="mt-0.5 block text-[12.5px] text-text-muted">
-                        {review.trip} · {review.place}
-                      </span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </Fly>
-            </MotionReveal>
+                  <span className="mt-0.5 block text-[12.5px] text-text-muted">
+                    {review.trip} · {review.place}
+                  </span>
+                </span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -1056,7 +1132,7 @@ function ReviewsSection() {
 /* Quick inquiry                                                       */
 /* ------------------------------------------------------------------ */
 function InquirySection() {
-  const { toast } = usePreferences();
+  const { toast, t } = usePreferences();
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [reference, setReference] = useState("");
   const [error, setError] = useState("");
@@ -1095,7 +1171,7 @@ function InquirySection() {
   };
 
   const field =
-    "h-12 w-full rounded-[12px] border border-white/20 bg-white/[0.06] px-4 text-sm text-white placeholder:text-white/40 focus:border-glacier focus:outline-2 focus:outline-glacier";
+    "h-12 w-full rounded-[12px] border border-white/20 bg-white/[0.06] px-4 text-sm text-white placeholder:text-white/40 transition focus:border-glacier focus:bg-white/[0.1] focus:outline-2 focus:outline-glacier";
   const label = "mb-1.5 block text-[10px] font-semibold tracking-[0.2em] text-glacier uppercase";
 
   return (
@@ -1104,11 +1180,11 @@ function InquirySection() {
         <div className="relative overflow-hidden rounded-[34px] [background-image:var(--grad-burgundy)] px-6 py-12 text-canvas md:px-14 md:py-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_90%_0%,rgb(168_233_238_/_0.16),transparent_60%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_92%_0%,rgb(240_207_211/_0.18),transparent_60%)]"
           />
-          <div className="relative grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <p className="rw-overline rw-overline-light mb-5">Plan with our desk</p>
+              <p className="rw-overline rw-overline-light mb-5">{t("section.inquiry")}</p>
               <h2 className="rw-h2 text-balance text-white">
                 Tell us the feeling. <span className="rw-italic rw-gold-text">We&apos;ll compose the trip.</span>
               </h2>
@@ -1146,7 +1222,7 @@ function InquirySection() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+                <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="inq-name" className={label}>
                       Full name
@@ -1214,7 +1290,7 @@ function InquirySection() {
                       name="message"
                       rows={4}
                       maxLength={1500}
-                      className="w-full rounded-[12px] border border-white/20 bg-white/[0.06] p-4 text-sm text-white placeholder:text-white/40 focus:border-glacier focus:outline-2 focus:outline-glacier"
+                      className="w-full rounded-[12px] border border-white/20 bg-white/[0.06] p-4 text-sm text-white placeholder:text-white/40 transition focus:border-glacier focus:bg-white/[0.1] focus:outline-2 focus:outline-glacier"
                       placeholder="Travellers, dates, occasions, the kind of stay you have in mind…"
                     />
                   </div>

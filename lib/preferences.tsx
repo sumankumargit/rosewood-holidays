@@ -1,7 +1,21 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { defaultHomeSections, type HomeSectionConfig } from "./content";
+import {
+  COUNTRIES,
+  LANGUAGES,
+  detectCountryFromBrowser,
+  formatMoney,
+  isCountryCode,
+  isCurrencyCode,
+  isLangCode,
+  translate,
+  type CountryCode,
+  type CopyKey,
+  type CurrencyCode,
+  type LangCode,
+} from "./locale";
 
 export type DemoTrip = {
   id: string;
@@ -57,6 +71,16 @@ type PreferencesContextValue = {
   homeSections: HomeSectionConfig[];
   setHomeSections: (next: HomeSectionConfig[]) => void;
   toast: (message: string, tone?: ToastItem["tone"]) => void;
+  /** Market + display settings, auto-detected from the visitor's location. */
+  country: CountryCode;
+  currency: CurrencyCode;
+  language: LangCode;
+  localeAuto: boolean;
+  setCountry: (next: CountryCode) => void;
+  setCurrency: (next: CurrencyCode) => void;
+  setLanguage: (next: LangCode) => void;
+  formatPrice: (amountInr: number) => string;
+  t: (key: CopyKey) => string;
 };
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -80,8 +104,20 @@ function safeLoad<T>(key: string, fallback: T): T {
   }
 }
 
-export function PreferencesProvider({ children }: { children: React.ReactNode }) {
+type SavedLocale = { country?: string; currency?: string; language?: string };
+
+export function PreferencesProvider({
+  children,
+  initialCountry,
+}: {
+  children: React.ReactNode;
+  initialCountry?: string;
+}) {
   const [wishlist, setWishlist] = useState<string[]>([]);
+  const [country, setCountryState] = useState<CountryCode>("IN");
+  const [currency, setCurrencyState] = useState<CurrencyCode>("INR");
+  const [language, setLanguageState] = useState<LangCode>("en");
+  const [localeAuto, setLocaleAuto] = useState(true);
   const [recent, setRecent] = useState<RecentItem[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [trips, setTrips] = useState<DemoTrip[]>([]);
@@ -102,6 +138,103 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     });
     return () => window.cancelAnimationFrame(id);
   }, []);
+
+  // Location-aware defaults: saved choice first, then edge geo, then browser timezone.
+  useEffect(() => {
+    const saved = safeLoad<SavedLocale | null>("rw-locale", null);
+    const edgeCountry = isCountryCode(initialCountry) ? initialCountry : null;
+    const detected = edgeCountry ?? detectCountryFromBrowser();
+    const home = COUNTRIES[detected];
+
+    if (isCountryCode(saved?.country)) {
+      setCountryState(saved.country);
+      setLocaleAuto(false);
+    } else {
+      setCountryState(detected);
+      setLocaleAuto(true);
+    }
+    setCurrencyState(
+      isCurrencyCode(saved?.currency) ? saved.currency : (saved?.country && isCountryCode(saved.country) ? COUNTRIES[saved.country].currency : home.currency)
+    );
+    setLanguageState(
+      isLangCode(saved?.language) ? saved.language : (saved?.country && isCountryCode(saved.country) ? COUNTRIES[saved.country].lang : home.lang)
+    );
+  }, [initialCountry]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = language;
+    root.dir = LANGUAGES[language].dir;
+  }, [language]);
+
+  // Ask the edge which country the request came from; only refine when the
+  // visitor has not saved an explicit choice.
+  useEffect(() => {
+    const saved = safeLoad<SavedLocale | null>("rw-locale", null);
+    if (isCountryCode(saved?.country)) return;
+    let cancelled = false;
+    fetch("/api/geo")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { country?: string | null } | null) => {
+        if (cancelled || !isCountryCode(data?.country)) return;
+        const meta = COUNTRIES[data.country];
+        setCountryState(data.country);
+        setCurrencyState(meta.currency);
+        setLanguageState(meta.lang);
+        setLocaleAuto(true);
+      })
+      .catch(() => {
+        // keep the browser-derived guess
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const persistLocale = useCallback((next: SavedLocale) => {
+    try {
+      window.localStorage.setItem("rw-locale", JSON.stringify(next));
+    } catch {
+      // ignore storage failures
+    }
+  }, []);
+
+  const setCountry = useCallback(
+    (next: CountryCode) => {
+      const meta = COUNTRIES[next];
+      setCountryState(next);
+      setCurrencyState(meta.currency);
+      setLanguageState(meta.lang);
+      setLocaleAuto(false);
+      persistLocale({ country: next, currency: meta.currency, language: meta.lang });
+    },
+    [persistLocale]
+  );
+
+  const setCurrency = useCallback(
+    (next: CurrencyCode) => {
+      setCurrencyState(next);
+      setLocaleAuto(false);
+      persistLocale({ country, currency: next, language });
+    },
+    [country, language, persistLocale]
+  );
+
+  const setLanguage = useCallback(
+    (next: LangCode) => {
+      setLanguageState(next);
+      persistLocale({ country, currency, language: next });
+    },
+    [country, currency, persistLocale]
+  );
+
+  const formatPrice = useCallback((amountInr: number) => formatMoney(amountInr, currency), [currency]);
+  const t = useCallback((key: CopyKey) => translate(language, key), [language]);
+
+  const localeValue = useMemo(
+    () => ({ country, currency, language, localeAuto, setCountry, setCurrency, setLanguage, formatPrice, t }),
+    [country, currency, language, localeAuto, setCountry, setCurrency, setLanguage, formatPrice, t]
+  );
 
   const toast = useCallback((message: string, tone: ToastItem["tone"] = "default") => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -233,6 +366,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
         homeSections,
         setHomeSections,
         toast,
+        ...localeValue,
       }}
     >
       {children}

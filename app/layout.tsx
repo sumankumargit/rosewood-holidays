@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Jost, Noto_Sans_Arabic, Noto_Sans_Devanagari, Noto_Sans_Thai } from "next/font/google";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import MobileTabBar from "@/components/MobileTabBar";
@@ -9,20 +9,25 @@ import { travelAgencySchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "variable",
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-bodoni",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const manrope = Manrope({
+const jost = Jost({
   subsets: ["latin"],
   weight: "variable",
-  variable: "--font-manrope",
+  variable: "--font-jost",
   display: "swap",
 });
+
+/* Script fallbacks for the Arabic, Thai and Hindi interfaces — loaded on demand. */
+const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], weight: "variable", variable: "--font-arabic", display: "swap", preload: false });
+const thai = Noto_Sans_Thai({ subsets: ["thai"], weight: "variable", variable: "--font-thai", display: "swap", preload: false });
+const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: "variable", variable: "--font-devanagari", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2A0713",
+  themeColor: "#FBF7F4",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -52,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${bodoni.variable} ${manrope.variable} bg-canvas`}>
+    <html lang="en" suppressHydrationWarning className={`${cormorant.variable} ${jost.variable} ${arabic.variable} ${thai.variable} ${devanagari.variable} bg-canvas`}>
       <head>
         <script
           dangerouslySetInnerHTML={{

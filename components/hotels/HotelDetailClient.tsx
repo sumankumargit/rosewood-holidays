@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import HotelCard from "@/components/ui/HotelCard";
 import type { HotelDetail } from "@/lib/catalog";
-import { formatINR } from "@/lib/format";
 import { usePreferences } from "@/lib/preferences";
 
 const SECTION_TABS = [
@@ -38,7 +37,7 @@ export default function HotelDetailClient({
   hotel: HotelDetail;
   similar: HotelDetail[];
 }) {
-  const { isWishlisted, toggleWishlist, trackRecent } = usePreferences();
+  const { isWishlisted, toggleWishlist, trackRecent, formatPrice } = usePreferences();
   const [galleryCat, setGalleryCat] = useState("All");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("overview");
@@ -246,8 +245,8 @@ export default function HotelDetailClient({
                       <div className="flex flex-row items-end justify-between border-t border-border bg-canvas/55 p-5 md:flex-col md:items-end md:justify-between md:border-t-0 md:border-l">
                         <div className="md:text-right">
                           <p className="text-[11px] text-text-muted">Per night (sample)</p>
-                          <p className="rw-price text-2xl text-primary-dark">{formatINR(room.rate)}</p>
-                          <p className="text-xs text-text-muted tabular-nums">+ {formatINR(roomTax)} GST</p>
+                          <p className="rw-price text-2xl text-primary-dark">{formatPrice(room.rate)}</p>
+                          <p className="text-xs text-text-muted tabular-nums">+ {formatPrice(roomTax)} GST</p>
                         </div>
                         <Link
                           href={`/book?service=hotels&slug=${encodeURIComponent(hotel.slug)}&room=${encodeURIComponent(room.id)}`}
@@ -341,11 +340,11 @@ export default function HotelDetailClient({
               <div>
                 <p className="text-xs font-semibold tracking-wider text-gold-text uppercase">Sample starting rate</p>
                 <div className="mt-1 flex items-baseline gap-2">
-                  <span className="rw-price text-3xl text-primary-dark">{formatINR(lowestRoom.rate)}</span>
+                  <span className="rw-price text-3xl text-primary-dark">{formatPrice(lowestRoom.rate)}</span>
                   <span className="text-xs text-text-muted">/ night</span>
                 </div>
                 <p className="mt-0.5 text-xs text-text-muted tabular-nums">
-                  + {formatINR(baseTax)} GST ({hotel.gstPercent}%) · Total {formatINR(lowestRoom.rate + baseTax)}
+                  + {formatPrice(baseTax)} GST ({hotel.gstPercent}%) · Total {formatPrice(lowestRoom.rate + baseTax)}
                 </p>
               </div>
 
@@ -398,7 +397,7 @@ export default function HotelDetailClient({
       >
         <div>
           <p className="text-[11px] text-text-muted">From / night (sample)</p>
-          <p className="rw-price text-xl text-primary-dark">{formatINR(lowestRoom.rate)}</p>
+          <p className="rw-price text-xl text-primary-dark">{formatPrice(lowestRoom.rate)}</p>
         </div>
         <button type="button" onClick={() => jumpTo("rooms")} className="rw-btn rw-btn-primary rw-shine">
           Select room

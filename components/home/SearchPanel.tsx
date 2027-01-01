@@ -12,23 +12,25 @@ import {
   Ship,
   Ticket,
 } from "lucide-react";
+import { usePreferences } from "@/lib/preferences";
+import type { CopyKey } from "@/lib/locale";
 
 type TabKey = "hotels" | "packages" | "transfers" | "experiences" | "cruises" | "visa";
 
 type TabDef = {
   key: TabKey;
-  label: string;
+  labelKey: CopyKey;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   route: string;
 };
 
 const TABS: TabDef[] = [
-  { key: "hotels", label: "Stays", icon: Building2, route: "/hotels" },
-  { key: "packages", label: "Holidays", icon: Luggage, route: "/services/packages" },
-  { key: "experiences", label: "Events", icon: Ticket, route: "/services/experiences" },
-  { key: "transfers", label: "Transfers", icon: CarFront, route: "/transfers" },
-  { key: "cruises", label: "Cruises", icon: Ship, route: "/cruises" },
-  { key: "visa", label: "Visa", icon: FileCheck2, route: "/services/visa" },
+  { key: "hotels", labelKey: "search.tab.stays", icon: Building2, route: "/hotels" },
+  { key: "packages", labelKey: "search.tab.holidays", icon: Luggage, route: "/services/packages" },
+  { key: "experiences", labelKey: "search.tab.events", icon: Ticket, route: "/services/experiences" },
+  { key: "transfers", labelKey: "search.tab.transfers", icon: CarFront, route: "/transfers" },
+  { key: "cruises", labelKey: "search.tab.cruises", icon: Ship, route: "/cruises" },
+  { key: "visa", labelKey: "search.tab.visa", icon: FileCheck2, route: "/services/visa" },
 ];
 
 const OPTIONS: Record<TabKey, { destination: string[]; extraLabel?: string; extraOptions?: string[] }> = {
@@ -41,18 +43,19 @@ const OPTIONS: Record<TabKey, { destination: string[]; extraLabel?: string; extr
 };
 
 const inputClass =
-  "h-12 w-full rounded-[12px] border border-border-input/50 bg-canvas/70 px-3.5 text-sm text-text transition focus:border-primary focus:bg-canvas focus:outline-2 focus:outline-gold-text";
-const labelClass = "mb-1.5 block text-[10px] font-bold tracking-[0.18em] text-text-muted uppercase";
+  "h-12 w-full rounded-[14px] border border-border bg-canvas/80 px-4 text-sm text-text transition duration-300 hover:border-gold focus:border-primary focus:bg-surface focus:outline-2 focus:outline-gold-text";
+const labelClass = "mb-1.5 block text-[10px] font-semibold tracking-[0.2em] text-text-muted uppercase";
 
 export default function SearchPanel({ embedded = false }: { embedded?: boolean }) {
   const router = useRouter();
+  const { t } = usePreferences();
   const [tab, setTab] = useState<TabKey>("hotels");
   const [destination, setDestination] = useState("");
   const [date, setDate] = useState("");
   const [extra, setExtra] = useState("");
   const idPrefix = useId();
 
-  const activeTab = TABS.find((t) => t.key === tab) || TABS[0];
+  const activeTab = TABS.find((tabItem) => tabItem.key === tab) || TABS[0];
   const config = OPTIONS[tab];
 
   const handleSearch = (e: React.FormEvent) => {
@@ -70,46 +73,42 @@ export default function SearchPanel({ embedded = false }: { embedded?: boolean }
     <div
       className={`relative z-30 ${
         embedded
-          ? "mx-auto w-full max-w-[1180px] rounded-t-[26px] border border-b-0 border-gold/45 bg-surface/95 px-5 pt-5 pb-6 shadow-[0_-30px_80px_-30px_rgb(20_4_10_/_0.7)] backdrop-blur-xl before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,rgb(195_154_83/0.85),transparent)] md:px-8 md:pt-6 md:pb-7"
+          ? "mx-auto w-full max-w-[1220px] rounded-[28px] border border-border bg-surface/95 p-5 shadow-[0_44px_90px_-52px_rgb(43_10_21/0.6)] backdrop-blur-xl md:p-7"
           : "rounded-[28px] border border-border bg-surface p-6 shadow-[var(--shadow-raised)] md:p-8"
       }`}
     >
-      <div
-        role="tablist"
-        aria-label="Choose a service"
-        className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto border-b border-border pb-4"
-      >
-        {TABS.map((t) => {
-          const Icon = t.icon;
-          const selected = t.key === tab;
+      <div role="tablist" aria-label="Choose a service" className="rw-rail -mx-1 gap-1 !snap-none px-1">
+        {TABS.map((tabItem) => {
+          const Icon = tabItem.icon;
+          const selected = tabItem.key === tab;
           return (
             <button
-              key={t.key}
+              key={tabItem.key}
               type="button"
               role="tab"
               aria-selected={selected}
               onClick={() => {
-                setTab(t.key);
+                setTab(tabItem.key);
                 setDestination("");
                 setExtra("");
               }}
-              className={`flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[12px] font-semibold tracking-wide transition duration-300 active:scale-95 ${
+              className={`relative flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[11.5px] font-semibold tracking-[0.12em] uppercase transition duration-300 active:scale-95 ${
                 selected
-                  ? "bg-primary text-canvas shadow-[0_10px_24px_-12px_rgb(42_7_19_/_0.8)]"
+                  ? "bg-primary text-canvas shadow-[0_16px_30px_-18px_rgb(94_19_39/0.8)]"
                   : "text-text-muted hover:bg-rose hover:text-primary"
               }`}
             >
               <Icon className="h-4 w-4" strokeWidth={1.6} />
-              {t.label}
+              {t(tabItem.labelKey)}
             </button>
           );
         })}
       </div>
 
-      <form onSubmit={handleSearch} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end">
+      <form onSubmit={handleSearch} className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-end">
         <div>
           <label htmlFor={`${idPrefix}-dest`} className={labelClass}>
-            {tab === "visa" ? "Destination country" : tab === "experiences" ? "Choose event" : "Destination"}
+            {tab === "visa" ? "Destination country" : tab === "experiences" ? "Choose event" : t("search.destination")}
           </label>
           <input
             id={`${idPrefix}-dest`}
@@ -128,7 +127,7 @@ export default function SearchPanel({ embedded = false }: { embedded?: boolean }
 
         <div>
           <label htmlFor={`${idPrefix}-date`} className={labelClass}>
-            {tab === "visa" ? "Travel date" : tab === "experiences" ? "Event date" : "Preferred date"}
+            {tab === "visa" ? "Travel date" : tab === "experiences" ? "Event date" : t("search.date")}
           </label>
           <input
             id={`${idPrefix}-date`}
@@ -150,9 +149,9 @@ export default function SearchPanel({ embedded = false }: { embedded?: boolean }
             className={`${inputClass} appearance-none`}
           >
             <option value="">Any</option>
-            {config.extraOptions?.map((o) => (
-              <option key={o} value={o}>
-                {o}
+            {config.extraOptions?.map((option) => (
+              <option key={option} value={option}>
+                {option}
               </option>
             ))}
           </select>
@@ -162,14 +161,14 @@ export default function SearchPanel({ embedded = false }: { embedded?: boolean }
           type="submit"
           className="rw-btn rw-btn-primary rw-btn-lg rw-shine h-12 sm:col-span-2 lg:col-span-1 lg:min-h-[48px]"
         >
-          Search
+          {t("search.button")}
           <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
         </button>
       </form>
 
-      <p className="mt-3 flex items-center gap-2 text-[11px] text-text-muted">
-        <Compass className="h-3.5 w-3.5 text-gold-text" strokeWidth={1.5} />
-        No payment now — every enquiry is confirmed by a RoseWood travel designer within 24 hours.
+      <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-text-muted">
+        <Compass className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-text" strokeWidth={1.5} />
+        {t("search.note")}
       </p>
     </div>
   );
