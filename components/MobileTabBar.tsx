@@ -40,17 +40,17 @@ const moreLinks = [
 
 export default function MobileTabBar() {
   const pathname = usePathname();
-  const { wishlist, user } = usePreferences();
+  const { wishlist, user, t } = usePreferences();
   const [moreOpen, setMoreOpen] = useState(false);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   const tabs = [
-    { label: "Home", href: "/", icon: Home },
-    { label: "Hotels", href: "/hotels", icon: Building2 },
-    { label: "Packages", href: "/services/packages", icon: Luggage },
-    { label: "My Trips", href: "/my-trips", icon: Briefcase },
+    { label: t("tab.home"), href: "/", icon: Home },
+    { label: t("tab.hotels"), href: "/hotels", icon: Building2 },
+    { label: t("tab.packages"), href: "/services/packages", icon: Luggage },
+    { label: t("tab.trips"), href: "/my-trips", icon: Briefcase },
   ];
 
   if (pathname.startsWith("/rose-wood-sys-console")) return null;
@@ -59,7 +59,7 @@ export default function MobileTabBar() {
     <>
       <nav
         aria-label="Mobile app navigation"
-        className="fixed inset-x-0 bottom-0 z-[110] border-t border-border/80 bg-canvas/92 backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-[110] border-t border-border bg-canvas/95 backdrop-blur-xl md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         <div className="grid h-[68px] grid-cols-5 items-center px-1">
@@ -95,7 +95,7 @@ export default function MobileTabBar() {
               <LayoutGrid className="h-[19px] w-[19px]" strokeWidth={1.5} />
               {wishlist.length > 0 && <span className="absolute top-1.5 right-3 h-2 w-2 rounded-full bg-ruby" />}
             </span>
-            <span className="leading-none">More</span>
+            <span className="leading-none">{t("tab.more")}</span>
           </button>
         </div>
       </nav>

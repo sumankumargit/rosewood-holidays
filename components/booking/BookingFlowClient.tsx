@@ -23,7 +23,7 @@ import {
   transfersCatalog,
   visaCatalog,
 } from "@/lib/catalog";
-import { addDaysISO, diffNights, formatINR, formatShortDate, isPassportValidSixMonths } from "@/lib/format";
+import { addDaysISO, diffNights, formatShortDate, isPassportValidSixMonths } from "@/lib/format";
 import { usePreferences, type DemoTrip } from "@/lib/preferences";
 
 const DEMO_COUPONS: Record<string, number> = {
@@ -36,7 +36,7 @@ const DEMO_COUPONS: Record<string, number> = {
 
 export default function BookingFlowClient() {
   const sp = useSearchParams();
-  const { addTrip, toast } = usePreferences();
+  const { addTrip, toast, formatPrice } = usePreferences();
 
   const service = sp.get("service") || "hotels";
   const slug = sp.get("slug") || hotelsCatalog[0].slug;
@@ -208,14 +208,14 @@ export default function BookingFlowClient() {
           </dl>
 
           <div className="space-y-2 rounded-2xl bg-canvas p-5 text-sm">
-            <div className="flex justify-between"><span className="text-text-muted">Base fare (sample)</span><span className="rw-price">{formatINR(confirmedTrip.baseAmount)}</span></div>
+            <div className="flex justify-between"><span className="text-text-muted">Base fare (sample)</span><span className="rw-price">{formatPrice(confirmedTrip.baseAmount)}</span></div>
             {confirmedTrip.discountAmount > 0 && (
-              <div className="flex justify-between text-success"><span>Sample coupon discount</span><span className="rw-price">− {formatINR(confirmedTrip.discountAmount)}</span></div>
+              <div className="flex justify-between text-success"><span>Sample coupon discount</span><span className="rw-price">− {formatPrice(confirmedTrip.discountAmount)}</span></div>
             )}
-            <div className="flex justify-between"><span className="text-text-muted">GST ({resolved.gstPercent}%)</span><span className="rw-price">{formatINR(confirmedTrip.taxAmount)}</span></div>
+            <div className="flex justify-between"><span className="text-text-muted">GST ({resolved.gstPercent}%)</span><span className="rw-price">{formatPrice(confirmedTrip.taxAmount)}</span></div>
             <div className="flex justify-between border-t border-border pt-2.5 text-base font-semibold text-primary-dark">
               <span>Total (Demo)</span>
-              <span className="rw-price">{formatINR(confirmedTrip.totalAmount)}</span>
+              <span className="rw-price">{formatPrice(confirmedTrip.totalAmount)}</span>
             </div>
           </div>
 
@@ -459,7 +459,7 @@ export default function BookingFlowClient() {
                   Back
                 </button>
                 <button type="button" onClick={completeDemoBooking} className="rw-btn rw-btn-primary rw-btn-lg rw-shine">
-                  Confirm test booking ({formatINR(totalAmount)})
+                  Confirm test booking ({formatPrice(totalAmount)})
                 </button>
               </div>
             </div>
@@ -481,21 +481,21 @@ export default function BookingFlowClient() {
               <span className="text-text-muted">
                 {resolved.perNight ? `${nights} night(s) × ${guests.rooms} rm` : "Sample base fare"}
               </span>
-              <span className="rw-price">{formatINR(baseAmount)}</span>
+              <span className="rw-price">{formatPrice(baseAmount)}</span>
             </div>
             {discountAmount > 0 && (
               <div className="flex justify-between text-success">
                 <span>Coupon ({appliedCoupon})</span>
-                <span className="rw-price">− {formatINR(discountAmount)}</span>
+                <span className="rw-price">− {formatPrice(discountAmount)}</span>
               </div>
             )}
             <div className="flex justify-between">
               <span className="text-text-muted">GST ({resolved.gstPercent}%)</span>
-              <span className="rw-price">{formatINR(taxAmount)}</span>
+              <span className="rw-price">{formatPrice(taxAmount)}</span>
             </div>
             <div className="flex justify-between border-t border-border pt-3 text-base font-semibold text-primary-dark">
               <span>Total payable</span>
-              <span className="rw-price">{formatINR(totalAmount)}</span>
+              <span className="rw-price">{formatPrice(totalAmount)}</span>
             </div>
           </div>
           <p className="text-[11px] text-text-muted">Sample preview figures only. Final rates confirmed prior to live charge.</p>

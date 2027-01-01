@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Briefcase, Check, LogOut, Save, UserRound } from "lucide-react";
-import { formatINR, formatShortDate } from "@/lib/format";
+import { formatShortDate } from "@/lib/format";
 import { usePreferences } from "@/lib/preferences";
 
 type Profile = {
@@ -28,7 +28,7 @@ const EMPTY: Profile = {
 };
 
 export default function ProfilePage() {
-  const { user, logoutDemo, trips, toast } = usePreferences();
+  const { user, logoutDemo, trips, toast, formatPrice } = usePreferences();
   const [profile, setProfile] = useState<Profile>(EMPTY);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -219,7 +219,7 @@ export default function ProfilePage() {
                       <p className="text-[10px] font-bold tracking-[0.14em] text-gold-text uppercase">{trip.id} · {trip.status}</p>
                       <p className="mt-1 font-serif text-[20px] leading-tight text-primary-dark">{trip.title}</p>
                       <p className="mt-1 text-xs text-text-muted">
-                        {trip.place} {trip.checkIn ? `· ${formatShortDate(trip.checkIn)}` : ""} · {formatINR(trip.totalAmount)}
+                        {trip.place} {trip.checkIn ? `· ${formatShortDate(trip.checkIn)}` : ""} · {formatPrice(trip.totalAmount)}
                       </p>
                     </li>
                   ))}

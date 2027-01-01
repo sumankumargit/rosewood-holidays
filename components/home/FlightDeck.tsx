@@ -96,8 +96,9 @@ export default function FlightDeck() {
             >
               <div className="relative aspect-[4/3] w-full">
                 <Image src={card.src} alt="" fill sizes="(max-width: 768px) 40vw, 22vw" className="object-cover" />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(32_5_15_/_0.05),rgb(32_5_15_/_0.6))]" />
-                <span className="absolute bottom-2.5 left-3 font-serif text-[15px] text-white/90">{card.label}</span>
+                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-canvas/95 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-primary uppercase backdrop-blur">
+                  {card.label}
+                </span>
               </div>
             </div>
           ))}
@@ -106,10 +107,10 @@ export default function FlightDeck() {
         {/* Soft focus veil behind the statement */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_44%_at_50%_50%,rgb(26_5_14_/_0.97)_0%,rgb(26_5_14_/_0.88)_42%,rgb(26_5_14_/_0.42)_66%,transparent_88%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_46%_42%_at_50%_50%,rgb(43_10_21_/_0.96)_0%,rgb(43_10_21_/_0.86)_44%,rgb(43_10_21_/_0.4)_68%,transparent_88%)]"
         />
 
-        <div ref={textRef} className="rw-container relative z-10 text-center will-change-transform">
+        <div ref={textRef} dir="ltr" className="rw-container relative z-10 text-center will-change-transform">
           <p className="rw-overline rw-overline-light mb-6 justify-center">In constant motion</p>
           <h2 className="rw-hero-title mx-auto max-w-[15ch] text-balance text-white">
             Say yes to <span className="rw-italic rw-gold-text">somewhere new.</span>

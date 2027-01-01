@@ -3,11 +3,11 @@
 import Image from "@/components/ui/TravelImage";
 import Link from "next/link";
 import { Briefcase, LogOut, Printer } from "lucide-react";
-import { formatINR, formatShortDate } from "@/lib/format";
+import { formatShortDate } from "@/lib/format";
 import { usePreferences } from "@/lib/preferences";
 
 export default function MyTripsPage() {
-  const { user, logoutDemo, trips } = usePreferences();
+  const { user, logoutDemo, trips, formatPrice } = usePreferences();
 
   return (
     <div className="bg-canvas pt-[104px] pb-20">
@@ -63,7 +63,7 @@ export default function MyTripsPage() {
                   </p>
                 </div>
                 <div className="flex flex-row items-center justify-between gap-3 sm:flex-col sm:items-end">
-                  <p className="rw-price text-xl text-primary-dark">{formatINR(trip.totalAmount)}</p>
+                  <p className="rw-price text-xl text-primary-dark">{formatPrice(trip.totalAmount)}</p>
                   <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
                     <Printer className="h-3.5 w-3.5" strokeWidth={1.6} />
                     Print

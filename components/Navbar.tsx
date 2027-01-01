@@ -8,21 +8,23 @@ import { ArrowRight, ChevronDown, Heart, Menu, Search, User, X } from "lucide-re
 import { serviceMenuItems } from "@/lib/site";
 import { usePreferences } from "@/lib/preferences";
 import { allCities, hotelsCatalog } from "@/lib/catalog";
+import LocaleSwitcher from "@/components/LocaleSwitcher";
+import type { CopyKey } from "@/lib/locale";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Hotels", href: "/hotels" },
-  { label: "Holiday Packages", href: "/services/packages" },
-  { label: "Experiences", href: "/services/experiences" },
-  { label: "Cruises", href: "/cruises" },
-  { label: "Services", href: "/services", isServices: true },
-  { label: "Contact", href: "/contact" },
+const navItems: { labelKey: CopyKey; href: string; isServices?: boolean }[] = [
+  { labelKey: "nav.home", href: "/" },
+  { labelKey: "nav.hotels", href: "/hotels" },
+  { labelKey: "nav.packages", href: "/services/packages" },
+  { labelKey: "nav.experiences", href: "/services/experiences" },
+  { labelKey: "nav.cruises", href: "/cruises" },
+  { labelKey: "nav.services", href: "/services", isServices: true },
+  { labelKey: "nav.contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { wishlist, user, addRecentSearch } = usePreferences();
+  const { wishlist, user, addRecentSearch, t } = usePreferences();
 
   const [scrolled, setScrolled] = useState(false);
   const [megaOpenPath, setMegaOpenPath] = useState<string | null>(null);
@@ -40,8 +42,10 @@ export default function Navbar() {
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const isHome = pathname === "/";
-  const solid = !isHome || scrolled || megaOpen || mobileNavOpen;
   const isAdmin = pathname.startsWith("/rose-wood-sys-console");
+  const solid = scrolled || megaOpen || mobileNavOpen || isHome;
+  /** On photographic page heroes the bar floats transparent with light type. */
+  const onDark = !isHome && !solid;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -50,10 +54,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  // Close every overlay as soon as the route changes.
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
     setMegaOpenPath(null);
     setMobileNavOpen(false);
-  }, [pathname]);
+    setSearchOpen(false);
+  }
 
   useEffect(() => {
     if (!megaOpen && !searchOpen && !mobileNavOpen) return;
@@ -101,21 +109,29 @@ export default function Navbar() {
       )
     : hotelsCatalog.slice(0, 4);
 
+  const iconButton = onDark
+    ? "text-white hover:bg-white/15"
+    : "text-primary-dark hover:bg-rose hover:text-primary";
+
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ease-[var(--ease-luxury)] ${
-          solid
-            ? "border-b border-border/80 bg-canvas/92 shadow-[0_10px_40px_-30px_rgb(6_26_38_/_0.5)] backdrop-blur-xl"
+          solid && !onDark
+            ? "border-b border-border/70 bg-canvas/90 backdrop-blur-xl"
             : "border-b border-white/10 bg-transparent"
         }`}
       >
         <div
-          className={`rw-container flex items-center justify-between gap-4 transition-[height] duration-500 ease-[var(--ease-luxury)] ${
-            scrolled ? "h-[68px]" : "h-[84px]"
+          className={`rw-container flex items-center justify-between gap-3 transition-[height] duration-500 ease-[var(--ease-luxury)] ${
+            scrolled ? "h-[66px]" : "h-[78px] md:h-[86px]"
           }`}
         >
-          <Link href="/" aria-label="RoseWood Holidays home" className="flex shrink-0 items-center rounded-[14px] bg-white px-2.5 py-1.5 shadow-[0_6px_20px_-10px_rgb(6_26_38_/_0.4)]">
+          <Link
+            href="/"
+            aria-label="RoseWood Holidays home"
+            className="flex shrink-0 items-center rounded-[14px] bg-white px-2.5 py-1.5 shadow-[0_6px_20px_-12px_rgb(43_10_21_/0.45)] transition duration-500 hover:shadow-[0_10px_26px_-12px_rgb(43_10_21_/0.55)]"
+          >
             <Image
               src="/logo_rosewood.png"
               alt="RoseWood Holidays"
@@ -123,15 +139,24 @@ export default function Navbar() {
               height={60}
               priority
               className={`w-auto object-contain transition-[height] duration-500 ${
-                scrolled ? "h-[34px] md:h-[38px]" : "h-[38px] md:h-[44px]"
+                scrolled ? "h-[32px] md:h-[34px]" : "h-[36px] md:h-[40px]"
               }`}
             />
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Main navigation" className="hidden items-center lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center xl:flex">
             {navItems.map((item) => {
               const active = isActive(item.href);
+              const label = t(item.labelKey);
+              const tone = onDark
+                ? active
+                  ? "text-white"
+                  : "text-white/75 hover:text-white"
+                : active
+                  ? "text-primary"
+                  : "text-text hover:text-primary";
+
               if (item.isServices) {
                 return (
                   <div key={item.href} ref={dropdownRef} className="relative">
@@ -141,36 +166,30 @@ export default function Navbar() {
                       onMouseEnter={() => setMegaOpen(true)}
                       aria-expanded={megaOpen}
                       aria-haspopup="true"
-                      className={`group relative flex h-11 items-center gap-1.5 px-3 text-[11.5px] font-semibold tracking-[0.07em] whitespace-nowrap uppercase transition-colors ${
-                        solid
-                          ? active || megaOpen
-                            ? "text-primary"
-                            : "text-text hover:text-primary"
-                          : "text-white/90 hover:text-[#ecd093]"
-                      }`}
+                      className={`group relative flex h-11 items-center gap-1.5 px-3 text-[11px] font-semibold tracking-[0.16em] whitespace-nowrap uppercase transition-colors ${tone}`}
                     >
-                      {item.label}
+                      {label}
                       <ChevronDown
                         className={`h-3.5 w-3.5 transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`}
                         strokeWidth={1.6}
                       />
                       <span
-                        className={`absolute right-3 bottom-2 left-3 h-px origin-left transition-transform duration-300 ${
-                          solid ? "bg-primary" : "bg-[#ecd093]"
-                        } ${active || megaOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                        className={`absolute right-3 bottom-2 left-3 h-px origin-left bg-current transition-transform duration-500 ${
+                          active || megaOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                        }`}
                       />
                     </button>
 
                     {megaOpen && (
                       <div
                         onMouseLeave={() => setMegaOpen(false)}
-                        className="rw-fade-enter absolute top-[calc(100%+10px)] right-0 w-[660px] overflow-hidden rounded-[24px] border border-border bg-surface p-5 shadow-[var(--shadow-raised)]"
+                        className="rw-pop absolute top-[calc(100%+12px)] right-0 w-[680px] overflow-hidden rounded-[26px] border border-border bg-surface p-5 shadow-[var(--shadow-raised)]"
                       >
                         <div className="mb-4 flex items-center justify-between px-1">
                           <span className="rw-overline">More from the desk</span>
                           <Link
                             href="/services"
-                            className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] text-primary uppercase hover:underline"
+                            className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] text-primary uppercase hover:underline"
                           >
                             All services
                             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -181,7 +200,7 @@ export default function Navbar() {
                             <Link
                               key={srv.href}
                               href={srv.href}
-                              className="group overflow-hidden rounded-2xl border border-border bg-canvas transition hover:border-gold/70 hover:shadow-[var(--shadow-resting)]"
+                              className="group overflow-hidden rounded-2xl border border-border bg-canvas transition duration-500 hover:-translate-y-0.5 hover:border-gold hover:shadow-[var(--shadow-resting)]"
                             >
                               <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
                                 <Image
@@ -199,10 +218,10 @@ export default function Navbar() {
                             </Link>
                           ))}
                         </div>
-                        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-[12px] font-semibold text-primary-dark">
-                          <Link href="/transfers" className="rounded-lg px-2 py-1.5 hover:bg-rose hover:text-primary">Private Transfers</Link>
-                          <Link href="/services/packages" className="rounded-lg px-2 py-1.5 hover:bg-rose hover:text-primary">Holiday Packages</Link>
-                          <Link href="/offers" className="rounded-lg px-2 py-1.5 hover:bg-rose hover:text-primary">Offers & Privileges</Link>
+                        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-[12px] font-medium text-primary-dark">
+                          <Link href="/transfers" className="rounded-lg px-2 py-1.5 transition hover:bg-rose hover:text-primary">Private Transfers</Link>
+                          <Link href="/services/packages" className="rounded-lg px-2 py-1.5 transition hover:bg-rose hover:text-primary">Holiday Packages</Link>
+                          <Link href="/offers" className="rounded-lg px-2 py-1.5 transition hover:bg-rose hover:text-primary">Offers &amp; Privileges</Link>
                         </div>
                       </div>
                     )}
@@ -215,19 +234,13 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative flex h-11 items-center px-3 text-[11.5px] font-semibold tracking-[0.07em] whitespace-nowrap uppercase transition-colors ${
-                    solid
-                      ? active
-                        ? "text-primary"
-                        : "text-text hover:text-primary"
-                      : "text-white/90 hover:text-[#ecd093]"
-                  }`}
+                  className={`group relative flex h-11 items-center px-3 text-[11px] font-semibold tracking-[0.16em] whitespace-nowrap uppercase transition-colors ${tone}`}
                 >
-                  {item.label}
+                  {label}
                   <span
-                    className={`absolute right-3 bottom-2 left-3 h-px origin-left transition-transform duration-300 ${
-                      solid ? "bg-primary" : "bg-[#ecd093]"
-                    } ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                    className={`absolute right-3 bottom-2 left-3 h-px origin-left bg-current transition-transform duration-500 ${
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
                   />
                 </Link>
               );
@@ -235,23 +248,22 @@ export default function Navbar() {
           </nav>
 
           {/* Right utilities */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
+            <div className="hidden md:block">
+              <LocaleSwitcher tone={onDark ? "dark" : "light"} />
+            </div>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search destinations and hotels"
-              className={`flex h-10 w-10 items-center justify-center rounded-full transition ${
-                solid ? "text-primary-dark hover:bg-rose" : "text-white hover:bg-white/15"
-              }`}
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition duration-300 ${iconButton}`}
             >
               <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
             </button>
             <Link
               href="/wishlist"
               aria-label={`Saved wishlist (${wishlist.length})`}
-              className={`relative hidden h-10 w-10 items-center justify-center rounded-full transition sm:flex ${
-                solid ? "text-primary-dark hover:bg-rose" : "text-white hover:bg-white/15"
-              }`}
+              className={`relative hidden h-10 w-10 items-center justify-center rounded-full transition duration-300 sm:flex ${iconButton}`}
             >
               <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
               {wishlist.length > 0 && (
@@ -263,21 +275,19 @@ export default function Navbar() {
             <Link
               href={user ? "/profile" : "/login"}
               aria-label={user ? "Your profile" : "Sign in"}
-              className={`hidden h-10 w-10 items-center justify-center rounded-full transition lg:flex ${
-                solid ? "text-primary-dark hover:bg-rose" : "text-white hover:bg-white/15"
-              }`}
+              className={`hidden h-10 w-10 items-center justify-center rounded-full transition duration-300 xl:flex ${iconButton}`}
             >
               <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
             </Link>
             <Link
               href="/contact"
-              className={`ml-1 hidden h-11 items-center gap-2 rounded-full px-5 text-[11px] font-bold tracking-[0.14em] uppercase transition lg:inline-flex ${
-                solid
-                  ? "[background-image:var(--grad-burgundy)] text-canvas hover:brightness-110"
-                  : "[background-image:var(--grad-gold-foil)] text-primary-dark hover:brightness-105"
+              className={`ml-1.5 hidden h-11 items-center gap-2 rounded-full px-5 text-[10.5px] font-semibold tracking-[0.18em] whitespace-nowrap uppercase transition duration-300 active:scale-95 xl:inline-flex ${
+                onDark
+                  ? "bg-canvas text-primary hover:bg-rose"
+                  : "bg-primary text-canvas hover:bg-ruby"
               }`}
             >
-              Plan a trip
+              {t("cta.plan")}
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
             </Link>
             <button
@@ -285,34 +295,33 @@ export default function Navbar() {
               onClick={() => setMobileNavOpen((o) => !o)}
               aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileNavOpen}
-              className={`flex h-10 w-10 items-center justify-center rounded-full transition lg:hidden ${
-                solid ? "text-primary-dark hover:bg-rose" : "text-white hover:bg-white/15"
-              }`}
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition duration-300 xl:hidden ${iconButton}`}
             >
               {mobileNavOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile nav panel */}
+        {/* Mobile drawer */}
         {mobileNavOpen && (
-          <div className="rw-fade-enter border-t border-border bg-canvas lg:hidden">
-            <nav aria-label="Mobile navigation" className="rw-container grid gap-1 py-5">
+          <div className="rw-fade-enter max-h-[calc(100svh-66px)] overflow-y-auto border-t border-border bg-canvas xl:hidden">
+            <nav aria-label="Mobile navigation" className="rw-container grid gap-0.5 py-4">
               {navItems
                 .filter((i) => !i.isServices)
                 .map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center justify-between rounded-xl px-3 py-3 font-serif text-2xl ${
-                      isActive(item.href) ? "bg-rose/60 text-primary" : "text-primary-dark"
+                    className={`group flex items-center justify-between rounded-2xl px-3 py-2.5 font-serif text-[27px] leading-tight transition ${
+                      isActive(item.href) ? "bg-rose text-primary" : "text-primary-dark hover:bg-rose/60"
                     }`}
                   >
-                    {item.label}
-                    <ArrowRight className="h-4 w-4 text-gold-text" strokeWidth={1.5} />
+                    {t(item.labelKey)}
+                    <ArrowRight className="h-4 w-4 text-gold-text transition group-hover:translate-x-1" strokeWidth={1.5} />
                   </Link>
                 ))}
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border pt-4 text-[12px] font-semibold text-text">
+
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-4 text-[12px] font-medium text-text">
                 {[
                   { label: "Tours & Activities", href: "/services/tours-activities" },
                   { label: "Private Transfers", href: "/transfers" },
@@ -321,13 +330,22 @@ export default function Navbar() {
                   { label: "Wishlist", href: "/wishlist" },
                   { label: user ? "My Profile" : "Login / Register", href: user ? "/profile" : "/login" },
                 ].map((l) => (
-                  <Link key={l.href} href={l.href} className="rounded-xl border border-border bg-surface px-3 py-3 hover:border-gold">
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="rounded-xl border border-border bg-surface px-3 py-2.5 transition hover:-translate-y-0.5 hover:border-gold hover:bg-rose"
+                  >
                     {l.label}
                   </Link>
                 ))}
               </div>
+
+              <div className="mt-4 rounded-2xl border border-border bg-surface p-4">
+                <LocaleSwitcher variant="inline" />
+              </div>
+
               <Link href="/contact" className="rw-btn rw-btn-primary rw-btn-lg mt-3 w-full">
-                Plan a trip
+                {t("cta.plan")}
                 <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
               </Link>
             </nav>
@@ -337,10 +355,13 @@ export default function Navbar() {
 
       {/* Search overlay */}
       {searchOpen && (
-        <div className="fixed inset-0 z-[140] flex items-start justify-center bg-primary-dark/60 px-4 pt-24 backdrop-blur-sm" onClick={() => setSearchOpen(false)}>
+        <div
+          className="fixed inset-0 z-[140] flex items-start justify-center bg-primary-dark/55 px-4 pt-24 backdrop-blur-sm"
+          onClick={() => setSearchOpen(false)}
+        >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="rw-fade-enter w-full max-w-2xl overflow-hidden rounded-[26px] border border-border bg-surface p-5 shadow-[var(--shadow-raised)] md:p-6"
+            className="rw-pop w-full max-w-2xl overflow-hidden rounded-[26px] border border-border bg-surface p-5 shadow-[var(--shadow-raised)] md:p-6"
           >
             <form onSubmit={handleQuickSearch} className="flex items-center gap-3">
               <Search className="h-5 w-5 shrink-0 text-gold-text" strokeWidth={1.5} />
@@ -353,7 +374,7 @@ export default function Navbar() {
                 className="h-12 flex-1 bg-transparent text-base text-text outline-none placeholder:text-text-muted"
               />
               <button type="submit" className="rw-btn rw-btn-primary h-11 min-h-0 shrink-0">
-                Search
+                {t("search.button")}
               </button>
             </form>
             <div className="mt-4 border-t border-border pt-4">
@@ -367,7 +388,7 @@ export default function Navbar() {
                       setSearchOpen(false);
                       router.push(`/hotels?destination=${encodeURIComponent(city)}`);
                     }}
-                    className="rounded-full border border-border bg-canvas px-3.5 py-1.5 text-xs font-medium text-text hover:border-gold hover:bg-rose hover:text-primary"
+                    className="rounded-full border border-border bg-canvas px-3.5 py-1.5 text-xs font-medium text-text transition hover:-translate-y-0.5 hover:border-gold hover:bg-rose hover:text-primary"
                   >
                     {city}
                   </button>
@@ -380,7 +401,7 @@ export default function Navbar() {
                       key={h.slug}
                       href={`/hotels/${h.slug}`}
                       onClick={() => setSearchOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm hover:bg-sand"
+                      className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition hover:bg-sand"
                     >
                       <span className="font-medium text-primary-dark">{h.title}</span>
                       <span className="text-xs text-text-muted">{h.locality}</span>

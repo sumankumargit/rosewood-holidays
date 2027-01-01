@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, ChevronLeft, ChevronRight, Heart, MapPin, Star } from "lucide-react";
 import type { HotelDetail } from "@/lib/catalog";
-import { formatINR } from "@/lib/format";
 import { usePreferences } from "@/lib/preferences";
 
 type HotelCardProps = {
@@ -15,7 +14,7 @@ type HotelCardProps = {
 };
 
 export default function HotelCard({ hotel, layout = "vertical", priority = false }: HotelCardProps) {
-  const { isWishlisted, toggleWishlist } = usePreferences();
+  const { isWishlisted, toggleWishlist, formatPrice } = usePreferences();
   const [photoIdx, setPhotoIdx] = useState(0);
   const [pop, setPop] = useState(false);
 
@@ -139,9 +138,9 @@ export default function HotelCard({ hotel, layout = "vertical", priority = false
           <div className="flex flex-row items-end justify-between border-t border-border bg-canvas/55 p-5 md:flex-col md:items-end md:justify-between md:border-t-0 md:border-l">
             <div className="md:text-right">
               <p className="text-[11px] font-medium text-text-muted">Per night (sample)</p>
-              <p className="rw-price mt-0.5 text-2xl text-primary-dark">{formatINR(hotel.pricePerNight)}</p>
+              <p className="rw-price mt-0.5 text-2xl text-primary-dark">{formatPrice(hotel.pricePerNight)}</p>
               <p className="text-xs text-text-muted tabular-nums">
-                + {formatINR(taxes)} taxes ({hotel.gstPercent}% GST)
+                + {formatPrice(taxes)} taxes ({hotel.gstPercent}% GST)
               </p>
             </div>
             <Link href={href} className="rw-btn rw-btn-primary rw-shine mt-3">
@@ -253,9 +252,9 @@ export default function HotelCard({ hotel, layout = "vertical", priority = false
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
           <div>
-            <p className="rw-price text-xl text-primary-dark">{formatINR(hotel.pricePerNight)}</p>
+            <p className="rw-price text-xl text-primary-dark">{formatPrice(hotel.pricePerNight)}</p>
             <p className="text-[11px] text-text-muted tabular-nums">
-              + {formatINR(taxes)} taxes · sample rate
+              + {formatPrice(taxes)} taxes · sample rate
             </p>
           </div>
           <Link href={href} className="rw-btn rw-btn-secondary !min-h-[42px] !px-4 text-xs">

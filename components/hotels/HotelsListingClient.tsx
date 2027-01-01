@@ -16,12 +16,13 @@ import {
 import BottomSheet from "@/components/ui/BottomSheet";
 import HotelCard from "@/components/ui/HotelCard";
 import { allCities, hotelsCatalog, type HotelDetail } from "@/lib/catalog";
-import { formatINR } from "@/lib/format";
+import { usePreferences } from "@/lib/preferences";
 
 const propertyTypes = Array.from(new Set(hotelsCatalog.map((h) => h.propertyType)));
 const allAmenities = ["Pool", "Spa", "Restaurant", "Private beach", "Garden", "Concierge"];
 
 export default function HotelsListingClient() {
+  const { formatPrice } = usePreferences();
   const sp = useSearchParams();
   const initialDest = sp.get("destination") || "";
   const initialPrice = sp.get("price") || "any";
@@ -104,7 +105,17 @@ export default function HotelsListingClient() {
   const activeChips: { label: string; clear: () => void }[] = [
     ...(query.trim() ? [{ label: `"${query.trim()}"`, clear: () => setQuery("") }] : []),
     ...(selectedCity !== "All" ? [{ label: selectedCity, clear: () => setSelectedCity("All") }] : []),
-    ...(priceBucket !== "any" ? [{ label: `Budget: ₹${priceBucket.replace("-", " – ₹")}`, clear: () => setPriceBucket("any") }] : []),
+    ...(priceBucket !== "any"
+      ? [
+          {
+            label: `Budget: ${priceBucket
+              .split("-")
+              .map((part) => formatPrice(Number(part)))
+              .join(" – ")}`,
+            clear: () => setPriceBucket("any"),
+          },
+        ]
+      : []),
     ...(minStars > 0 ? [{ label: `${minStars}★ & above`, clear: () => setMinStars(0) }] : []),
     ...(freeCancelOnly ? [{ label: "Free cancellation", clear: () => setFreeCancelOnly(false) }] : []),
     ...selectedTypes.map((t) => ({ label: t, clear: () => toggleArr(selectedTypes, t, setSelectedTypes) })),
@@ -150,13 +161,13 @@ export default function HotelsListingClient() {
 
       {/* Price */}
       <div>
-        <p className="mb-2.5 text-xs font-semibold text-text-muted uppercase tracking-wider">Price per night (INR)</p>
+        <p className="mb-2.5 text-xs font-semibold text-text-muted uppercase tracking-wider">Price per night</p>
         <div className="space-y-2">
           {[
             { val: "any", label: "Any budget" },
-            { val: "0-20000", label: "Under ₹20,000" },
-            { val: "20000-30000", label: "₹20,000 – ₹30,000" },
-            { val: "30000-999999", label: "₹30,000 and above" },
+            { val: "0-20000", label: `Under ${formatPrice(20000)}` },
+            { val: "20000-30000", label: `${formatPrice(20000)} – ${formatPrice(30000)}` },
+            { val: "30000-999999", label: `${formatPrice(30000)} and above` },
           ].map((opt) => (
             <label key={opt.val} className="flex cursor-pointer items-center gap-2.5 text-sm text-text">
               <input
@@ -360,7 +371,7 @@ export default function HotelsListingClient() {
           <div className="flex items-center justify-between text-sm text-text-muted">
             <p>
               Showing <strong className="text-primary-dark">{filtered.length}</strong>{" "}
-              {filtered.length === 1 ? "stay" : "stays"} · Sample INR rates
+              {filtered.length === 1 ? "stay" : "stays"} · Sample rates, indicative conversion
             </p>
           </div>
 
@@ -389,7 +400,7 @@ export default function HotelsListingClient() {
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-primary-dark">{h.title}</p>
                           <p className="truncate text-xs text-text-muted">{h.locality}</p>
-                          <p className="rw-price mt-1 text-xs text-primary">{formatINR(h.pricePerNight)}/night</p>
+                          <p className="rw-price mt-1 text-xs text-primary">{formatPrice(h.pricePerNight)}/night</p>
                         </div>
                       </button>
                     );
