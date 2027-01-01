@@ -9,7 +9,7 @@ export const metadata = pageMeta(
   "Contact Concierge",
   "Reach the RoseWood Holidays travel desk to plan stays, curated packages, private transfers, cruises, event tickets or visa document preparation.",
   "/contact",
-  "/images/travel/photo-1516483638261-f4dbaf036963.jpg"
+  "/images/hero/hero-mauritius.webp"
 );
 
 const contactCards = [
@@ -28,7 +28,7 @@ export default function ContactPage() {
         overline="Private Travel Desk"
         title="Tell us what you have in mind"
         text="Share your dates, destinations and preferences. Our travel team responds with a structured, transparent plan — usually within one working day."
-        image="/images/travel/photo-1516483638261-f4dbaf036963.jpg"
+        image="/images/hero/hero-mauritius.webp"
       />
 
       <section className="rw-section bg-canvas">

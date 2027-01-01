@@ -1,4 +1,5 @@
 import FaqAccordion from "@/components/FaqAccordion";
+import Hero from "@/components/Hero";
 import JsonLd from "@/components/JsonLd";
 import { faqItems } from "@/lib/content";
 import { crumbs, faqSchema, pageMeta } from "@/lib/seo";
@@ -11,15 +12,17 @@ export const metadata = pageMeta(
 
 export default function FaqPage() {
   return (
-    <div className="bg-canvas pt-[104px] pb-20">
+    <div className="bg-canvas pb-20">
       <JsonLd data={crumbs([["Home", "/"], ["FAQ", "/faq"]])} />
       <JsonLd data={faqSchema(faqItems)} />
-      <div className="rw-container max-w-3xl">
-        <p className="rw-overline mb-2">Support & Clarity</p>
-        <h1 className="rw-h1 mb-3 text-primary-dark">Frequently asked questions</h1>
-        <p className="mb-8 text-base text-text-muted">
-          Straight answers about booking previews, payment safety, cancellations and visa support.
-        </p>
+      <Hero
+        compact
+        overline="Support & Clarity"
+        title="Frequently asked questions"
+        text="Straight answers about booking previews, payment safety, cancellations and visa support."
+        image="/images/hero/hero-thailand.webp"
+      />
+      <div className="rw-container max-w-3xl pt-12 md:pt-16">
         <FaqAccordion items={faqItems} />
       </div>
     </div>

@@ -87,7 +87,7 @@ export default function UsersAdmin() {
           ["Active", (rows || []).filter((u) => u.status !== "Disabled").length],
         ].map(([label, value]) => (
           <div key={String(label)} className="panelbox !p-4">
-            <b className="block text-[26px] font-semibold text-[#4e1024] tabular-nums">{value as number}</b>
+            <b className="block text-[26px] font-semibold text-[#0a6472] tabular-nums">{value as number}</b>
             <span className="text-xs text-[var(--adm-muted)]">{label}</span>
           </div>
         ))}
@@ -145,7 +145,7 @@ export default function UsersAdmin() {
           <aside className="drawer" role="dialog" aria-modal="true" aria-label={`User ${draft.name}`}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.18em] text-[#7a5a1f] uppercase">Website user · {draft.id}</p>
+                <p className="text-[10px] font-bold tracking-[0.18em] text-[#0a6472] uppercase">Website user · {draft.id}</p>
                 <h2 className="!text-[26px]">{draft.name}</h2>
                 <p className="text-xs text-[var(--adm-muted)]">{draft.email}</p>
               </div>
@@ -186,14 +186,14 @@ export default function UsersAdmin() {
             </div>
 
             <section>
-              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#7a5a1f] uppercase">Booking history ({history.length})</h3>
+              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#0a6472] uppercase">Booking history ({history.length})</h3>
               {history.length === 0 ? (
                 <p className="rounded-xl border border-[var(--adm-border)] bg-[var(--adm-bg)] p-3 text-xs text-[var(--adm-muted)]">No bookings or requests recorded for this email yet.</p>
               ) : (
                 <ul className="space-y-2">
                   {history.map((r) => (
                     <li key={r.id} className="rounded-xl border border-[var(--adm-border)] bg-[var(--adm-bg)] p-3 text-[12px]">
-                      <p className="font-semibold text-[#4e1024]">{r.id} · {r.service || r.hotel || "Request"}</p>
+                      <p className="font-semibold text-[#0a6472]">{r.id} · {r.service || r.hotel || "Request"}</p>
                       <p className="text-[var(--adm-muted)]">{r.status} · {r.travelDate || r.checkIn || "—"} {r.destination ? `· ${r.destination}` : ""}</p>
                     </li>
                   ))}

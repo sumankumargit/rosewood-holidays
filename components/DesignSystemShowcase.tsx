@@ -13,9 +13,9 @@ import { usePreferences } from "@/lib/preferences";
 const swatches = [
   { name: "primary", hex: "#5B1325", text: "text-white" },
   { name: "primary-dark", hex: "#3D0B18", text: "text-white" },
-  { name: "canvas", hex: "#FAF8F5", text: "text-text" },
+  { name: "canvas", hex: "#f5f8f9", text: "text-text" },
   { name: "surface", hex: "#FFFFFF", text: "text-text" },
-  { name: "sand", hex: "#F3EEE7", text: "text-text" },
+  { name: "sand", hex: "#eef5f8", text: "text-text" },
   { name: "border", hex: "#E6E0D8", text: "text-text" },
   { name: "border-input", hex: "#8F8581", text: "text-white" },
   { name: "text", hex: "#1E191A", text: "text-white" },

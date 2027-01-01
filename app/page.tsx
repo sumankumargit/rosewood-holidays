@@ -6,7 +6,7 @@ export const metadata = pageMeta(
   "Luxury Hotels, Curated Holidays, Cruises & Visa Guidance",
   "Experience calm luxury travel booking with RoseWood Holidays. Handpicked hotels, curated holiday packages, private transfers, tours, experiences, cruises and visa guidance.",
   "/",
-  "/images/travel/photo-1514282401047-d79a71a590e8.jpg"
+  "/images/hero/hero-uae.webp"
 );
 
 export default function HomePage() {

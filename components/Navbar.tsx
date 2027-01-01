@@ -106,7 +106,7 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ease-[var(--ease-luxury)] ${
           solid
-            ? "border-b border-border/80 bg-canvas/92 shadow-[0_10px_40px_-30px_rgb(42_7_18_/_0.5)] backdrop-blur-xl"
+            ? "border-b border-border/80 bg-canvas/92 shadow-[0_10px_40px_-30px_rgb(6_26_38_/_0.5)] backdrop-blur-xl"
             : "border-b border-white/10 bg-transparent"
         }`}
       >
@@ -115,7 +115,7 @@ export default function Navbar() {
             scrolled ? "h-[68px]" : "h-[84px]"
           }`}
         >
-          <Link href="/" aria-label="RoseWood Holidays home" className="flex shrink-0 items-center rounded-[14px] bg-white px-2.5 py-1.5 shadow-[0_6px_20px_-10px_rgb(42_7_18_/_0.4)]">
+          <Link href="/" aria-label="RoseWood Holidays home" className="flex shrink-0 items-center rounded-[14px] bg-white px-2.5 py-1.5 shadow-[0_6px_20px_-10px_rgb(6_26_38_/_0.4)]">
             <Image
               src="/logo_rosewood.png"
               alt="RoseWood Holidays"
@@ -141,12 +141,12 @@ export default function Navbar() {
                       onMouseEnter={() => setMegaOpen(true)}
                       aria-expanded={megaOpen}
                       aria-haspopup="true"
-                      className={`group relative flex h-11 items-center gap-1.5 px-3.5 text-[12px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+                      className={`group relative flex h-11 items-center gap-1.5 px-3 text-[11.5px] font-semibold tracking-[0.07em] whitespace-nowrap uppercase transition-colors ${
                         solid
                           ? active || megaOpen
                             ? "text-primary"
                             : "text-text hover:text-primary"
-                          : "text-white/90 hover:text-[#e6c98d]"
+                          : "text-white/90 hover:text-[#a8e9ee]"
                       }`}
                     >
                       {item.label}
@@ -155,8 +155,8 @@ export default function Navbar() {
                         strokeWidth={1.6}
                       />
                       <span
-                        className={`absolute right-3.5 bottom-2 left-3.5 h-px origin-left transition-transform duration-300 ${
-                          solid ? "bg-primary" : "bg-[#e6c98d]"
+                        className={`absolute right-3 bottom-2 left-3 h-px origin-left transition-transform duration-300 ${
+                          solid ? "bg-primary" : "bg-[#a8e9ee]"
                         } ${active || megaOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
                       />
                     </button>
@@ -215,18 +215,18 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative flex h-11 items-center px-3.5 text-[12px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+                  className={`group relative flex h-11 items-center px-3 text-[11.5px] font-semibold tracking-[0.07em] whitespace-nowrap uppercase transition-colors ${
                     solid
                       ? active
                         ? "text-primary"
                         : "text-text hover:text-primary"
-                      : "text-white/90 hover:text-[#e6c98d]"
+                      : "text-white/90 hover:text-[#a8e9ee]"
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute right-3.5 bottom-2 left-3.5 h-px origin-left transition-transform duration-300 ${
-                      solid ? "bg-primary" : "bg-[#e6c98d]"
+                    className={`absolute right-3 bottom-2 left-3 h-px origin-left transition-transform duration-300 ${
+                      solid ? "bg-primary" : "bg-[#a8e9ee]"
                     } ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
                   />
                 </Link>

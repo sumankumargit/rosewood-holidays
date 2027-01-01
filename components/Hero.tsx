@@ -1,4 +1,6 @@
 import Image from "@/components/ui/TravelImage";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
 type HeroProps = {
   title: string;
@@ -13,7 +15,7 @@ export default function Hero({ title, text, image, overline = "RoseWood Collecti
   return (
     <section
       className={`relative isolate flex items-end overflow-hidden bg-primary-dark ${
-        compact ? "min-h-[360px] md:min-h-[440px]" : "min-h-[460px] md:min-h-[580px]"
+        compact ? "min-h-[420px] md:min-h-[500px]" : "min-h-[540px] md:min-h-[660px]"
       }`}
     >
       <Image
@@ -22,18 +24,32 @@ export default function Hero({ title, text, image, overline = "RoseWood Collecti
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-center"
+        className="rw-hero-zoom -z-20 object-cover object-center"
+      />
+      {/* Neutral ink gradients keep the photograph true-coloured while text stays crisp */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_17_25_/_0.9)_0%,rgb(4_17_25_/_0.62)_38%,rgb(4_17_25_/_0.12)_72%,rgb(4_17_25_/_0.05)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(26_6_14_/_0.86)_0%,rgb(26_6_14_/_0.55)_45%,rgb(26_6_14_/_0.2)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.55)_0%,transparent_28%,rgb(4_17_25_/_0.35)_70%,rgb(4_17_25_/_0.9)_100%)]"
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-3 -z-10 border border-white/12 md:inset-5" />
-      <div className="rw-container pb-12 text-white md:pb-16">
-        <p className="rw-overline rw-overline-light rw-rise mb-4">{overline}</p>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-3 -z-10 border border-white/10 md:inset-5" />
+
+      <div className="rw-container pb-14 text-white md:pb-20">
+        <nav aria-label="Breadcrumb" className="rw-fade-up mb-6 flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.22em] text-white/60 uppercase">
+          <Link href="/" className="transition hover:text-glacier">
+            Home
+          </Link>
+          <ChevronRight className="h-3 w-3 text-glacier" strokeWidth={1.8} />
+          <span className="text-white/85">{overline}</span>
+        </nav>
         <h1 className="rw-h1 max-w-4xl text-balance text-white">{title}</h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#efe4d8] md:text-base">{text}</p>
-        {children && <div className="mt-7">{children}</div>}
+        <p className="rw-fade-up mt-6 max-w-2xl text-[15px] leading-relaxed text-white/80 md:text-[17px]" style={{ animationDelay: "120ms" }}>
+          {text}
+        </p>
+        {children && <div className="mt-9">{children}</div>}
       </div>
     </section>
   );

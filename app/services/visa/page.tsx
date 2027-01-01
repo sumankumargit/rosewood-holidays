@@ -20,8 +20,8 @@ export default function VisaPage() {
       <Hero overline="Documentation Support" title="Visas, explained clearly" text={description} image={image} />
 
       <section className="border-b border-border bg-surface py-8">
-        <div className="rw-container flex items-start gap-4 rounded-[22px] border border-warning/30 bg-warning/8 p-5 text-sm">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-warning" strokeWidth={1.7} />
+        <div className="rw-container flex items-start gap-4 rounded-[22px] border border-gold/50 bg-sand p-5 text-sm">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-text" strokeWidth={1.7} />
           <p className="max-w-4xl text-text">
             <strong className="text-primary-dark">Honest guidance:</strong> RoseWood Holidays prepares checklists, reviews forms and books appointments. Visa approval is never guaranteed and rests solely with the embassy, consulate or immigration authority of the destination.
           </p>
