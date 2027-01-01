@@ -13,9 +13,9 @@ import { usePreferences } from "@/lib/preferences";
 const swatches = [
   { name: "primary", hex: "#5B1325", text: "text-white" },
   { name: "primary-dark", hex: "#3D0B18", text: "text-white" },
-  { name: "canvas", hex: "#f5f8f9", text: "text-text" },
+  { name: "canvas", hex: "#faf4ea", text: "text-text" },
   { name: "surface", hex: "#FFFFFF", text: "text-text" },
-  { name: "sand", hex: "#eef5f8", text: "text-text" },
+  { name: "sand", hex: "#fbf3e6", text: "text-text" },
   { name: "border", hex: "#E6E0D8", text: "text-text" },
   { name: "border-input", hex: "#8F8581", text: "text-white" },
   { name: "text", hex: "#1E191A", text: "text-white" },
@@ -60,7 +60,7 @@ export default function DesignSystemShowcase() {
         <p className="rw-overline mb-2">02 · Typography</p>
         <div className="space-y-5">
           <p className="rw-hero-title text-primary-dark">Quiet luxury, arranged.</p>
-          <p className="rw-h1 text-primary-dark">H1 — Cormorant Garamond 600</p>
+          <p className="rw-h1 text-primary-dark">H1 — Bodoni Moda 600</p>
           <p className="rw-h2 text-primary-dark">H2 — Section Heading Editorial</p>
           <p className="rw-h3 text-primary-dark">H3 — Card Title 28px</p>
           <p className="rw-prose text-base text-text-muted">

@@ -146,7 +146,7 @@ export default function Navbar() {
                           ? active || megaOpen
                             ? "text-primary"
                             : "text-text hover:text-primary"
-                          : "text-white/90 hover:text-[#a8e9ee]"
+                          : "text-white/90 hover:text-[#ecd093]"
                       }`}
                     >
                       {item.label}
@@ -156,7 +156,7 @@ export default function Navbar() {
                       />
                       <span
                         className={`absolute right-3 bottom-2 left-3 h-px origin-left transition-transform duration-300 ${
-                          solid ? "bg-primary" : "bg-[#a8e9ee]"
+                          solid ? "bg-primary" : "bg-[#ecd093]"
                         } ${active || megaOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
                       />
                     </button>
@@ -220,13 +220,13 @@ export default function Navbar() {
                       ? active
                         ? "text-primary"
                         : "text-text hover:text-primary"
-                      : "text-white/90 hover:text-[#a8e9ee]"
+                      : "text-white/90 hover:text-[#ecd093]"
                   }`}
                 >
                   {item.label}
                   <span
                     className={`absolute right-3 bottom-2 left-3 h-px origin-left transition-transform duration-300 ${
-                      solid ? "bg-primary" : "bg-[#a8e9ee]"
+                      solid ? "bg-primary" : "bg-[#ecd093]"
                     } ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
                   />
                 </Link>

@@ -29,11 +29,11 @@ export default function Hero({ title, text, image, overline = "RoseWood Collecti
       {/* Neutral ink gradients keep the photograph true-coloured while text stays crisp */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_17_25_/_0.9)_0%,rgb(4_17_25_/_0.62)_38%,rgb(4_17_25_/_0.12)_72%,rgb(4_17_25_/_0.05)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(26_5_14_/_0.9)_0%,rgb(26_5_14_/_0.62)_38%,rgb(26_5_14_/_0.12)_72%,rgb(26_5_14_/_0.05)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.55)_0%,transparent_28%,rgb(4_17_25_/_0.35)_70%,rgb(4_17_25_/_0.9)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.55)_0%,transparent_28%,rgb(26_5_14_/_0.35)_70%,rgb(26_5_14_/_0.9)_100%)]"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-3 -z-10 border border-white/10 md:inset-5" />
 

@@ -2,6 +2,8 @@ export type HeroSlide = {
   id: string;
   overline: string;
   headline: string;
+  /** Deliberate display line breaks for the hero headline. */
+  lines: string[];
   highlightWord: string;
   subtitle: string;
   ctaLabel: string;
@@ -17,6 +19,7 @@ export const heroSlides: HeroSlide[] = [
     id: "uae",
     overline: "01 · United Arab Emirates",
     headline: "Where the desert meets the skyline.",
+    lines: ["Where the", "desert meets", "the skyline."],
     highlightWord: "skyline",
     subtitle: "Burj Khalifa at golden hour, a private desert camp at dusk, and a suite above the marina — composed to your pace.",
     ctaLabel: "Discover the UAE",
@@ -30,6 +33,7 @@ export const heroSlides: HeroSlide[] = [
     id: "maldives",
     overline: "02 · Maldives",
     headline: "An island that keeps your hours.",
+    lines: ["An island", "that keeps", "your hours."],
     highlightWord: "island",
     subtitle: "Overwater villas, seaplane arrivals and unhurried lagoon mornings — arranged with quiet precision.",
     ctaLabel: "Find your island",
@@ -43,6 +47,7 @@ export const heroSlides: HeroSlide[] = [
     id: "thailand",
     overline: "03 · Thailand",
     headline: "Golden temples, emerald bays.",
+    lines: ["Golden", "temples,", "emerald bays."],
     highlightWord: "emerald",
     subtitle: "Longtail boats through Phang Nga, lantern-lit markets and a beachfront sanctuary to return to each evening.",
     ctaLabel: "Explore Thailand",
@@ -56,6 +61,7 @@ export const heroSlides: HeroSlide[] = [
     id: "mauritius",
     overline: "04 · Mauritius",
     headline: "A lagoon at your doorstep.",
+    lines: ["A lagoon", "at your", "doorstep."],
     highlightWord: "lagoon",
     subtitle: "Volcanic coastlines, sugar-white beaches and days with nothing to do but decide where to swim next.",
     ctaLabel: "Escape to Mauritius",
@@ -69,6 +75,7 @@ export const heroSlides: HeroSlide[] = [
     id: "indonesia",
     overline: "05 · Indonesia",
     headline: "Bali, beyond the brochure.",
+    lines: ["Bali,", "beyond the", "brochure."],
     highlightWord: "Bali",
     subtitle: "Rice terraces at first light, clifftop temples and private Ubud retreats — an island that still surprises.",
     ctaLabel: "Explore Indonesia",

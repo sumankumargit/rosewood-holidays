@@ -44,16 +44,16 @@ export default function HotelsPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_17_25_/_0.93)_0%,rgb(4_17_25_/_0.72)_40%,rgb(4_17_25_/_0.22)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(26_5_14_/_0.93)_0%,rgb(26_5_14_/_0.72)_40%,rgb(26_5_14_/_0.22)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.55)_0%,transparent_30%,rgb(4_17_25_/_0.72)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.55)_0%,transparent_30%,rgb(26_5_14_/_0.72)_100%)]"
         />
         <div className="rw-container relative">
           <p className="rw-overline rw-overline-light mb-4">Destination-wise hotel collection</p>
           <h1 className="rw-hero-title max-w-4xl text-balance text-white">
-            Stays worth <span className="rw-italic text-[#a8e9ee]">travelling for.</span>
+            Stays worth <span className="rw-italic text-[#ecd093]">travelling for.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#d5e6ec] md:text-base">{description}</p>
           <div className="mt-7 flex flex-wrap gap-2">
@@ -61,7 +61,7 @@ export default function HotelsPage() {
               <a
                 key={d}
                 href="#hotel-list"
-                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#a8e9ee] hover:text-[#a8e9ee]"
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition hover:border-[#ecd093] hover:text-[#ecd093]"
               >
                 {d}
               </a>

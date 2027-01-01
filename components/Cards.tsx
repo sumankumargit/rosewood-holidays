@@ -25,7 +25,7 @@ export default function Cards({ items, base }: CardsProps) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="rw-card-img object-cover"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_17_25_/_0.35)_0%,transparent_45%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(26_5_14_/_0.35)_0%,transparent_45%)]" />
             <span className="absolute top-4 left-4 rounded-full bg-canvas/92 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-primary-dark uppercase backdrop-blur-sm">
               {item.length}
             </span>
@@ -34,7 +34,7 @@ export default function Cards({ items, base }: CardsProps) {
                 {item.badge}
               </span>
             )}
-            <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-primary-dark/35 text-white backdrop-blur-sm transition duration-500 group-hover:border-[#a8e9ee] group-hover:bg-[#a8e9ee] group-hover:text-primary-dark">
+            <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-primary-dark/35 text-white backdrop-blur-sm transition duration-500 group-hover:border-[#ecd093] group-hover:bg-[#ecd093] group-hover:text-primary-dark">
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
             </span>
           </div>

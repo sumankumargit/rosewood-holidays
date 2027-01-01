@@ -147,7 +147,7 @@ export default function TeamAdmin() {
             <article key={member.id} className="panelbox flex flex-col gap-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.16em] text-[#0a6472] uppercase">{member.role} · {member.id}</p>
+                  <p className="text-[10px] font-bold tracking-[0.16em] text-[#7c1830] uppercase">{member.role} · {member.id}</p>
                   <h2 className="!text-[22px]">{member.name}</h2>
                   <p className="text-xs text-[var(--adm-muted)]">{member.email}</p>
                 </div>
@@ -175,7 +175,7 @@ export default function TeamAdmin() {
           <aside className="drawer" role="dialog" aria-modal="true" aria-label={`Team member ${draft.name}`}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.18em] text-[#0a6472] uppercase">Team member · {draft.id}</p>
+                <p className="text-[10px] font-bold tracking-[0.18em] text-[#7c1830] uppercase">Team member · {draft.id}</p>
                 <h2 className="!text-[26px]">{draft.name}</h2>
                 <p className="text-xs text-[var(--adm-muted)]">{draft.email}</p>
               </div>
@@ -220,7 +220,7 @@ export default function TeamAdmin() {
             </div>
 
             <section>
-              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#0a6472] uppercase">
+              <h3 className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#7c1830] uppercase">
                 Module permissions {draft.role === "Super Admin" && "(full access)"}
               </h3>
               <div className="grid gap-1.5">

@@ -16,7 +16,7 @@ const DESK_LINKS = [
 ];
 
 const STATUS_COLORS: Record<string, string> = {
-  New: "#0a6472",
+  New: "#7c1830",
   Contacted: "#9c6b12",
   Quoted: "#3c3577",
   Confirmed: "#2f6b46",
@@ -62,7 +62,7 @@ export default function Dashboard() {
           ["Published hotels", mine.length + api.length],
         ].map(([label, val]) => (
           <div key={String(label)} className="panelbox !p-4">
-            <b className="block text-[28px] font-semibold text-[#0a6472] tabular-nums">{val as number}</b>
+            <b className="block text-[28px] font-semibold text-[#7c1830] tabular-nums">{val as number}</b>
             <span className="text-xs text-[var(--adm-muted)]">{label}</span>
           </div>
         ))}
@@ -89,7 +89,7 @@ export default function Dashboard() {
         <section className="panelbox space-y-3 lg:col-span-7">
           <div className="flex items-center justify-between">
             <h2 className="!text-xl">Latest activity</h2>
-            <Link href="/rose-wood-sys-console/bookings" className="inline-flex items-center gap-1 text-xs font-semibold text-[#0a6472] hover:underline">
+            <Link href="/rose-wood-sys-console/bookings" className="inline-flex items-center gap-1 text-xs font-semibold text-[#7c1830] hover:underline">
               Manage all <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -123,9 +123,9 @@ export default function Dashboard() {
             <Link
               key={desk.href}
               href={`/rose-wood-sys-console${desk.href}`}
-              className="flex items-center gap-3 rounded-2xl border border-[var(--adm-border)] bg-[var(--adm-bg)] px-4 py-3.5 text-sm font-medium transition hover:border-[#6cc5cf] hover:text-[#0a6472]"
+              className="flex items-center gap-3 rounded-2xl border border-[var(--adm-border)] bg-[var(--adm-bg)] px-4 py-3.5 text-sm font-medium transition hover:border-[#c39a53] hover:text-[#7c1830]"
             >
-              <desk.icon className="h-4.5 w-4.5 text-[#0a6472]" strokeWidth={1.6} />
+              <desk.icon className="h-4.5 w-4.5 text-[#7c1830]" strokeWidth={1.6} />
               {desk.label}
             </Link>
           ))}
